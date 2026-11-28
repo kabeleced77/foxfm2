@@ -1,20 +1,27 @@
+export interface IUrlJson {
+  urlString: string | RegExp;
+}
+
+export interface IUrlFieldJson {
+  urlField: string | RegExp;
+}
+
 export interface IUrl {
   url(): string | RegExp;
-  // TODO: is method 'fromJson()' required at all?
-  fromJson(jsonString: String): IUrl;
+  fromJson(json: unknown): IUrl;
+  toJson(): IUrlJson | IUrlFieldJson;
 }
 
 export class Url implements IUrl {
   private urlString: string | RegExp;
 
-  constructor(url: string | RegExp) {
-    this.urlString = url;
+  constructor(url: string | RegExp) { this.urlString = url; }
+  public url(): string | RegExp { return this.urlString; }
+
+  public fromJson(json: unknown): IUrl {
+    const j = json as IUrlJson;
+    return new Url(j.urlString);
   }
 
-  public url(): string | RegExp {
-    return this.urlString;
-  }
-  public fromJson(jsonString: String): IUrl {
-    return new Url(jsonString["urlString"]);
-  }
+  public toJson(): IUrlJson | IUrlFieldJson { return { urlString: this.urlString }; }
 }

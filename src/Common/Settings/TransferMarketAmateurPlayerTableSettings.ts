@@ -1,9 +1,17 @@
+export interface ITransferMarketAmateurPlayerTableSettingsJson {
+  addAwpColumn: boolean;
+  addAwpDiffColumn: boolean;
+  addNextStrengthColumn: boolean;
+  extendStrengthColumn: boolean;
+}
+
 export interface ITransferMarketAmateurPlayerTableSettings {
   addAwpColumnActivated(): boolean;
   extendStrengthColumnActivated(): boolean;
   addAwpDiffColumnActivated(): boolean;
   addNextStrengthColumnActivated(): boolean;
-  fromJson(jsonString: String): ITransferMarketAmateurPlayerTableSettings;
+  fromJson(json: unknown): ITransferMarketAmateurPlayerTableSettings;
+  toJson(): ITransferMarketAmateurPlayerTableSettingsJson;
 }
 
 export class TransferMarketAmateurPlayerTableSettings implements ITransferMarketAmateurPlayerTableSettings {
@@ -12,36 +20,29 @@ export class TransferMarketAmateurPlayerTableSettings implements ITransferMarket
   private readonly addNextStrengthColumn: boolean;
   private readonly extendStrengthColumn: boolean;
 
-  constructor(
-    addAwpColumn: boolean,
-    addAwpDiffColumn: boolean,
-    addNextStrengthColumn: boolean,
-    extendStrengthColumn: boolean
-  ) {
+  constructor(addAwpColumn: boolean, addAwpDiffColumn: boolean, addNextStrengthColumn: boolean, extendStrengthColumn: boolean) {
     this.addAwpColumn = addAwpColumn;
     this.addAwpDiffColumn = addAwpDiffColumn;
     this.addNextStrengthColumn = addNextStrengthColumn;
     this.extendStrengthColumn = extendStrengthColumn;
   }
 
-  public addAwpColumnActivated(): boolean {
-    return this.addAwpColumn;
+  public addAwpColumnActivated(): boolean { return this.addAwpColumn; }
+  public addAwpDiffColumnActivated(): boolean { return this.addAwpDiffColumn; }
+  public addNextStrengthColumnActivated(): boolean { return this.addNextStrengthColumn; }
+  public extendStrengthColumnActivated(): boolean { return this.extendStrengthColumn; }
+
+  public fromJson(json: unknown): TransferMarketAmateurPlayerTableSettings {
+    const j = json as ITransferMarketAmateurPlayerTableSettingsJson;
+    return new TransferMarketAmateurPlayerTableSettings(j.addAwpColumn, j.addAwpDiffColumn, j.addNextStrengthColumn, j.extendStrengthColumn);
   }
-  public addAwpDiffColumnActivated(): boolean {
-    return this.addAwpDiffColumn;
-  }
-  public addNextStrengthColumnActivated(): boolean {
-    return this.addNextStrengthColumn;
-  }
-  public extendStrengthColumnActivated(): boolean {
-    return this.extendStrengthColumn;
-  }
-  public fromJson(jsonString: String): TransferMarketAmateurPlayerTableSettings {
-    return new TransferMarketAmateurPlayerTableSettings(
-      jsonString["addAwpColumn"],
-      jsonString["addAwpDiffColumn"],
-      jsonString["addNextStrengthColumn"],
-      jsonString["extendStrengthColumn"],
-    );
+
+  public toJson(): ITransferMarketAmateurPlayerTableSettingsJson {
+    return {
+      addAwpColumn: this.addAwpColumn,
+      addAwpDiffColumn: this.addAwpDiffColumn,
+      addNextStrengthColumn: this.addNextStrengthColumn,
+      extendStrengthColumn: this.extendStrengthColumn,
+    };
   }
 }

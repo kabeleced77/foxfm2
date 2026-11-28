@@ -17,7 +17,9 @@ Gemeinsamer Code liegt in `src/Common` (Domäne, Settings, Toolkit, Logger, Inde
 - Fast alles ist **Interface `IXxx` + Klasse `Xxx`**, Abhängigkeiten per Konstruktor-Injektion.
 - Objekt-Stil: kleine Klassen, Zugriff über Methoden (`value()`, `name()`), keine öffentlichen Felder (Ausnahme: Messaging-/DataModel-Klassen, die serialisiert werden und deshalb öffentliche Properties haben).
 - Wrapper-Typen `Number`/`String` statt `number`/`string` sind üblich (Altlast, nicht angleichen ohne Grund).
-- `fromJson(json)`: jede Klasse, die in Storage landet, kann sich aus dem gespeicherten JSON neu aufbauen. **Die JSON-Schlüssel sind die Namen der privaten Felder**, d.h. Feld umbenennen = Storage-Format ändern.
+- `fromJson(json: unknown)`: jede Klasse, die in Storage landet, kann sich aus dem gespeicherten JSON neu aufbauen.
+- Pro Klasse gibt es ein exportiertes `XxxJson`-Interface. Seine Felder legen die bisherigen privaten Feldnamen als JSON-Schlüssel fest (z.B. `valueOfStrength`, `strengthLimitsArray`). `fromJson` castet `json` auf `XxxJson` und baut daraus eine neue Instanz; `toJson` baut das Objekt explizit aus den privaten Feldern auf.
+- Verschachtelte Objekte verwenden ihre eigenen `XxxJson`-Typen: `toJson()` ruft Kind-`toJson()` auf, `fromJson()` ruft Kind-`fromJson()` auf. Die JSON-Schlüssel sind damit an `XxxJson` festgelegt und nicht länger implizit an Feldnamen oder Stringliteral-Zugriffe gebunden.
 - Einrückung 2 Spaces, Prettier (`singleQuote`, `printWidth 100`, `trailingComma all`).
 
 ## 3. Settings (Persistenz in `browser.storage.local`)
@@ -112,7 +114,7 @@ Nachrichtentypen (`name`): `/indexedDb/addMatchday`, `/indexedDb/addClub`, `/imp
 ## 10. Checklisten
 
 **Neue Einstellung für eine bestehende Erweiterung:**
-Feld + Getter + `fromJson` in der Settings-Klasse → Default in Content Script *und* Settings-Seite anpassen → Checkbox in der Sektion → Ressource (de/en + Klasse) → Auswertung in der `…Table`-Klasse.
+Feld + Getter + exportiertes `XxxJson`-Interface + `fromJson(json: unknown)` + `toJson(): XxxJson` in der Settings-Klasse → Default in Content Script *und* Settings-Seite anpassen → Checkbox in der Sektion → Ressource (de/en + Klasse) → Auswertung in der `…Table`-Klasse. Verschachtelte Objekte serialisieren über ihre eigenen Json-Typen und Methoden.
 
 **Neue Spalte in einer OFM-Tabelle:**
 Setting (s.o.) → in `extend()` der Table-Klasse `table.addColumn(new HtmlTableColumn(header, zellen, spaltenindex))` → Spaltenindex der nachfolgenden Spalten beachten (Zähler `columnNumber++`).

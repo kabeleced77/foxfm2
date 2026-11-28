@@ -4,7 +4,6 @@ import { PlayerTransfersMessaging } from "../../../ContentScript/TransferMarket/
 import { Values } from "../../../Common/Toolkit/Values";
 import { Value } from "../../../Common/Toolkit/Value";
 
-const mockMessaging = jest.genMockFromModule<IMessaging<Object, Object>>("../../../Common/Messaging/IMessaging");
 const gameServerUri = "www.unit.test.org";
 
 test("Get average transfer price of exisiting player category", async () => {
@@ -15,7 +14,9 @@ test("Get average transfer price of exisiting player category", async () => {
   const playerCategory2MarketValue = 2000;
   marketValues[JSON.stringify(playerCategory1)] = playerCategory1MarketValue;
   marketValues[JSON.stringify(playerCategory2)] = playerCategory2MarketValue;
-  mockMessaging.send = jest.fn(() => new Promise((resolve, reject) => resolve(marketValues)));
+  const mockMessaging: IMessaging<Object, Object> = {
+    send: () => Promise.resolve(marketValues),
+  };
 
   const sut = new PlayerTransfersMessaging(
     mockMessaging,
@@ -24,18 +25,18 @@ test("Get average transfer price of exisiting player category", async () => {
     new Value(17),
     new Value(27),
     new Value(1),
-    new Value(5));
+    new Value(5)
+  );
 
-  const average = await sut
-    .average(
-      playerCategory2
-    );
+  const average = await sut.average(playerCategory2);
   expect(average).toBe(playerCategory2MarketValue);
 });
 
 test("Get '0' when player category is not existing", async () => {
   const marketValues = {};
-  mockMessaging.send = jest.fn(() => new Promise((resolve, reject) => resolve(marketValues)));
+  const mockMessaging: IMessaging<Object, Object> = {
+    send: () => Promise.resolve(marketValues),
+  };
 
   const sut = new PlayerTransfersMessaging(
     mockMessaging,
@@ -44,12 +45,10 @@ test("Get '0' when player category is not existing", async () => {
     new Value(17),
     new Value(27),
     new Value(1),
-    new Value(5));
+    new Value(5)
+  );
 
   const playerCategory3 = new PlayerCategory("RM", 19, 6);
-  const average = await sut
-    .average(
-      playerCategory3
-    );
+  const average = await sut.average(playerCategory3);
   expect(average).toBe(0);
 });

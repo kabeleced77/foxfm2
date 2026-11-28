@@ -1,13 +1,12 @@
+export interface IFoxfmSettingJson {}
+
 export interface IFoxfmSetting {
-  fromJson(jsonString: String): IFoxfmSetting;
+  fromJson(json: unknown): IFoxfmSetting;
+  toJson(): IFoxfmSettingJson;
 }
 
 export class FoxfmSetting implements IFoxfmSetting {
-  constructor(
-  ) { }
-
-  public fromJson(jsonString: String): IFoxfmSetting {
-    return new FoxfmSetting(
-    )
-  }
+  constructor() { }
+  public fromJson(json: unknown): IFoxfmSetting { const j = json as IFoxfmSettingJson; return new FoxfmSetting(); }
+  public toJson(): IFoxfmSettingJson { return {}; }
 }

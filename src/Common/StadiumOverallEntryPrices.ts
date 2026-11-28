@@ -1,11 +1,17 @@
-import { IStadiumEntryPrices } from './StadiumEntryPrices'
+import { IStadiumEntryPrices, IStadiumEntryPricesJson } from './StadiumEntryPrices'
+
+export interface IStadiumOverallEntryPricesJson {
+  overallPricesActivated: boolean;
+  overallPrices: IStadiumEntryPricesJson;
+}
 
 export interface IStadiumOverallEntryPrices {
   activated(): boolean;
   activate(status: boolean): void;
   prices(): IStadiumEntryPrices;
   updatePrices(prices: IStadiumEntryPrices): void;
-  fromJson(jsonString: String): IStadiumOverallEntryPrices;
+  fromJson(json: unknown): IStadiumOverallEntryPrices;
+  toJson(): IStadiumOverallEntryPricesJson;
 }
 
 export class StadiumOverallEntryPrices implements IStadiumOverallEntryPrices {
@@ -17,26 +23,23 @@ export class StadiumOverallEntryPrices implements IStadiumOverallEntryPrices {
     this.overallPrices = prices;
   }
 
-  public activated(): boolean {
-    return this.overallPricesActivated;
-  }
+  public activated(): boolean { return this.overallPricesActivated; }
+  public activate(status: boolean): void { this.overallPricesActivated = status; }
+  public prices(): IStadiumEntryPrices { return this.overallPrices; }
+  public updatePrices(prices: IStadiumEntryPrices): void { this.overallPrices = prices; }
 
-  public activate(status: boolean): void {
-    this.overallPricesActivated = status;
-  }
-
-  public prices(): IStadiumEntryPrices {
-    return this.overallPrices;
-  }
-
-  public updatePrices(prices: IStadiumEntryPrices): void {
-    this.overallPrices = prices;
-  }
-
-  public fromJson(jsonString: String): IStadiumOverallEntryPrices {
+  public fromJson(json: unknown): IStadiumOverallEntryPrices {
+    const j = json as IStadiumOverallEntryPricesJson;
     return new StadiumOverallEntryPrices(
-      jsonString["overallPricesActivated"],
-      this.overallPrices.fromJson(jsonString["overallPrices"])
+      j.overallPricesActivated,
+      this.overallPrices.fromJson(j.overallPrices),
     );
+  }
+
+  public toJson(): IStadiumOverallEntryPricesJson {
+    return {
+      overallPricesActivated: this.overallPricesActivated,
+      overallPrices: this.overallPrices.toJson(),
+    };
   }
 }

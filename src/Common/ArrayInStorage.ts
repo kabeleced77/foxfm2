@@ -1,24 +1,39 @@
 import { ITypeInStorage } from "./TypeInStorage";
 
-export interface IArrayInStorage<T> {
-  array(): Array<T>;
-  fromJson(jsonString: String): IArrayInStorage<T>;
+export interface IArrayInStorageJson {
+  arrayValue: unknown[];
 }
 
-export class ArrayInStorage<T extends ITypeInStorage<T>> implements IArrayInStorage<T>{
+export interface IArrayInStorage<T> {
+  array(): Array<T>;
+  fromJson(json: unknown): IArrayInStorage<T>;
+  toJson(): IArrayInStorageJson;
+}
+
+export class ArrayInStorage<T extends ITypeInStorage<T>> implements IArrayInStorage<T> {
   private readonly arrayValue: Array<T>;
 
-  constructor(
-    array: Array<T>
-  ) {
+  constructor(array: Array<T>) {
     this.arrayValue = array;
   }
 
   public array(): T[] {
-    return this.arrayValue
+    return this.arrayValue;
   }
-  public fromJson(jsonString: String): IArrayInStorage<T> {
+
+  public fromJson(json: unknown): IArrayInStorage<T> {
+    const j = json as IArrayInStorageJson;
+    if (this.arrayValue.length === 0) {
+      return new ArrayInStorage([]);
+    }
     return new ArrayInStorage(
-      jsonString["arrayValue"].map((value: String, i: number) => this.arrayValue[i].fromJson(value)));
+      j.arrayValue.map((value: unknown) => this.arrayValue[0].fromJson(value)),
+    );
+  }
+
+  public toJson(): IArrayInStorageJson {
+    return {
+      arrayValue: this.arrayValue.map((value: T) => value.toJson()),
+    };
   }
 }

@@ -1,13 +1,18 @@
-import { IStrengthLimits } from "./StrengthLimits";
+import { IStrengthLimits, IStrengthLimitsJson } from "./StrengthLimits";
 import { StrengthLimits } from "./StrengthLimits";
 import { StrengthLimitsNotFound } from "./StrengthLimitsNotFound";
+
+export interface IStrengthsLimitsJson {
+  strengthLimitsArray: IStrengthLimitsJson[];
+}
 
 export interface IStrengthsLimits {
   strengthLimits(strength: Number): IStrengthLimits;
   strengthLimitsByAwp(awps: Number): IStrengthLimits;
   strengthsLimits(): Array<IStrengthLimits>;
   update(strengthLimits: IStrengthLimits): void;
-  fromJson(jsonString: String): IStrengthsLimits;
+  fromJson(json: unknown): IStrengthsLimits;
+  toJson(): IStrengthsLimitsJson;
 }
 
 export class StrengthsLimits implements IStrengthsLimits {
@@ -19,14 +24,12 @@ export class StrengthsLimits implements IStrengthsLimits {
 
   public strengthLimits(strength: Number): IStrengthLimits {
     var index = this.strengthLimitsArray.findIndex((strengthLevel) => strengthLevel.value() === strength);
-    return index == -1
-      ? new StrengthLimitsNotFound()
-      : this.strengthLimitsArray[index];
+    return index == -1 ? new StrengthLimitsNotFound() : this.strengthLimitsArray[index];
   }
 
   public strengthLimitsByAwp(awps: Number): IStrengthLimits {
     for (var i = 0; i < this.strengthLimitsArray.length; i++) {
-      if (awps < this.strengthLimitsArray[i].awpPoints() && i > 0) {
+      if (awps.valueOf() < this.strengthLimitsArray[i].awpPoints() && i > 0) {
         return this.strengthLimitsArray[i - 1];
       }
     }
@@ -46,15 +49,23 @@ export class StrengthsLimits implements IStrengthsLimits {
     }
   }
 
-  public fromJson(jsonString: String): IStrengthsLimits {
-      if (this.strengthLimitsArray.length) {
-        return new StrengthsLimits(
-        jsonString["strengthLimitsArray"].map((strengthLevel: String, i: number) => {
-          return this.strengthLimitsArray[0].fromJson(strengthLevel);
-        })
-        );
-      } else {
-        return new StrengthsLimits([]);
+  public fromJson(json: unknown): IStrengthsLimits {
+    const j = json as IStrengthsLimitsJson;
+    if (this.strengthLimitsArray.length) {
+      return new StrengthsLimits(
+        j.strengthLimitsArray.map((strengthLevel: IStrengthLimitsJson) =>
+          this.strengthLimitsArray[0].fromJson(strengthLevel),
+        ),
+      );
     }
+    return new StrengthsLimits([]);
+  }
+
+  public toJson(): IStrengthsLimitsJson {
+    return {
+      strengthLimitsArray: this.strengthLimitsArray.map((strengthLimit: IStrengthLimits) =>
+        strengthLimit.toJson(),
+      ),
+    };
   }
 }

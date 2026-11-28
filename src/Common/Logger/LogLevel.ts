@@ -1,8 +1,14 @@
+export interface ILogLevelJson {
+  levelName: string;
+  levelNumber: number;
+}
+
 export interface ILogLevel {
   name(): string;
   level(): number;
   update(level: ILogLevel): void;
-  fromJson(jsonString: String): ILogLevel;
+  fromJson(json: unknown): ILogLevel;
+  toJson(): ILogLevelJson;
 }
 
 export class LogLevel implements ILogLevel {
@@ -14,18 +20,18 @@ export class LogLevel implements ILogLevel {
     this.levelNumber = level;
   }
 
-  public name(): string {
-    return this.levelName;
-  }
-  public level(): number {
-    return this.levelNumber;
-  }
+  public name(): string { return this.levelName; }
+  public level(): number { return this.levelNumber; }
   public update(level: ILogLevel): void {
     this.levelNumber = level.level();
     this.levelName = level.name();
   }
-  public fromJson(jsonString: String): ILogLevel {
-    return new LogLevel(jsonString["levelName"], jsonString["levelNumber"]);
+  public fromJson(json: unknown): ILogLevel {
+    const j = json as ILogLevelJson;
+    return new LogLevel(j.levelName, j.levelNumber);
+  }
+  public toJson(): ILogLevelJson {
+    return { levelName: this.levelName, levelNumber: this.levelNumber };
   }
 }
 
@@ -44,68 +50,3 @@ export const LogLevels: Array<ILogLevel> = [
   new LogLevelDebug(),
   new LogLevelAll(),
 ];
-
-// export class LogLevelOff implements ILogLevel {
-//   private levelName: String = "Off";
-
-//   constructor() { }
-
-//   public name(): String {
-//     return this.levelName;
-//   }
-//   public fromJson(jsonString: String): ILogLevel {
-//     return new LogLevel(jsonString["levelName"]);
-//   }
-// }
-
-// export class LogLevelInfo implements ILogLevel {
-//   private levelName: String = "Info";
-
-//   constructor() { }
-
-//   public name(): String {
-//     return this.levelName;
-//   }
-//   public fromJson(jsonString: String): ILogLevel {
-//     return new LogLevel(jsonString["levelName"]);
-//   }
-// }
-
-// export class LogLevelWarn implements ILogLevel {
-//   private levelName: String = "Warn";
-
-//   constructor() { }
-
-//   public name(): String {
-//     return this.levelName;
-//   }
-//   public fromJson(jsonString: String): ILogLevel {
-//     return new LogLevel(jsonString["levelName"]);
-//   }
-// }
-
-// export class LogLevelDebug implements ILogLevel {
-//   private levelName: String = "Debug";
-
-//   constructor() { }
-
-//   name(): String {
-//     return this.levelName;
-//   }
-//   public fromJson(jsonString: String): ILogLevel {
-//     return new LogLevel(jsonString["levelName"]);
-//   }
-// }
-
-// export class LogLevelError implements ILogLevel {
-//   private levelName: String = "Error";
-
-//   constructor() { }
-
-//   public name(): String {
-//     return this.levelName;
-//   }
-//   public fromJson(jsonString: String): ILogLevel {
-//     return new LogLevel(jsonString["levelName"]);
-//   }
-// }

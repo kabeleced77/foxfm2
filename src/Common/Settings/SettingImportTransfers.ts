@@ -1,16 +1,16 @@
-import { ISettingImportTransfers } from "./ISettingImportTransfers";
+import { ISettingImportTransfers, ISettingImportTransfersJson } from "./ISettingImportTransfers";
 
 export class SettingImportTransfers implements ISettingImportTransfers {
-  constructor(
-    private readonly mbActivated: boolean,
-  ) { }
+  constructor(private readonly mbActivated: boolean) { }
 
-  public activated(): boolean {
-    return this.mbActivated;
+  public activated(): boolean { return this.mbActivated; }
+
+  public fromJson(json: unknown): ISettingImportTransfers {
+    const j = json as ISettingImportTransfersJson;
+    return new SettingImportTransfers(j.mbActivated);
   }
-  public fromJson(jsonString: string): ISettingImportTransfers {
-    return new SettingImportTransfers(
-      jsonString["mbActivated"],
-    )
+
+  public toJson(): ISettingImportTransfersJson {
+    return { mbActivated: this.mbActivated };
   }
 }

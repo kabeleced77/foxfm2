@@ -1,8 +1,15 @@
+export interface IStrengthLimitsJson {
+  valueOfStrength: number;
+  wageOfStrength: number;
+  awpsOfStrength: number;
+}
+
 export interface IStrengthLimits {
   value(): number;
   wage(): number;
   awpPoints(): number;
-  fromJson(jsonString: String): IStrengthLimits;
+  fromJson(json: unknown): IStrengthLimits;
+  toJson(): IStrengthLimitsJson;
 }
 
 export class StrengthLimits implements IStrengthLimits {
@@ -32,11 +39,20 @@ export class StrengthLimits implements IStrengthLimits {
     return this.awpsOfStrength;
   }
 
-  public fromJson(jsonString: String): IStrengthLimits {
+  public fromJson(json: unknown): IStrengthLimits {
+    const j = json as IStrengthLimitsJson;
     return new StrengthLimits(
-      jsonString["valueOfStrength"],
-      jsonString["wageOfStrength"],
-      jsonString["awpsOfStrength"]
-    )
+      j.valueOfStrength,
+      j.wageOfStrength,
+      j.awpsOfStrength
+    );
+  }
+
+  public toJson(): IStrengthLimitsJson {
+    return {
+      valueOfStrength: this.valueOfStrength,
+      wageOfStrength: this.wageOfStrength,
+      awpsOfStrength: this.awpsOfStrength,
+    };
   }
 }

@@ -1,17 +1,17 @@
-import { IUrl } from "./Url"
+import { IUrl, IUrlJson, IUrlFieldJson } from "./Url"
+
+export interface IXPathInformationJson {
+  xPathUrlValue: IUrlJson | IUrlFieldJson;
+  xPathStringValue: String;
+}
 
 export interface IXPathInformation {
   xPathString(): String;
   xPathUrl(): IUrl;
-  fromJson(jsonString: String): IXPathInformation;
+  fromJson(json: unknown): IXPathInformation;
+  toJson(): IXPathInformationJson;
 }
 
-/**
- * Assumption creating this type: 
- *    A XPath string is only (really) predictable if applied on the document 
- *    where it has been "taken" from. As it seems inpractical to serialise 
- *    the entire DOM, the url of the correspondent DOM is saved. 
- */
 export class XPathInformation implements IXPathInformation {
   private xPathUrlValue: IUrl;
   private xPathStringValue: String;
@@ -21,37 +21,39 @@ export class XPathInformation implements IXPathInformation {
     this.xPathStringValue = xPathString;
   }
 
-  public xPathUrl(): IUrl {
-    return this.xPathUrlValue;
+  public xPathUrl(): IUrl { return this.xPathUrlValue; }
+  public xPathString(): String { return this.xPathStringValue; }
+
+  public fromJson(json: unknown): IXPathInformation {
+    const j = json as IXPathInformationJson;
+    return new XPathInformation(this.xPathUrlValue.fromJson(j.xPathUrlValue), j.xPathStringValue);
   }
-  public xPathString(): String {
-    return this.xPathStringValue;
-  }
-  public fromJson(jsonString: String): IXPathInformation {
-    return new XPathInformation(
-      this.xPathUrlValue.fromJson(jsonString["xPathUrlValue"]),
-      jsonString["xPathStringValue"]
-    );
+
+  public toJson(): IXPathInformationJson {
+    return {
+      xPathUrlValue: this.xPathUrlValue.toJson(),
+      xPathStringValue: this.xPathStringValue,
+    };
   }
 }
 
+export interface IXPathStringJson {
+  xPathStringValue: String;
+}
 
 export interface IXPathString {
   xPathString(): String;
-  fromJson(jsonString: String): IXPathString;
+  fromJson(json: unknown): IXPathString;
+  toJson(): IXPathStringJson;
 }
 
 export class XPathString implements IXPathString {
   private xPathStringValue: String;
-
-  constructor(xPathString: String) {
-    this.xPathStringValue = xPathString;
+  constructor(xPathString: String) { this.xPathStringValue = xPathString; }
+  public xPathString(): String { return this.xPathStringValue; }
+  public fromJson(json: unknown): IXPathString {
+    const j = json as IXPathStringJson;
+    return new XPathString(j.xPathStringValue);
   }
-
-  public xPathString(): String {
-    return this.xPathStringValue;
-  }
-  public fromJson(jsonString: String): IXPathString {
-    return new XPathString(jsonString["xPathStringValue"]);
-  }
+  public toJson(): IXPathStringJson { return { xPathStringValue: this.xPathStringValue }; }
 }

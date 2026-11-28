@@ -1,9 +1,15 @@
-import { IGameKind } from "./GameKind"
+import { IGameKind, IGameKindJson } from "./GameKind"
+
+export interface IStadiumEntryPriceJson {
+  kind: IGameKindJson;
+  entryPrice: Number;
+}
 
 export interface IStadiumEntryPrice {
   kindOfGame(): IGameKind;
   price(): Number;
-  fromJson(jsonString: String): IStadiumEntryPrice;
+  fromJson(json: unknown): IStadiumEntryPrice;
+  toJson(): IStadiumEntryPriceJson;
 }
 
 export class StadiumEntryPrice implements IStadiumEntryPrice {
@@ -21,10 +27,14 @@ export class StadiumEntryPrice implements IStadiumEntryPrice {
   public price(): Number {
     return this.entryPrice;
   }
-  public fromJson(jsonString: String): IStadiumEntryPrice {
-    return new StadiumEntryPrice(
-      this.kind.fromJson(jsonString["kind"]),
-      jsonString["entryPrice"]
-    );
+  public fromJson(json: unknown): IStadiumEntryPrice {
+    const j = json as IStadiumEntryPriceJson;
+    return new StadiumEntryPrice(this.kind.fromJson(j.kind), j.entryPrice);
+  }
+  public toJson(): IStadiumEntryPriceJson {
+    return {
+      kind: this.kind.toJson(),
+      entryPrice: this.entryPrice,
+    };
   }
 }

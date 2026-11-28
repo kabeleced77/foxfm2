@@ -10,7 +10,7 @@ import { StorageLocal } from "../Toolkit/StorageLocal";
 
 export interface IStadiumOverallEntryPricesSetting {
   overallEntryPrices(): Promise<IStadiumOverallEntryPrices>;
-  changeOverallEntryPrice(kindOfGame: IGameKind, price: Number);
+  changeOverallEntryPrice(kindOfGame: IGameKind, price: Number): void;
   changeOverallEntryPricesStatus(status: Boolean): void;
   changeOverallEntryPriceLeague(price: Number): void;
   changeOverallEntryPriceFriendly(price: Number): void;
@@ -58,7 +58,7 @@ export class StadiumOverallEntryPricesSetting implements IStadiumOverallEntryPri
 
   public changeOverallEntryPricesStatus(status: Boolean): void {
     this.stadiumOverallEntryPrices.update((prices: IStadiumOverallEntryPrices) => {
-      prices.activate(status);
+      prices.activate(status.valueOf());
       return prices;
     });
   }

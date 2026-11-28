@@ -29,8 +29,8 @@ export class StorageLocal<T extends ITypeInStorage<T>> implements ISetting<T> {
   }
 
   public save(value: T): Promise<void> {
-    var obj: { [key: string]: T } = {};
-    obj[this.storageKey.name().toString()] = value;
+    var obj: { [key: string]: unknown } = {};
+    obj[this.storageKey.name().toString()] = value.toJson();
     this.logger?.debug(
       `saved in storage [${this.key().name()}]: ${JSON.stringify(obj)}`,
     );

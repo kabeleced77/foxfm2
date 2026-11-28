@@ -1,21 +1,25 @@
 import { IUserSetting } from "../Toolkit/UserSetting";
 
+export interface ITransferMarketSaveSoldPlayersSettingJson {
+  saveSoldPlayersActivated: Boolean;
+}
+
 export interface ITransferMarketSaveSoldPlayersSetting extends IUserSetting {
-  fromJson(jsonString: String): ITransferMarketSaveSoldPlayersSetting;
+  fromJson(json: unknown): ITransferMarketSaveSoldPlayersSetting;
+  toJson(): ITransferMarketSaveSoldPlayersSettingJson;
 }
 
 export class TransferMarketSaveSoldPlayersSetting implements ITransferMarketSaveSoldPlayersSetting {
-  constructor(
-    private saveSoldPlayersActivated: Boolean,
-  ) { }
+  constructor(private saveSoldPlayersActivated: Boolean) { }
 
-  public activated(): Boolean {
-    return this.saveSoldPlayersActivated;
+  public activated(): Boolean { return this.saveSoldPlayersActivated; }
+
+  public fromJson(json: unknown): ITransferMarketSaveSoldPlayersSetting {
+    const j = json as ITransferMarketSaveSoldPlayersSettingJson;
+    return new TransferMarketSaveSoldPlayersSetting(j.saveSoldPlayersActivated);
   }
 
-  public fromJson(jsonString: String): ITransferMarketSaveSoldPlayersSetting {
-    return new TransferMarketSaveSoldPlayersSetting(
-      jsonString["saveSoldPlayersActivated"],
-    )
+  public toJson(): ITransferMarketSaveSoldPlayersSettingJson {
+    return { saveSoldPlayersActivated: this.saveSoldPlayersActivated };
   }
 }

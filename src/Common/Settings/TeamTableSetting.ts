@@ -1,8 +1,15 @@
+export interface ITeamTableSettingJson {
+  extendStrengthColumn: boolean;
+  addAwpDiffColumn: boolean;
+  addNextStrengthColumn: boolean;
+}
+
 export interface ITeamTableSetting {
   extendStrengthColumnActivated(): boolean;
   addAwpDiffColumnActivated(): boolean;
   addNextStrengthColumnActivated(): boolean;
-  fromJson(jsonString: String): ITeamTableSetting;
+  fromJson(json: unknown): ITeamTableSetting;
+  toJson(): ITeamTableSettingJson;
 }
 
 export class TeamTableSetting implements ITeamTableSetting {
@@ -29,11 +36,19 @@ export class TeamTableSetting implements ITeamTableSetting {
   public addNextStrengthColumnActivated(): boolean {
     return this.addNextStrengthColumn;
   }
-  public fromJson(jsonString: String): ITeamTableSetting {
+  public fromJson(json: unknown): ITeamTableSetting {
+    const j = json as ITeamTableSettingJson;
     return new TeamTableSetting(
-      jsonString["extendStrengthColumn"],
-      jsonString["addAwpDiffColumn"],
-      jsonString["addNextStrengthColumn"]
-    )
+      j.extendStrengthColumn,
+      j.addAwpDiffColumn,
+      j.addNextStrengthColumn
+    );
+  }
+  public toJson(): ITeamTableSettingJson {
+    return {
+      extendStrengthColumn: this.extendStrengthColumn,
+      addAwpDiffColumn: this.addAwpDiffColumn,
+      addNextStrengthColumn: this.addNextStrengthColumn,
+    };
   }
 }
