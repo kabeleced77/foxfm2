@@ -9,7 +9,7 @@ export interface IRegisteredLoggingModule {
   name(): string;
   logLevel(): ILogLevel;
   changeLogLevel(level: ILogLevel): void;
-  fromJson(json: unknown): IRegisteredLoggingModule;
+  fromJson(json: IRegisteredLoggingModuleJson): IRegisteredLoggingModule;
   toJson(): IRegisteredLoggingModuleJson;
 }
 
@@ -26,9 +26,8 @@ export class RegisteredLoggingModule implements IRegisteredLoggingModule {
   public logLevel(): ILogLevel { return this.moduleLogLevel; }
   public changeLogLevel(logLevel: ILogLevel): void { this.moduleLogLevel = logLevel; }
 
-  public fromJson(json: unknown): IRegisteredLoggingModule {
-    const j = json as IRegisteredLoggingModuleJson;
-    return new RegisteredLoggingModule(j.moduleName, this.moduleLogLevel.fromJson(j.moduleLogLevel));
+  public fromJson(json: IRegisteredLoggingModuleJson): IRegisteredLoggingModule {
+    return new RegisteredLoggingModule(json.moduleName, this.moduleLogLevel.fromJson(json.moduleLogLevel));
   }
 
   public toJson(): IRegisteredLoggingModuleJson {

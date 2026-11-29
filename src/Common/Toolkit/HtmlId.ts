@@ -4,7 +4,7 @@ export interface IHtmlIdJson {
 
 export interface IHtmlId {
   id(): String;
-  fromJson(json: unknown): IHtmlId;
+  fromJson(json: IHtmlIdJson): IHtmlId;
   toJson(): IHtmlIdJson;
 }
 
@@ -14,9 +14,8 @@ export class HtmlId implements IHtmlId {
   constructor(id: String) { this.idString = id; }
   public id(): String { return this.idString; }
 
-  public fromJson(json: unknown): IHtmlId {
-    const j = json as IHtmlIdJson;
-    return new HtmlId(j.idString);
+  public fromJson(json: IHtmlIdJson): IHtmlId {
+    return new HtmlId(json.idString);
   }
 
   public toJson(): IHtmlIdJson { return { idString: this.idString }; }

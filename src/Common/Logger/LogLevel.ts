@@ -7,7 +7,7 @@ export interface ILogLevel {
   name(): string;
   level(): number;
   update(level: ILogLevel): void;
-  fromJson(json: unknown): ILogLevel;
+  fromJson(json: ILogLevelJson): ILogLevel;
   toJson(): ILogLevelJson;
 }
 
@@ -26,9 +26,8 @@ export class LogLevel implements ILogLevel {
     this.levelNumber = level.level();
     this.levelName = level.name();
   }
-  public fromJson(json: unknown): ILogLevel {
-    const j = json as ILogLevelJson;
-    return new LogLevel(j.levelName, j.levelNumber);
+  public fromJson(json: ILogLevelJson): ILogLevel {
+    return new LogLevel(json.levelName, json.levelNumber);
   }
   public toJson(): ILogLevelJson {
     return { levelName: this.levelName, levelNumber: this.levelNumber };

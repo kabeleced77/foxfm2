@@ -6,7 +6,7 @@ export interface ITransferMarketSellingDurationSettingsJson {
 export interface ITransferMarketSellingDurationSettings {
   activated(): boolean;
   defaultSellingDuration(): number;
-  fromJson(json: unknown): ITransferMarketSellingDurationSettings;
+  fromJson(json: ITransferMarketSellingDurationSettingsJson): ITransferMarketSellingDurationSettings;
   toJson(): ITransferMarketSellingDurationSettingsJson;
 }
 
@@ -22,9 +22,8 @@ export class TransferMarketSellingDurationSettings implements ITransferMarketSel
   public activated(): boolean { return this.changeDefaultSellingDurationActivated; }
   public defaultSellingDuration(): number { return this.defaultSellingDurationValue; }
 
-  public fromJson(json: unknown): ITransferMarketSellingDurationSettings {
-    const j = json as ITransferMarketSellingDurationSettingsJson;
-    return new TransferMarketSellingDurationSettings(j.changeDefaultSellingDurationActivated, j.defaultSellingDurationValue);
+  public fromJson(json: ITransferMarketSellingDurationSettingsJson): ITransferMarketSellingDurationSettings {
+    return new TransferMarketSellingDurationSettings(json.changeDefaultSellingDurationActivated, json.defaultSellingDurationValue);
   }
 
   public toJson(): ITransferMarketSellingDurationSettingsJson {

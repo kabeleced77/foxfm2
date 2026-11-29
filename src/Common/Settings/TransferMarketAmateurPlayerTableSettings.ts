@@ -10,7 +10,7 @@ export interface ITransferMarketAmateurPlayerTableSettings {
   extendStrengthColumnActivated(): boolean;
   addAwpDiffColumnActivated(): boolean;
   addNextStrengthColumnActivated(): boolean;
-  fromJson(json: unknown): ITransferMarketAmateurPlayerTableSettings;
+  fromJson(json: ITransferMarketAmateurPlayerTableSettingsJson): ITransferMarketAmateurPlayerTableSettings;
   toJson(): ITransferMarketAmateurPlayerTableSettingsJson;
 }
 
@@ -32,9 +32,8 @@ export class TransferMarketAmateurPlayerTableSettings implements ITransferMarket
   public addNextStrengthColumnActivated(): boolean { return this.addNextStrengthColumn; }
   public extendStrengthColumnActivated(): boolean { return this.extendStrengthColumn; }
 
-  public fromJson(json: unknown): TransferMarketAmateurPlayerTableSettings {
-    const j = json as ITransferMarketAmateurPlayerTableSettingsJson;
-    return new TransferMarketAmateurPlayerTableSettings(j.addAwpColumn, j.addAwpDiffColumn, j.addNextStrengthColumn, j.extendStrengthColumn);
+  public fromJson(json: ITransferMarketAmateurPlayerTableSettingsJson): ITransferMarketAmateurPlayerTableSettings {
+    return new TransferMarketAmateurPlayerTableSettings(json.addAwpColumn, json.addAwpDiffColumn, json.addNextStrengthColumn, json.extendStrengthColumn);
   }
 
   public toJson(): ITransferMarketAmateurPlayerTableSettingsJson {

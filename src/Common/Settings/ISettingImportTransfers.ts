@@ -4,6 +4,6 @@ export interface ISettingImportTransfersJson {
 
 export interface ISettingImportTransfers {
   activated(): boolean;
-  fromJson(json: unknown): ISettingImportTransfers;
+  fromJson(json: ISettingImportTransfersJson): ISettingImportTransfers;
   toJson(): ISettingImportTransfersJson;
 }

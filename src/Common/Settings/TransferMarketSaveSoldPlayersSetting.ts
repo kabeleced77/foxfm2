@@ -5,7 +5,7 @@ export interface ITransferMarketSaveSoldPlayersSettingJson {
 }
 
 export interface ITransferMarketSaveSoldPlayersSetting extends IUserSetting {
-  fromJson(json: unknown): ITransferMarketSaveSoldPlayersSetting;
+  fromJson(json: ITransferMarketSaveSoldPlayersSettingJson): ITransferMarketSaveSoldPlayersSetting;
   toJson(): ITransferMarketSaveSoldPlayersSettingJson;
 }
 
@@ -14,9 +14,8 @@ export class TransferMarketSaveSoldPlayersSetting implements ITransferMarketSave
 
   public activated(): Boolean { return this.saveSoldPlayersActivated; }
 
-  public fromJson(json: unknown): ITransferMarketSaveSoldPlayersSetting {
-    const j = json as ITransferMarketSaveSoldPlayersSettingJson;
-    return new TransferMarketSaveSoldPlayersSetting(j.saveSoldPlayersActivated);
+  public fromJson(json: ITransferMarketSaveSoldPlayersSettingJson): ITransferMarketSaveSoldPlayersSetting {
+    return new TransferMarketSaveSoldPlayersSetting(json.saveSoldPlayersActivated);
   }
 
   public toJson(): ITransferMarketSaveSoldPlayersSettingJson {

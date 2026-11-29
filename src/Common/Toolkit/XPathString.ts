@@ -1,14 +1,14 @@
-import { IUrl, IUrlJson, IUrlFieldJson } from "./Url"
+import { IUrl, IUrlJson } from "./Url"
 
 export interface IXPathInformationJson {
-  xPathUrlValue: IUrlJson | IUrlFieldJson;
+  xPathUrlValue: IUrlJson;
   xPathStringValue: String;
 }
 
 export interface IXPathInformation {
   xPathString(): String;
   xPathUrl(): IUrl;
-  fromJson(json: unknown): IXPathInformation;
+  fromJson(json: IXPathInformationJson): IXPathInformation;
   toJson(): IXPathInformationJson;
 }
 
@@ -24,9 +24,8 @@ export class XPathInformation implements IXPathInformation {
   public xPathUrl(): IUrl { return this.xPathUrlValue; }
   public xPathString(): String { return this.xPathStringValue; }
 
-  public fromJson(json: unknown): IXPathInformation {
-    const j = json as IXPathInformationJson;
-    return new XPathInformation(this.xPathUrlValue.fromJson(j.xPathUrlValue), j.xPathStringValue);
+  public fromJson(json: IXPathInformationJson): IXPathInformation {
+    return new XPathInformation(this.xPathUrlValue.fromJson(json.xPathUrlValue), json.xPathStringValue);
   }
 
   public toJson(): IXPathInformationJson {
@@ -43,7 +42,7 @@ export interface IXPathStringJson {
 
 export interface IXPathString {
   xPathString(): String;
-  fromJson(json: unknown): IXPathString;
+  fromJson(json: IXPathStringJson): IXPathString;
   toJson(): IXPathStringJson;
 }
 
@@ -51,9 +50,8 @@ export class XPathString implements IXPathString {
   private xPathStringValue: String;
   constructor(xPathString: String) { this.xPathStringValue = xPathString; }
   public xPathString(): String { return this.xPathStringValue; }
-  public fromJson(json: unknown): IXPathString {
-    const j = json as IXPathStringJson;
-    return new XPathString(j.xPathStringValue);
+  public fromJson(json: IXPathStringJson): IXPathString {
+    return new XPathString(json.xPathStringValue);
   }
   public toJson(): IXPathStringJson { return { xPathStringValue: this.xPathStringValue }; }
 }

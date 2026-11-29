@@ -1,5 +1,5 @@
 import { ArrayInStorage } from "../../Common/ArrayInStorage";
-import { StrengthLimits } from "../../Common/StrengthLimits";
+import { IStrengthLimits, IStrengthLimitsJson, StrengthLimits } from "../../Common/StrengthLimits";
 import { StrengthsLimits } from "../../Common/StrengthsLimits";
 import { StadiumPrices } from "../../Common/StadiumPrices";
 import { StadiumEntryPrice } from "../../Common/StadiumEntryPrice";
@@ -16,7 +16,7 @@ import { HtmlId } from "../../Common/Toolkit/HtmlId";
 import { Url } from "../../Common/Toolkit/Url";
 import { XPathString } from "../../Common/Toolkit/XPathString";
 
-function expectJsonRoundTrip(value: { toJson(): unknown; fromJson(json: unknown): { toJson(): unknown } }): void {
+function expectJsonRoundTrip<TJson>(value: { toJson(): TJson; fromJson(json: TJson): { toJson(): TJson } }): void {
   const json = value.toJson();
   expect(value.fromJson(json).toJson()).toEqual(json);
 }
@@ -32,7 +32,7 @@ test("Strength JSON round trips and keeps private-field keys", () => {
 });
 
 test("ArrayInStorage JSON round trips", () => {
-  const value = new ArrayInStorage([new StrengthLimits(1, 2, 3)]);
+  const value = new ArrayInStorage<IStrengthLimits, IStrengthLimitsJson>([new StrengthLimits(1, 2, 3)]);
   expect(value.toJson()).toEqual({ arrayValue: [value.array()[0].toJson()] });
   expectJsonRoundTrip(value);
 });
@@ -94,6 +94,18 @@ test("Logger and toolkit JSON round trips", () => {
   expectJsonRoundTrip(modules);
 
   expect(new HtmlId("id" as unknown as String).toJson()).toEqual({ idString: "id" });
-  expect(new Url("https://example.test").toJson()).toEqual({ urlString: "https://example.test" });
+  expect(new Url("https://example.test").toJson()).toEqual({ urlField: "https://example.test" });
   expect(new XPathString("//div" as unknown as String).toJson()).toEqual({ xPathStringValue: "//div" });
+});
+
+test("Url JSON uses urlField and accepts legacy urlString", () => {
+  const url = new Url("https://example.test");
+
+  expect(url.toJson()).toEqual({ urlField: "https://example.test" });
+  expect(url.fromJson({ urlField: "https://canonical.test" }).url()).toBe("https://canonical.test");
+  expect(url.fromJson({ urlString: "https://legacy.test" }).url()).toBe("https://legacy.test");
+  expect(url.fromJson({
+    urlField: "https://canonical.test",
+    urlString: "https://legacy.test",
+  }).url()).toBe("https://canonical.test");
 });

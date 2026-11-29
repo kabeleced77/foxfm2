@@ -1,4 +1,4 @@
-export interface ITypeInStorage<T> {
-  fromJson(json: unknown): T;
-  toJson(): unknown;
+export interface ITypeInStorage<T, TJson = unknown> {
+  fromJson(json: TJson): T;
+  toJson(): TJson;
 }

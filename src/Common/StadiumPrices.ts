@@ -34,7 +34,7 @@ export interface IStadiumPrices {
   price(block: string, kind: string): number;
   withBasePrice(kind: string, price: number): IStadiumPrices;
   withOffsetPrice(block: string, kind: string, price: number): IStadiumPrices;
-  fromJson(json: unknown): IStadiumPrices;
+  fromJson(json: IStadiumPricesJson): IStadiumPrices;
   toJson(): IStadiumPricesJson;
 }
 
@@ -81,9 +81,8 @@ export class StadiumPrices implements IStadiumPrices {
       this.limits,
     );
   }
-  public fromJson(json: unknown): IStadiumPrices {
-    const j = json as IStadiumPricesJson;
-    return new StadiumPrices(j?.base ?? {}, j?.offsets ?? {}, this.limits);
+  public fromJson(json: IStadiumPricesJson): IStadiumPrices {
+    return new StadiumPrices(json?.base ?? {}, json?.offsets ?? {}, this.limits);
   }
   public toJson(): IStadiumPricesJson {
     return {

@@ -18,7 +18,7 @@ export interface ITransferMarketSearchResultTableSettings {
   addAwpColumnActivated(): boolean;
   addAwpDiffColumnActivated(): boolean;
   addNextStrengthColumnActivated(): boolean;
-  fromJson(json: unknown): ITransferMarketSearchResultTableSettings;
+  fromJson(json: ITransferMarketSearchResultTableSettingsJson): ITransferMarketSearchResultTableSettings;
   toJson(): ITransferMarketSearchResultTableSettingsJson;
 }
 
@@ -53,17 +53,16 @@ export class TransferMarketSearchResultTableSettings implements ITransferMarketS
   public addTransferPriceNextAgeStrengthColumnActivated() { return this.addColumnTransferPriceNextAgeCurrentStrength; }
   public addTransferPriceNextAgeNextStrengthColumnActivated() { return this.addColumnTransferPriceNextAgeNextStrength; }
 
-  public fromJson(json: unknown): ITransferMarketSearchResultTableSettings {
-    const j = json as ITransferMarketSearchResultTableSettingsJson;
+  public fromJson(json: ITransferMarketSearchResultTableSettingsJson): ITransferMarketSearchResultTableSettings {
     return new TransferMarketSearchResultTableSettings(
-      j.extendStrengthColumn,
-      j.addAwpColumn,
-      j.addAwpDiffColumn,
-      j.addNextStrengthColumn,
-      j.addColumnTransferPriceCurrentStrength,
-      j.addColumnTransferPriceNextStrength,
-      j.addColumnTransferPriceNextAgeCurrentStrength,
-      j.addColumnTransferPriceNextAgeNextStrength,
+      json.extendStrengthColumn,
+      json.addAwpColumn,
+      json.addAwpDiffColumn,
+      json.addNextStrengthColumn,
+      json.addColumnTransferPriceCurrentStrength,
+      json.addColumnTransferPriceNextStrength,
+      json.addColumnTransferPriceNextAgeCurrentStrength,
+      json.addColumnTransferPriceNextAgeNextStrength,
     );
   }
 

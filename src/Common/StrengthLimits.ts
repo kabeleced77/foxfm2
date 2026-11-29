@@ -8,7 +8,7 @@ export interface IStrengthLimits {
   value(): number;
   wage(): number;
   awpPoints(): number;
-  fromJson(json: unknown): IStrengthLimits;
+  fromJson(json: IStrengthLimitsJson): IStrengthLimits;
   toJson(): IStrengthLimitsJson;
 }
 
@@ -39,12 +39,11 @@ export class StrengthLimits implements IStrengthLimits {
     return this.awpsOfStrength;
   }
 
-  public fromJson(json: unknown): IStrengthLimits {
-    const j = json as IStrengthLimitsJson;
+  public fromJson(json: IStrengthLimitsJson): IStrengthLimits {
     return new StrengthLimits(
-      j.valueOfStrength,
-      j.wageOfStrength,
-      j.awpsOfStrength
+      json.valueOfStrength,
+      json.wageOfStrength,
+      json.awpsOfStrength
     );
   }
 

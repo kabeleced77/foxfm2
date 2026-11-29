@@ -10,7 +10,7 @@ export interface IStadiumEntryPrices {
   league(): IStadiumEntryPrice;
   friendly(): IStadiumEntryPrice;
   cup(): IStadiumEntryPrice;
-  fromJson(json: unknown): IStadiumEntryPrices;
+  fromJson(json: IStadiumEntryPricesJson): IStadiumEntryPrices;
   toJson(): IStadiumEntryPricesJson;
 }
 
@@ -29,12 +29,11 @@ export class StadiumEntryPrices implements IStadiumEntryPrices {
   public friendly() { return this.priceFriendly; }
   public cup() { return this.priceCup; }
 
-  public fromJson(json: unknown): IStadiumEntryPrices {
-    const j = json as IStadiumEntryPricesJson;
+  public fromJson(json: IStadiumEntryPricesJson): IStadiumEntryPrices {
     return new StadiumEntryPrices(
-      this.priceLeague.fromJson(j.priceLeague),
-      this.priceFriendly.fromJson(j.priceFriendly),
-      this.priceCup.fromJson(j.priceCup),
+      this.priceLeague.fromJson(json.priceLeague),
+      this.priceFriendly.fromJson(json.priceFriendly),
+      this.priceCup.fromJson(json.priceCup),
     );
   }
 

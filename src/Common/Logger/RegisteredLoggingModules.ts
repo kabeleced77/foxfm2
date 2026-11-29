@@ -11,7 +11,7 @@ export interface IRegisteredLoggingModules {
   moduleByName(name: String): IRegisteredLoggingModule | undefined;
   add(module: IRegisteredLoggingModule): void;
   update(module: IRegisteredLoggingModule): void;
-  fromJson(json: unknown): IRegisteredLoggingModules;
+  fromJson(json: IRegisteredLoggingModulesJson): IRegisteredLoggingModules;
   toJson(): IRegisteredLoggingModulesJson;
 }
 
@@ -34,10 +34,9 @@ export class RegisteredLoggingModules implements IRegisteredLoggingModules {
     else throw Error(`Could not update module as it is not registered: ${module.name()}.`);
   }
 
-  public fromJson(json: unknown): IRegisteredLoggingModules {
-    const j = json as IRegisteredLoggingModulesJson;
+  public fromJson(json: IRegisteredLoggingModulesJson): IRegisteredLoggingModules {
     return new RegisteredLoggingModules(
-      j.loggingModules.map((module: IRegisteredLoggingModuleJson) =>
+      json.loggingModules.map((module: IRegisteredLoggingModuleJson) =>
         new RegisteredLoggingModule("", new LogLevelOff()).fromJson(module),
       ),
     );

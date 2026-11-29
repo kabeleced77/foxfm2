@@ -1,15 +1,13 @@
 export interface IUrlJson {
-  urlString: string | RegExp;
-}
-
-export interface IUrlFieldJson {
-  urlField: string | RegExp;
+  // urlString is a legacy key kept for backward-compatible deserialization.
+  urlString?: string | RegExp;
+  urlField?: string | RegExp;
 }
 
 export interface IUrl {
   url(): string | RegExp;
-  fromJson(json: unknown): IUrl;
-  toJson(): IUrlJson | IUrlFieldJson;
+  fromJson(json: IUrlJson): IUrl;
+  toJson(): IUrlJson;
 }
 
 export class Url implements IUrl {
@@ -18,10 +16,10 @@ export class Url implements IUrl {
   constructor(url: string | RegExp) { this.urlString = url; }
   public url(): string | RegExp { return this.urlString; }
 
-  public fromJson(json: unknown): IUrl {
-    const j = json as IUrlJson;
-    return new Url(j.urlString);
+  public fromJson(json: IUrlJson): IUrl {
+    const url = json.urlField ?? json.urlString;
+    return new Url(url ?? "");
   }
 
-  public toJson(): IUrlJson | IUrlFieldJson { return { urlString: this.urlString }; }
+  public toJson(): IUrlJson { return { urlField: this.urlString }; }
 }

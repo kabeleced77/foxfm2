@@ -10,7 +10,7 @@ export interface IStadiumOverallEntryPrices {
   activate(status: boolean): void;
   prices(): IStadiumEntryPrices;
   updatePrices(prices: IStadiumEntryPrices): void;
-  fromJson(json: unknown): IStadiumOverallEntryPrices;
+  fromJson(json: IStadiumOverallEntryPricesJson): IStadiumOverallEntryPrices;
   toJson(): IStadiumOverallEntryPricesJson;
 }
 
@@ -28,11 +28,10 @@ export class StadiumOverallEntryPrices implements IStadiumOverallEntryPrices {
   public prices(): IStadiumEntryPrices { return this.overallPrices; }
   public updatePrices(prices: IStadiumEntryPrices): void { this.overallPrices = prices; }
 
-  public fromJson(json: unknown): IStadiumOverallEntryPrices {
-    const j = json as IStadiumOverallEntryPricesJson;
+  public fromJson(json: IStadiumOverallEntryPricesJson): IStadiumOverallEntryPrices {
     return new StadiumOverallEntryPrices(
-      j.overallPricesActivated,
-      this.overallPrices.fromJson(j.overallPrices),
+      json.overallPricesActivated,
+      this.overallPrices.fromJson(json.overallPrices),
     );
   }
 

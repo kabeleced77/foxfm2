@@ -17,9 +17,11 @@ Gemeinsamer Code liegt in `src/Common` (Domäne, Settings, Toolkit, Logger, Inde
 - Fast alles ist **Interface `IXxx` + Klasse `Xxx`**, Abhängigkeiten per Konstruktor-Injektion.
 - Objekt-Stil: kleine Klassen, Zugriff über Methoden (`value()`, `name()`), keine öffentlichen Felder (Ausnahme: Messaging-/DataModel-Klassen, die serialisiert werden und deshalb öffentliche Properties haben).
 - Wrapper-Typen `Number`/`String` statt `number`/`string` sind üblich (Altlast, nicht angleichen ohne Grund).
-- `fromJson(json: unknown)`: jede Klasse, die in Storage landet, kann sich aus dem gespeicherten JSON neu aufbauen.
-- Pro Klasse gibt es ein exportiertes `XxxJson`-Interface. Seine Felder legen die bisherigen privaten Feldnamen als JSON-Schlüssel fest (z.B. `valueOfStrength`, `strengthLimitsArray`). `fromJson` castet `json` auf `XxxJson` und baut daraus eine neue Instanz; `toJson` baut das Objekt explizit aus den privaten Feldern auf.
-- Verschachtelte Objekte verwenden ihre eigenen `XxxJson`-Typen: `toJson()` ruft Kind-`toJson()` auf, `fromJson()` ruft Kind-`fromJson()` auf. Die JSON-Schlüssel sind damit an `XxxJson` festgelegt und nicht länger implizit an Feldnamen oder Stringliteral-Zugriffe gebunden.
+- Jede Klasse, die in Storage landet, kann sich über `fromJson(json: IXxxJson): IXxx` aus dem gespeicherten JSON neu aufbauen.
+- `ITypeInStorage<T, TJson = unknown>` definiert `fromJson(json: TJson): T` und `toJson(): TJson`; migrierte Klassen geben ihren konkreten `IXxxJson`-Typ an.
+- Pro Klasse gibt es ein exportiertes `IXxxJson`-Interface. Seine Felder legen die bisherigen privaten Feldnamen als JSON-Schlüssel fest (z.B. `valueOfStrength`, `strengthLimitsArray`). `fromJson(json: IXxxJson)` baut direkt daraus eine neue Instanz und verwendet keine internen Casts; `toJson()` baut das Objekt explizit aus den privaten Feldern auf.
+- Verschachtelte Objekte verwenden ihre eigenen `IYyyJson`-Typen: `toJson()` ruft Kind-`toJson()` auf, `fromJson()` ruft Kind-`fromJson()` mit dem typisierten Kind-JSON auf. Die JSON-Schlüssel sind damit an `I…Json` festgelegt und nicht länger implizit an Feldnamen oder Stringliteral-Zugriffe gebunden.
+- Auch `IUrl` und seine Implementierungen behalten im Rahmen der Migration `fromJson()` und `toJson()` sowie ein typisiertes `IUrlJson`. Der kanonische Schlüssel ist `urlField`; `urlString` wird nur für Abwärtskompatibilität beim Deserialisieren gelesen. Aufräumen dieser Legacy-Kompatibilität und nicht verwendeter URL-Serialisierung bleibt eine spätere Aufgabe und ist nicht Teil dieses Refactors.
 - Einrückung 2 Spaces, Prettier (`singleQuote`, `printWidth 100`, `trailingComma all`).
 
 ## 3. Settings (Persistenz in `browser.storage.local`)
@@ -114,7 +116,7 @@ Nachrichtentypen (`name`): `/indexedDb/addMatchday`, `/indexedDb/addClub`, `/imp
 ## 10. Checklisten
 
 **Neue Einstellung für eine bestehende Erweiterung:**
-Feld + Getter + exportiertes `XxxJson`-Interface + `fromJson(json: unknown)` + `toJson(): XxxJson` in der Settings-Klasse → Default in Content Script *und* Settings-Seite anpassen → Checkbox in der Sektion → Ressource (de/en + Klasse) → Auswertung in der `…Table`-Klasse. Verschachtelte Objekte serialisieren über ihre eigenen Json-Typen und Methoden.
+Feld + Getter + exportiertes `IXxxJson`-Interface + `fromJson(json: IXxxJson): IXxx` + `toJson(): IXxxJson` in der Settings-Klasse → Default in Content Script *und* Settings-Seite anpassen → Checkbox in der Sektion → Ressource (de/en + Klasse) → Auswertung in der `…Table`-Klasse. Verschachtelte Objekte serialisieren über ihre eigenen `IYyyJson`-Typen und Methoden.
 
 **Neue Spalte in einer OFM-Tabelle:**
 Setting (s.o.) → in `extend()` der Table-Klasse `table.addColumn(new HtmlTableColumn(header, zellen, spaltenindex))` → Spaltenindex der nachfolgenden Spalten beachten (Zähler `columnNumber++`).

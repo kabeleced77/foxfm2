@@ -11,7 +11,7 @@ export interface IStrengthsLimits {
   strengthLimitsByAwp(awps: Number): IStrengthLimits;
   strengthsLimits(): Array<IStrengthLimits>;
   update(strengthLimits: IStrengthLimits): void;
-  fromJson(json: unknown): IStrengthsLimits;
+  fromJson(json: IStrengthsLimitsJson): IStrengthsLimits;
   toJson(): IStrengthsLimitsJson;
 }
 
@@ -49,11 +49,10 @@ export class StrengthsLimits implements IStrengthsLimits {
     }
   }
 
-  public fromJson(json: unknown): IStrengthsLimits {
-    const j = json as IStrengthsLimitsJson;
+  public fromJson(json: IStrengthsLimitsJson): IStrengthsLimits {
     if (this.strengthLimitsArray.length) {
       return new StrengthsLimits(
-        j.strengthLimitsArray.map((strengthLevel: IStrengthLimitsJson) =>
+        json.strengthLimitsArray.map((strengthLevel: IStrengthLimitsJson) =>
           this.strengthLimitsArray[0].fromJson(strengthLevel),
         ),
       );
