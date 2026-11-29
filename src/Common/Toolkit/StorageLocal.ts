@@ -25,20 +25,18 @@ export class StorageLocal<T extends ITypeInStorage<T>> implements ISetting<T> {
       `update in storage [${this.key().name()}]: ${JSON.stringify(this.value())}`,
     );
     var updatedValue = updateCurrentValue(await this.value());
-    this.save(updatedValue);
+    await this.save(updatedValue);
   }
 
-  public save(value: T): Promise<void> {
+  public async save(value: T): Promise<void> {
     var obj: { [key: string]: unknown } = {};
     obj[this.storageKey.name().toString()] = value.toJson();
     this.logger?.debug(
       `saved in storage [${this.key().name()}]: ${JSON.stringify(obj)}`,
     );
-    return browser.storage.local.set(obj).then(() => {
-      this.logger?.debug(
-        `saved in storage [${this.key().name()}]: ${JSON.stringify(obj)}`,
-      );
-    });
+    await browser.storage.local.set(obj);
+    this.logger?.debug(
+      `saved in storage [${this.key().name()}]: ${JSON.stringify(obj)}`);
   }
 
   public value(): Promise<T> {

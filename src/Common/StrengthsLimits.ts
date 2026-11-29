@@ -1,5 +1,4 @@
 import { IStrengthLimits, IStrengthLimitsJson } from "./StrengthLimits";
-import { StrengthLimits } from "./StrengthLimits";
 import { StrengthLimitsNotFound } from "./StrengthLimitsNotFound";
 
 export interface IStrengthsLimitsJson {
