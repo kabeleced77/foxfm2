@@ -7,4 +7,12 @@ export class StrengthLimitsNotFound
   constructor() {
     super(-1, -1, -1);
   }
+
+  public wage(): number {
+    return -1;
+  }
+
+  public awpDifference(_awps: number): number {
+    return 0;
+  }
 }

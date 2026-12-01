@@ -1,4 +1,5 @@
 import { IAwp } from "./Toolkit/Awp";
+import { IStrengthLimits } from "./StrengthLimits";
 import { IStrengthsLimits } from "./StrengthsLimits";
 
 export interface IStrengthLevel {
@@ -34,10 +35,14 @@ export class StrengthLevel implements IStrengthLevel {
     return this.strengthsLimits.strengthLimitsByAwp(this.awpField.awpPoints()).value();
   }
   public missingAwpsToNextStrengthValue(): Number {
-    let nextStrengthLimits = this.strengthsLimits.strengthLimits(this.actualStrengthValue().valueOf() + 1);
-    return this.awpField.awpPoints().valueOf() - nextStrengthLimits.awpPoints().valueOf();
+    return this.nextStrengthLimits().awpDifference(this.awpField.awpPoints().valueOf());
   }
   public nextStrengthValue(): Number {
-    return this.actualStrengthValue().valueOf() + 1;
+    return this.nextStrengthLimits().value();
+  }
+
+  // at the highest strength this is a StrengthLimitsNotFound, which needs no special handling
+  private nextStrengthLimits(): IStrengthLimits {
+    return this.strengthsLimits.nextStrengthLimits(this.actualStrengthValue());
   }
 }

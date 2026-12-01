@@ -11,7 +11,7 @@ import {
   RessourceSettingsPageStrengthAwpLimitsImportSuccess,
 } from "../../Common/Ressource";
 import { StrengthsLimitsSetting } from "../../Common/Settings/StrengthsLimitsSetting";
-import { StrengthLimits } from "../../Common/StrengthLimits";
+import { IStrengthLimits, StrengthLimits } from "../../Common/StrengthLimits";
 import SettingsForm from "../Components/SettingsForm";
 
 interface ISettingsStrengthAwpImportProps {
@@ -41,19 +41,23 @@ const SettingsStrengthAwpImport: React.FC<ISettingsStrengthAwpImportProps> = ({ 
       throw new Error("ofm.strengthlevel.importerror");
     }
 
+    // collect all pairs first, so that the result is validated and saved as a whole
+    const importedLimits: IStrengthLimits[] = [];
     let strDebug = "";
     for (let i = 0; i + 1 < matched.length; i += 2) {
       const strengthlevel = parseInt(matched[i], 10);
       const strengthlevelawps = parseInt(matched[i + 1], 10);
       if (strengthlevel > 0) {
         strDebug += `${strengthlevel} - ${strengthlevelawps}; `;
+        // an unknown strength has no wage yet, StrengthLimits then uses the default wage
         const currentStrengthLimits = await settingsModel.strengthLevel(strengthlevel);
-        await settingsModel.changeStrengthLimits(
+        importedLimits.push(
           new StrengthLimits(strengthlevel, currentStrengthLimits.wage(), strengthlevelawps),
         );
       }
     }
 
+    await settingsModel.changeStrengthsLimits(importedLimits);
     easyLogger.debug(strDebug);
   };
 

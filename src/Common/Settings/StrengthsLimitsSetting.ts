@@ -3,6 +3,7 @@ import { IStrengthLimits } from '../StrengthLimits'
 import { StrengthLimits } from '../StrengthLimits'
 import { IStrengthsLimits } from '../StrengthsLimits'
 import { StrengthsLimits } from '../StrengthsLimits'
+import { StrengthDefaultWage } from '../StrengthDefaultWage'
 import { StorageLocal } from "../Toolkit/StorageLocal";
 import { SettingNameStrengthsLimits } from './SettingNameStrengthsLimits';
 
@@ -17,37 +18,18 @@ export class StrengthsLimitsSetting implements IStrengthsLimitsSetting {
   private strengthsLimitsSetting: ISetting<IStrengthsLimits>;
 
   constructor() {
+    const defaultWage = new StrengthDefaultWage();
+    // AWP limits of the strengths 1, 2, 3, ... (index + 1 = strength)
+    const defaultAwps: number[] = [
+      0, 96, 293, 542, 905, 1388, 1973, 2751, 3703, 4727, 5755, 6794, 7906, 9050,
+      10192, 11302, 12389, 13474, 14503, 15490, 16540, 17515, 18460, 19706, 20431,
+      20783, 21030,
+    ];
     this.strengthsLimitsSetting = new StorageLocal<IStrengthsLimits>(
       new SettingNameStrengthsLimits(),
-      new StrengthsLimits([
-        new StrengthLimits(1, 1111, 0),
-        new StrengthLimits(2, 2222, 96),
-        new StrengthLimits(3, 3333, 293),
-        new StrengthLimits(4, 4444, 542),
-        new StrengthLimits(5, 5555, 905),
-        new StrengthLimits(6, 6666, 1388),
-        new StrengthLimits(7, 7777, 1973),
-        new StrengthLimits(8, 8888, 2751),
-        new StrengthLimits(9, 9999, 3703),
-        new StrengthLimits(10, 101010, 4727),
-        new StrengthLimits(11, 111111, 5755),
-        new StrengthLimits(12, 121212, 6794),
-        new StrengthLimits(13, 131313, 7906),
-        new StrengthLimits(14, 131313, 9050),
-        new StrengthLimits(15, 131313, 10192),
-        new StrengthLimits(16, 131313, 11302),
-        new StrengthLimits(17, 131313, 12389),
-        new StrengthLimits(18, 131313, 13474),
-        new StrengthLimits(19, 131313, 14503),
-        new StrengthLimits(20, 131313, 15490),
-        new StrengthLimits(21, 131313, 16540),
-        new StrengthLimits(22, 131313, 17515),
-        new StrengthLimits(23, 131313, 18460),
-        new StrengthLimits(24, 131313, 19706),
-        new StrengthLimits(25, 131313, 20431),
-        new StrengthLimits(26, 131313, 20783),
-        new StrengthLimits(27, 131313, 21030)
-      ])
+      new StrengthsLimits(
+        defaultAwps.map((awps, i) => new StrengthLimits(i + 1, defaultWage.wage(i + 1), awps)),
+      ),
     );
   }
 
@@ -62,9 +44,8 @@ export class StrengthsLimitsSetting implements IStrengthsLimitsSetting {
 
   public async changeStrengthsLimits(strengthLevelsLimits: Array<IStrengthLimits>): Promise<void> {
     await this.strengthsLimitsSetting.update((currentStrengthsLimits) => {
-      strengthLevelsLimits.forEach((strengthLimits) => {
-        currentStrengthsLimits.update(strengthLimits);
-      });
+      // validated as a whole; throws (and nothing is saved) if the result is invalid
+      currentStrengthsLimits.updateAll(strengthLevelsLimits);
       return currentStrengthsLimits;
     });
   }

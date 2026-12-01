@@ -1,3 +1,5 @@
+import { StrengthDefaultWage } from "./StrengthDefaultWage";
+
 export interface IStrengthLimitsJson {
   valueOfStrength: number;
   wageOfStrength: number;
@@ -8,6 +10,8 @@ export interface IStrengthLimits {
   value(): number;
   wage(): number;
   awpPoints(): number;
+  /** Difference between the given AWPs and the AWP limit of this strength (awps - awpPoints()). */
+  awpDifference(awps: number): number;
   fromJson(json: IStrengthLimitsJson): IStrengthLimits;
   toJson(): IStrengthLimitsJson;
 }
@@ -23,7 +27,10 @@ export class StrengthLimits implements IStrengthLimits {
     awpsOfStrength: number
   ) {
     this.valueOfStrength = strengthValue;
-    this.wageOfStrength = wageOfStrength;
+    // A wage is always positive. Anything else (e.g. -1 stored by earlier versions)
+    // is replaced by the default wage of the strength.
+    this.wageOfStrength =
+      wageOfStrength > 0 ? wageOfStrength : new StrengthDefaultWage().wage(strengthValue);
     this.awpsOfStrength = awpsOfStrength;
   }
 
@@ -37,6 +44,10 @@ export class StrengthLimits implements IStrengthLimits {
 
   public awpPoints(): number {
     return this.awpsOfStrength;
+  }
+
+  public awpDifference(awps: number): number {
+    return awps - this.awpsOfStrength;
   }
 
   public fromJson(json: IStrengthLimitsJson): IStrengthLimits {
