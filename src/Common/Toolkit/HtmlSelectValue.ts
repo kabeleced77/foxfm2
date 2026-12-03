@@ -1,12 +1,12 @@
 import { IValue } from "./IValue";
 import { IXPathFirstResult } from "./IXPathFirstResult";
 
-export class HtmlSelectValue implements IValue<String> {
+export class HtmlSelectValue implements IValue<string> {
   constructor(
     private readonly moSelect: IXPathFirstResult<HTMLSelectElement>,
   ) { }
 
-  public value(): String {
+  public value(): string {
     return this.moSelect
       .node()
       .value;

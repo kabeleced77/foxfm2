@@ -6,35 +6,35 @@ export interface ISplitString<T1, T2> {
   secondValue(): T2;
 }
 
-export class SplitStringToNumbers implements ISplitString<Number, Number> {
-  private readonly string: String;
-  private readonly splitBy: String;
-  private readonly decimalPoint: String;
+export class SplitStringToNumbers implements ISplitString<number, number> {
+  private readonly string: string;
+  private readonly splitBy: string;
+  private readonly decimalPoint: string;
 
   constructor(
-    string: String,
-    splitBy: String,
-    decimalPoint: String
+    string: string,
+    splitBy: string,
+    decimalPoint: string
   ) {
     this.string = string;
     this.splitBy = splitBy;
     this.decimalPoint = decimalPoint;
   }
 
-  public firstValue(): Number {
+  public firstValue(): number {
     const splittedString = this.split();
     return new NumberFromString(
-      new Value<String>(splittedString.length >= 1 ? splittedString[0].trim() : ""),
+      new Value<string>(splittedString.length >= 1 ? splittedString[0].trim() : ''),
       this.decimalPoint).value();
   }
-  public secondValue(): Number {
+  public secondValue(): number {
     const splittedString = this.split();
     return new NumberFromString(
-      new Value<String>(splittedString.length >= 2 ? splittedString[1].trim() : ""),
+      new Value<string>(splittedString.length >= 2 ? splittedString[1].trim() : ''),
       this.decimalPoint).value();
   }
 
   private split(): string[] {
-    return this.string.split(this.splitBy.valueOf());
+    return this.string.split(this.splitBy);
   }
 }

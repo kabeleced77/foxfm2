@@ -6,17 +6,17 @@ export interface ISplitStrings<T1, T2> {
   secondValues(): IValues<T2>;
 }
 
-export class SplitStringsToNumbers implements ISplitStrings<Number, Number> {
-  private readonly strings: IValues<String>;
-  private readonly splitBy: String;
-  private readonly decimalPoint: String;
-  private firstValuesOfStrings: Number[];
-  private secondValuesOfStrings: Number[];
+export class SplitStringsToNumbers implements ISplitStrings<number, number> {
+  private readonly strings: IValues<string>;
+  private readonly splitBy: string;
+  private readonly decimalPoint: string;
+  private firstValuesOfStrings: number[];
+  private secondValuesOfStrings: number[];
 
   constructor(
-    strings: IValues<String>,
-    splitBy: String,
-    decimalPoint: String
+    strings: IValues<string>,
+    splitBy: string,
+    decimalPoint: string
   ) {
     this.strings = strings;
     this.splitBy = splitBy;
@@ -25,13 +25,13 @@ export class SplitStringsToNumbers implements ISplitStrings<Number, Number> {
     this.secondValuesOfStrings = [];
   }
 
-  firstValues(): IValues<Number> {
+  firstValues(): IValues<number> {
     if (this.strings.values().length !== this.firstValuesOfStrings.length) this.split();
-    return new Values<Number>(this.firstValuesOfStrings);
+    return new Values<number>(this.firstValuesOfStrings);
   }
-  secondValues(): IValues<Number>{
+  secondValues(): IValues<number>{
     if (this.strings.values().length !== this.secondValuesOfStrings.length) this.split();
-    return new Values<Number>(this.secondValuesOfStrings);
+    return new Values<number>(this.secondValuesOfStrings);
   }
   private split(): void {
     this.strings.values().forEach(string => {

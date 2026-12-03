@@ -6,9 +6,9 @@ export interface IStrengthLimitsJson {
 }
 
 export interface IStrengthLimits {
-  strengthLimit(strength: Number): IStrengthLimit;
-  nextStrengthLimit(strength: Number): IStrengthLimit;
-  strengthLimitByAwp(awps: Number): IStrengthLimit;
+  strengthLimit(strength: number): IStrengthLimit;
+  nextStrengthLimit(strength: number): IStrengthLimit;
+  strengthLimitByAwp(awps: number): IStrengthLimit;
   array(): Array<IStrengthLimit>;
   update(strengthLimit: IStrengthLimit): void;
   updateAll(strengthLimits: Array<IStrengthLimit>): void;
@@ -24,20 +24,20 @@ export class StrengthLimits implements IStrengthLimits {
     this.limitsByStrength = this.mapOf(strengthLimits);
   }
 
-  public strengthLimit(strength: Number): IStrengthLimit {
-    return this.limitsByStrength.get(strength.valueOf()) ?? new StrengthLimitNotFound();
+  public strengthLimit(strength: number): IStrengthLimit {
+    return this.limitsByStrength.get(strength) ?? new StrengthLimitNotFound();
   }
 
-  public nextStrengthLimit(strength: Number): IStrengthLimit {
+  public nextStrengthLimit(strength: number): IStrengthLimit {
     return (
-      this.array().find((limits) => limits.value() > strength.valueOf()) ??
+      this.array().find((limits) => limits.value() > strength) ??
       new StrengthLimitNotFound()
     );
   }
 
-  public strengthLimitByAwp(awps: Number): IStrengthLimit {
+  public strengthLimitByAwp(awps: number): IStrengthLimit {
     const sorted = this.array();
-    const reached = sorted.filter((limits) => limits.awpPoints() <= awps.valueOf());
+    const reached = sorted.filter((limits) => limits.awpPoints() <= awps);
     if (reached.length > 0) return reached[reached.length - 1];
     // below the lowest limit: the lowest strength is the best answer
     return sorted.length > 0 ? sorted[0] : new StrengthLimitNotFound();

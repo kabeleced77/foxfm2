@@ -78,11 +78,11 @@ export class ImportedPlayerTransfers implements IImportedPlayerTransfers {
       this.log.debug(`first row: ${columnValues}`);
       this.log.debug(`number of rows of 2nd table: ${transferTable.rows.length}`);
 
-      let colIdxNumber = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportNumber.value()).valueOf();
-      let colIdxPosition = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportPosition.value()).valueOf();
-      let colIdxAge = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportAge.value()).valueOf();
-      let colIdxStrength = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportStrength.value()).valueOf();
-      let colIdxPrice = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportPrice.value()).valueOf();
+      let colIdxNumber = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportNumber.value());
+      let colIdxPosition = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportPosition.value());
+      let colIdxAge = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportAge.value());
+      let colIdxStrength = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportStrength.value());
+      let colIdxPrice = this.columnIndex(transferTableFirstRow, this.ressourcePlayerTransferImportPrice.value());
 
       let playerTransfersIDb = new PlayerTransfersIDb(this.dataBase);
 
@@ -120,16 +120,16 @@ export class ImportedPlayerTransfers implements IImportedPlayerTransfers {
     }
   }
 
-  private stringToNumberArray(value: String): Number {
+  private stringToNumberArray(value: string): number {
     return new NumberFromString(
-      new Value<String>(
+      new Value<string>(
         value,
       ),
-      ""
+      ''
     ).value();
   }
 
-  private columnIndex(row: HTMLTableRowElement, name: String): Number {
+  private columnIndex(row: HTMLTableRowElement, name: string): number {
     let index = -1;
     for (let i = 0; i < row.cells.length; i++) {
       if (row.cells.item(i)!.innerHTML === name) {

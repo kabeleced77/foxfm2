@@ -9,7 +9,7 @@ import { SettingNameStrengthLimits } from './SettingNameStrengthLimits';
 
 export interface IStrengthLimitsSetting {
   strengthLimits(): Promise<IStrengthLimits>;
-  strengthLimit(strength: Number): Promise<IStrengthLimit>;
+  strengthLimit(strength: number): Promise<IStrengthLimit>;
   changeStrengthLimits(strengthLimits: Array<IStrengthLimit>): Promise<void>;
   changeStrengthLimit(strengthLimit: IStrengthLimit): Promise<void>;
 }
@@ -37,7 +37,7 @@ export class StrengthLimitsSetting implements IStrengthLimitsSetting {
     return this.strengthLimitsSetting.value();
   }
 
-  public strengthLimit(strength: Number): Promise<IStrengthLimit> {
+  public strengthLimit(strength: number): Promise<IStrengthLimit> {
     return this.strengthLimits()
       .then(strengthLimits => strengthLimits.strengthLimit(strength));
   }

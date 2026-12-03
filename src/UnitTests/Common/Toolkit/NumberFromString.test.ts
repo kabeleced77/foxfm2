@@ -1,7 +1,7 @@
 import { NumberFromString } from "../../../Common/Toolkit/NumberFromString";
 import { IValue } from "../../../Common/Toolkit/IValue";
 
-const mockValue: IValue<String> = { value: () => "" };
+const mockValue: IValue<string> = { value: () => '' };
 
 test("Get number from string with decimal seperator ','", () => {
   mockValue.value = jest.fn(() => "123");

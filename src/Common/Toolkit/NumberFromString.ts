@@ -1,13 +1,13 @@
 import { IValue } from "./IValue";
 
-export class NumberFromString implements IValue<Number> {
+export class NumberFromString implements IValue<number> {
   constructor(
-    private readonly string: IValue<String>,
-    private readonly decimalPoint: String = '.',
+    private readonly string: IValue<string>,
+    private readonly decimalPoint: string = '.',
   ) { }
 
-  public value(): Number {
-    let num: Number = 0;
+  public value(): number {
+    let num: number = 0;
     let numberString = this.string.value();
     if (numberString) {
       switch (this.decimalPoint) {

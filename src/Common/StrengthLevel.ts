@@ -4,32 +4,32 @@ import { IStrengthLimits } from "./StrengthLimits";
 
 export interface IStrengthLevel {
   awp(): IAwp;
-  currentStrengthValue(): Number;
-  actualStrengthValue(): Number;
-  missingAwpsToNextStrengthValue(): Number;
-  nextStrengthValue(): Number;
+  currentStrengthValue(): number;
+  actualStrengthValue(): number;
+  missingAwpsToNextStrengthValue(): number;
+  nextStrengthValue(): number;
 }
 
 export class StrengthLevel implements IStrengthLevel {
   constructor(
     private readonly strengthLimits: IStrengthLimits,
-    private readonly strengthValue: Number,
+    private readonly strengthValue: number,
     private readonly awpField: IAwp
   ) {}
 
   public awp(): IAwp {
     return this.awpField;
   }
-  public currentStrengthValue(): Number {
+  public currentStrengthValue(): number {
     return this.strengthValue;
   }
-  public actualStrengthValue(): Number {
+  public actualStrengthValue(): number {
     return this.strengthLimits.strengthLimitByAwp(this.awpField.awpPoints()).value();
   }
-  public missingAwpsToNextStrengthValue(): Number {
-    return this.nextStrengthLimit().awpDifference(this.awpField.awpPoints().valueOf());
+  public missingAwpsToNextStrengthValue(): number {
+    return this.nextStrengthLimit().awpDifference(this.awpField.awpPoints());
   }
-  public nextStrengthValue(): Number {
+  public nextStrengthValue(): number {
     return this.nextStrengthLimit().value();
   }
 

@@ -1,54 +1,54 @@
 import browser from "webextension-polyfill";
 
 export interface IRessource {
-  key(): String;
-  value(substituion?: String): String;
+  key(): string;
+  value(substituion?: string): string;
 }
 
 export class Ressource implements IRessource {
-  private ressourceKey: String;
+  private ressourceKey: string;
 
-  constructor(key: String) {
+  constructor(key: string) {
     this.ressourceKey = key;
   }
 
-  public key(): String {
+  public key(): string {
     return this.ressourceKey;
   }
-  public value(substitution?: string): String {
-    return browser.i18n.getMessage(this.ressourceKey.valueOf(), substitution);
+  public value(substitution?: string): string {
+    return browser.i18n.getMessage(this.ressourceKey, substitution);
   }
 }
 
 export class RessourcePlayerTransferImportFieldNumber implements IRessource {
   private readonly ressource: IRessource;
-  constructor() { this.ressource = new Ressource("playerTransfer_import_field_number"); }
-  public key(): String { return this.ressource.key() };
-  public value(): String { return this.ressource.value(); };
+  constructor() { this.ressource = new Ressource('playerTransfer_import_field_number'); }
+  public key(): string { return this.ressource.key() };
+  public value(): string { return this.ressource.value(); };
 }
 export class RessourcePlayerTransferImportFieldPosition implements IRessource {
   private readonly ressource: IRessource;
-  constructor() { this.ressource = new Ressource("playerTransfer_import_field_position"); }
-  public key(): String { return this.ressource.key() };
-  public value(): String { return this.ressource.value(); };
+  constructor() { this.ressource = new Ressource('playerTransfer_import_field_position'); }
+  public key(): string { return this.ressource.key() };
+  public value(): string { return this.ressource.value(); };
 }
 export class RessourcePlayerTransferImportFieldAge implements IRessource {
   private readonly ressource: IRessource;
-  constructor() { this.ressource = new Ressource("playerTransfer_import_field_age"); }
-  public key(): String { return this.ressource.key() };
-  public value(): String { return this.ressource.value(); };
+  constructor() { this.ressource = new Ressource('playerTransfer_import_field_age'); }
+  public key(): string { return this.ressource.key() };
+  public value(): string { return this.ressource.value(); };
 }
 export class RessourcePlayerTransferImportFieldStrength implements IRessource {
   private readonly ressource: IRessource;
-  constructor() { this.ressource = new Ressource("playerTransfer_import_field_strength"); }
-  public key(): String { return this.ressource.key() };
-  public value(): String { return this.ressource.value(); };
+  constructor() { this.ressource = new Ressource('playerTransfer_import_field_strength'); }
+  public key(): string { return this.ressource.key() };
+  public value(): string { return this.ressource.value(); };
 }
 export class RessourcePlayerTransferImportFieldPrice implements IRessource {
   private readonly ressource: IRessource;
-  constructor() { this.ressource = new Ressource("playerTransfer_import_field_price"); }
-  public key(): String { return this.ressource.key() };
-  public value(): String { return this.ressource.value(); };
+  constructor() { this.ressource = new Ressource('playerTransfer_import_field_price'); }
+  public key(): string { return this.ressource.key() };
+  public value(): string { return this.ressource.value(); };
 }
 
 export class RessourceCommonAppName extends Ressource { constructor() { super("common_appName"); } }
