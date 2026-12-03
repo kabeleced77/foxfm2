@@ -11,11 +11,7 @@ export interface IArrayInStorage<T, TJson> {
 }
 
 export class ArrayInStorage<T extends ITypeInStorage<T, TJson>, TJson> implements IArrayInStorage<T, TJson> {
-  private readonly arrayValue: Array<T>;
-
-  constructor(array: Array<T>) {
-    this.arrayValue = array;
-  }
+  constructor(private readonly arrayValue: Array<T>) {}
 
   public array(): T[] {
     return this.arrayValue;

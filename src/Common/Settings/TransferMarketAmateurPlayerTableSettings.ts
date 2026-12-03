@@ -15,17 +15,12 @@ export interface ITransferMarketAmateurPlayerTableSettings {
 }
 
 export class TransferMarketAmateurPlayerTableSettings implements ITransferMarketAmateurPlayerTableSettings {
-  private readonly addAwpColumn: boolean;
-  private readonly addAwpDiffColumn: boolean;
-  private readonly addNextStrengthColumn: boolean;
-  private readonly extendStrengthColumn: boolean;
-
-  constructor(addAwpColumn: boolean, addAwpDiffColumn: boolean, addNextStrengthColumn: boolean, extendStrengthColumn: boolean) {
-    this.addAwpColumn = addAwpColumn;
-    this.addAwpDiffColumn = addAwpDiffColumn;
-    this.addNextStrengthColumn = addNextStrengthColumn;
-    this.extendStrengthColumn = extendStrengthColumn;
-  }
+  constructor(
+    private readonly addAwpColumn: boolean,
+    private readonly addAwpDiffColumn: boolean,
+    private readonly addNextStrengthColumn: boolean,
+    private readonly extendStrengthColumn: boolean
+  ) {}
 
   public addAwpColumnActivated(): boolean { return this.addAwpColumn; }
   public addAwpDiffColumnActivated(): boolean { return this.addAwpDiffColumn; }

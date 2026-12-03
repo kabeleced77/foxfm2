@@ -4,13 +4,10 @@ export interface IHtmlAttribute {
 }
 
 export class HtmlAttribute implements IHtmlAttribute {
-  private attributeName: String;
-  private attributeValue: String;
-
-  constructor(name: String, value: String) {
-    this.attributeName = name;
-    this.attributeValue = value;
-  }
+  constructor(
+    private readonly attributeName: String,
+    private readonly attributeValue: String
+  ) {}
 
   public name(): String {
     return this.attributeName;

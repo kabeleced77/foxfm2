@@ -17,27 +17,17 @@ import { ISetting } from '../../Common/Toolkit/Setting';
 import { IUrl } from '../../Common/Toolkit/Url';
 
 export class TransferMarketAmateurPlayerTable implements IExtendWebElement {
-  private readonly url: IUrl;
-  private readonly table: IHtmlTable;
-  private readonly strengthColumn: IHtmlTableColumnByXpath;
-  private readonly settings: ISetting<ITransferMarketAmateurPlayerTableSettings>;
-  private readonly strengthLevels: IStrengthLevels;
   private readonly ressourceTableHeaderAwp: IRessource;
   private readonly ressourceTableHeaderAwpDiff: IRessource;
   private readonly ressourceTableHeaderNextStrength: IRessource;
 
   constructor(
-    targetUrl: IUrl,
-    table: IHtmlTable,
-    strengthColumn: IHtmlTableColumnByXpath,
-    strengthLevels: IStrengthLevels,
-    settings: ISetting<ITransferMarketAmateurPlayerTableSettings>
+    private readonly url: IUrl,
+    private readonly table: IHtmlTable,
+    private readonly strengthColumn: IHtmlTableColumnByXpath,
+    private readonly strengthLevels: IStrengthLevels,
+    private readonly settings: ISetting<ITransferMarketAmateurPlayerTableSettings>
   ) {
-    this.url = targetUrl;
-    this.table = table;
-    this.strengthColumn = strengthColumn;
-    this.settings = settings;
-    this.strengthLevels = strengthLevels
     this.ressourceTableHeaderAwp = new RessourceCommonTableExtensionsHeaderAwp();
     this.ressourceTableHeaderAwpDiff = new RessourceCommonTableExtensionsHeaderAwpDiff();
     this.ressourceTableHeaderNextStrength = new RessourceCommonTableExtensionsHeaderNextStrength();

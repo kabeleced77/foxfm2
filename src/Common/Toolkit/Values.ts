@@ -3,13 +3,7 @@ export interface IValues<T> {
 }
 
 export class Values<T> implements IValues<T>{
-  private readonly vals: T[];
-
-  constructor(
-    values: T[]
-  ) {
-    this.vals = values;
-  }
+  constructor(private readonly vals: T[]) {}
 
   public values(): T[] {
     return this.vals;

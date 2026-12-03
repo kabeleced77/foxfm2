@@ -17,29 +17,17 @@ import { ISetting } from '../../Common/Toolkit/Setting';
 import { IUrl } from '../../Common/Toolkit/Url';
 
 export class TeamPlayerTable implements IExtendWebElement {
-  private readonly url: IUrl;
-  private readonly table: IHtmlTable;
-  private readonly strengthColumn: IHtmlTableColumnByXpath;
-  private readonly teamTableSettings: ISetting<ITeamTableSetting>;
-  private readonly strengthLevels: IStrengthLevels;
-  private readonly log: IEasyLogger;
   private readonly ressourceTableHeaderAwpDiff: IRessource;
   private readonly ressourceTableHeaderNextStrength: IRessource;
 
   constructor(
-    targetUrl: IUrl,
-    table: IHtmlTable,
-    strengthColumn: IHtmlTableColumnByXpath,
-    strengthLevels: IStrengthLevels,
-    teamTableSettings: ISetting<ITeamTableSetting>,
-    log: IEasyLogger
+    private readonly url: IUrl,
+    private readonly table: IHtmlTable,
+    private readonly strengthColumn: IHtmlTableColumnByXpath,
+    private readonly strengthLevels: IStrengthLevels,
+    private readonly teamTableSettings: ISetting<ITeamTableSetting>,
+    private readonly log: IEasyLogger
   ) {
-    this.url = targetUrl;
-    this.table = table;
-    this.strengthColumn = strengthColumn;
-    this.teamTableSettings = teamTableSettings;
-    this.strengthLevels = strengthLevels
-    this.log = log;
     this.ressourceTableHeaderAwpDiff = new RessourceCommonTableExtensionsHeaderAwpDiff();
     this.ressourceTableHeaderNextStrength = new RessourceCommonTableExtensionsHeaderNextStrength();
   }

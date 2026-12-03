@@ -3,13 +3,7 @@ import { NumberHelper } from "./NumberHelper";
 import { IValues } from "./Values";
 
 export class HtmlTableColumnNumberValues implements IValues<Number> {
-  private columnValues: IHtmlTableColumnByXpath;
-
-  constructor(
-    columnValues: IHtmlTableColumnByXpath,
-  ) {
-    this.columnValues = columnValues;
-  }
+  constructor(private readonly columnValues: IHtmlTableColumnByXpath) {}
 
   public values(): Number[] {
     return this.columnValues.values().map(element => NumberHelper.getNumberFromNode(element));

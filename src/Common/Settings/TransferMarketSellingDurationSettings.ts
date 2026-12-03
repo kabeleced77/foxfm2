@@ -11,13 +11,10 @@ export interface ITransferMarketSellingDurationSettings {
 }
 
 export class TransferMarketSellingDurationSettings implements ITransferMarketSellingDurationSettings {
-  private readonly changeDefaultSellingDurationActivated: boolean;
-  private readonly defaultSellingDurationValue: number;
-
-  constructor(changeDefaultSellingDuration: boolean, defaultSellingDuration: number) {
-    this.changeDefaultSellingDurationActivated = changeDefaultSellingDuration;
-    this.defaultSellingDurationValue = defaultSellingDuration;
-  }
+  constructor(
+    private readonly changeDefaultSellingDurationActivated: boolean,
+    private readonly defaultSellingDurationValue: number
+  ) {}
 
   public activated(): boolean { return this.changeDefaultSellingDurationActivated; }
   public defaultSellingDuration(): number { return this.defaultSellingDurationValue; }

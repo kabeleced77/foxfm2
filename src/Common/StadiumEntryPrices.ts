@@ -15,15 +15,11 @@ export interface IStadiumEntryPrices {
 }
 
 export class StadiumEntryPrices implements IStadiumEntryPrices {
-  private priceLeague: IStadiumEntryPrice;
-  private priceFriendly: IStadiumEntryPrice;
-  private priceCup: IStadiumEntryPrice;
-
-  constructor(league: IStadiumEntryPrice, friendly: IStadiumEntryPrice, cup: IStadiumEntryPrice) {
-    this.priceLeague = league;
-    this.priceFriendly = friendly;
-    this.priceCup = cup;
-  }
+  constructor(
+    private readonly priceLeague: IStadiumEntryPrice,
+    private readonly priceFriendly: IStadiumEntryPrice,
+    private readonly priceCup: IStadiumEntryPrice
+  ) {}
 
   public league() { return this.priceLeague; }
   public friendly() { return this.priceFriendly; }

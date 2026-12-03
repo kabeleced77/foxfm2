@@ -11,19 +11,11 @@ export interface IStrengthLevel {
 }
 
 export class StrengthLevel implements IStrengthLevel {
-  private readonly strengthLimits: IStrengthLimits;
-  private readonly strengthValue: Number;
-  private readonly awpField: IAwp;
-
   constructor(
-    strengthLimits: IStrengthLimits,
-    strengthValue: Number,
-    awp: IAwp
-  ) {
-    this.strengthLimits = strengthLimits;
-    this.strengthValue = strengthValue;
-    this.awpField = awp;
-  }
+    private readonly strengthLimits: IStrengthLimits,
+    private readonly strengthValue: Number,
+    private readonly awpField: IAwp
+  ) {}
 
   public awp(): IAwp {
     return this.awpField;

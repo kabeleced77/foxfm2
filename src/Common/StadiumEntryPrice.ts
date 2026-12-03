@@ -13,13 +13,10 @@ export interface IStadiumEntryPrice {
 }
 
 export class StadiumEntryPrice implements IStadiumEntryPrice {
-  private kind: IGameKind;
-  private entryPrice: Number;
-
-  constructor(kind: IGameKind, price: Number) {
-    this.kind = kind;
-    this.entryPrice = price;
-  }
+  constructor(
+    private readonly kind: IGameKind,
+    private readonly entryPrice: Number
+  ) {}
 
   public kindOfGame(): IGameKind {
     return this.kind;

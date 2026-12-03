@@ -5,11 +5,8 @@ export interface IHtmlSelect {
 }
 
 export class HtmlSelect implements IHtmlSelect {
-  private readonly selectElement: ISelect<HTMLSelectElement>;
+  constructor(private readonly selectElement: ISelect<HTMLSelectElement>) {}
 
-  constructor(select: ISelect<HTMLSelectElement>) {
-    this.selectElement = select;
-  }
   select(): HTMLSelectElement {
     return this.selectElement.select();
   }

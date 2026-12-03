@@ -3,11 +3,7 @@ export interface IDom {
 }
 
 export class Dom implements IDom {
-  private domField: Document;
-
-  constructor(dom: Document) {
-    this.domField = dom;
-  }
+  constructor(private readonly domField: Document) {}
 
   public dom(): Document {
     return this.domField;

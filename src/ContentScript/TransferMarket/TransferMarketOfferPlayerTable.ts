@@ -16,26 +16,16 @@ import { ISetting } from '../../Common/Toolkit/Setting';
 import { IUrl } from '../../Common/Toolkit/Url';
 
 export class TransferMarketOfferPlayerTable implements IExtendWebElement {
-  private readonly url: IUrl;
-  private readonly table: IHtmlTable;
-  private readonly strengthColumn: IHtmlTableColumnByXpath;
-  private readonly settings: ISetting<ITransferOfferTableSettings>;
-  private readonly strengthLevels: IStrengthLevels;
   private readonly ressourceTableHeaderAwpDiff: IRessource;
   private readonly ressourceTableHeaderNextStrength: IRessource;
 
   constructor(
-    targetUrl: IUrl,
-    table: IHtmlTable,
-    strengthColumn: IHtmlTableColumnByXpath,
-    strengthLevels: IStrengthLevels,
-    settings: ISetting<ITransferOfferTableSettings>
+    private readonly url: IUrl,
+    private readonly table: IHtmlTable,
+    private readonly strengthColumn: IHtmlTableColumnByXpath,
+    private readonly strengthLevels: IStrengthLevels,
+    private readonly settings: ISetting<ITransferOfferTableSettings>
   ) {
-    this.url = targetUrl;
-    this.table = table;
-    this.strengthColumn = strengthColumn;
-    this.settings = settings;
-    this.strengthLevels = strengthLevels
     this.ressourceTableHeaderAwpDiff = new RessourceCommonTableExtensionsHeaderAwpDiff();
     this.ressourceTableHeaderNextStrength = new RessourceCommonTableExtensionsHeaderNextStrength();
   }

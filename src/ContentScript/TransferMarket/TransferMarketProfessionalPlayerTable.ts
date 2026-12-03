@@ -36,11 +36,6 @@ import { IPlayerTransfersMessaging } from '../../Common/Messaging/IPlayerTransfe
  * All extensions can be confiured, i.e. turned on or off.
  */
 export class TransferMarketProfessionalPlayerTable implements IExtendWebElement {
-  private readonly url: IUrl;
-  private readonly table: IHtmlTable;
-  private readonly strengthColumn: IHtmlTableColumnByXpath;
-  private readonly settings: ISetting<ITransferMarketSearchResultTableSettings>;
-  private readonly strengthLevels: IStrengthLevels;
   private readonly ressourceTableHeaderAwp: IRessource;
   private readonly ressourceTableHeaderAwpDiff: IRessource;
   private readonly ressourceTableHeaderNextStrength: IRessource;
@@ -50,20 +45,15 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
   private readonly ressourceTableHeaderTransferPriceNextAgeNextStrength: IRessource;
 
   constructor(
-    targetUrl: IUrl,
-    table: IHtmlTable,
-    strengthColumn: IHtmlTableColumnByXpath,
-    strengthLevels: IStrengthLevels,
+    private readonly url: IUrl,
+    private readonly table: IHtmlTable,
+    private readonly strengthColumn: IHtmlTableColumnByXpath,
+    private readonly strengthLevels: IStrengthLevels,
     private readonly players: IPlayers,
     private readonly playerTransfers: IPlayerTransfersMessaging,
-    settings: ISetting<ITransferMarketSearchResultTableSettings>,
-    private readonly log: IEasyLogger,
+    private readonly settings: ISetting<ITransferMarketSearchResultTableSettings>,
+    private readonly log: IEasyLogger
   ) {
-    this.url = targetUrl;
-    this.table = table;
-    this.strengthColumn = strengthColumn;
-    this.settings = settings;
-    this.strengthLevels = strengthLevels
     this.ressourceTableHeaderAwp = new RessourceCommonTableExtensionsHeaderAwp();
     this.ressourceTableHeaderAwpDiff = new RessourceCommonTableExtensionsHeaderAwpDiff();
     this.ressourceTableHeaderNextStrength = new RessourceCommonTableExtensionsHeaderNextStrength();

@@ -2,11 +2,8 @@ import { IDomNodes } from './DomNodes';
 import { IValue } from "./IValue";
 
 export class HrefTextFromAnchorElement<T extends HTMLAnchorElement> implements IValue<String> {
-  private readonly nodes: IDomNodes<T>;
+  constructor(private readonly nodes: IDomNodes<T>) {}
 
-  constructor(nodes: IDomNodes<T>) {
-    this.nodes = nodes;
-  }
   public value(): String {
     let numberOfElements = this.nodes.nodes().length;
     if (numberOfElements === 1) {

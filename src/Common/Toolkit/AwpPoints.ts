@@ -7,13 +7,7 @@ export interface IAwpPoints {
 }
 
 export class AwpPoints implements IAwpPoints {
-  private readonly awps: IValues<Number>;
-
-  constructor(
-    awps: IValues<Number>
-  ) {
-    this.awps = awps;
-  }
+  constructor(private readonly awps: IValues<Number>) {}
 
   public points(): IAwp[] {
     return this.awps.values().map(awp => new Awp(awp));
@@ -21,16 +15,10 @@ export class AwpPoints implements IAwpPoints {
 }
 
 export class AwpPointsByEpTp implements IAwpPoints {
-  private readonly eps: IValues<Number>;
-  private readonly tps: IValues<Number>;
-
   constructor(
-    eps: IValues<Number>,
-    tps: IValues<Number>
-  ) {
-    this.eps = eps;
-    this.tps = tps;
-  }
+    private readonly eps: IValues<Number>,
+    private readonly tps: IValues<Number>
+  ) {}
 
   public points(): IAwp[] {
     if (this.tps.values().length !== this.eps.values().length)
@@ -44,13 +32,7 @@ export class AwpPointsByEpTp implements IAwpPoints {
 }
 
 export class AwpPointsBySplittedString implements IAwpPoints {
-  private readonly splittedStrings: ISplitStrings<Number, Number>;
-
-  constructor(
-    splittedString: ISplitStrings<Number, Number>
-  ) {
-    this.splittedStrings = splittedString;
-  }
+  constructor(private readonly splittedStrings: ISplitStrings<Number, Number>) {}
 
   public points(): IAwp[] {
     return new AwpPointsByEpTp(this.splittedStrings.firstValues(), this.splittedStrings.secondValues()).points();

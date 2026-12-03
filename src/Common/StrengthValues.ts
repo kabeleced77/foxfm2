@@ -6,13 +6,7 @@ export interface IStrengthValues {
 }
 
 export class StrengthValues implements IStrengthValues {
-  private columnValues: IHtmlTableColumnByXpath;
-
-  constructor(
-    columnValues: IHtmlTableColumnByXpath,
-  ) {
-    this.columnValues = columnValues;
-  }
+  constructor(private readonly columnValues: IHtmlTableColumnByXpath) {}
 
   public values(): Number[] {
     return this

@@ -23,26 +23,16 @@ export interface ITransferMarketSearchResultTableSettings {
 }
 
 export class TransferMarketSearchResultTableSettings implements ITransferMarketSearchResultTableSettings {
-  private readonly extendStrengthColumn: boolean;
-  private readonly addAwpColumn: boolean;
-  private readonly addAwpDiffColumn: boolean;
-  private readonly addNextStrengthColumn: boolean;
-
   constructor(
-    extendStrengthColumn: boolean,
-    addAwpColumn: boolean,
-    addAwpDiffColumn: boolean,
-    addNextStrengthColumn: boolean,
+    private readonly extendStrengthColumn: boolean,
+    private readonly addAwpColumn: boolean,
+    private readonly addAwpDiffColumn: boolean,
+    private readonly addNextStrengthColumn: boolean,
     private readonly addColumnTransferPriceCurrentStrength: boolean,
     private readonly addColumnTransferPriceNextStrength: boolean,
     private readonly addColumnTransferPriceNextAgeCurrentStrength: boolean,
-    private readonly addColumnTransferPriceNextAgeNextStrength: boolean,
-  ) {
-    this.extendStrengthColumn = extendStrengthColumn;
-    this.addAwpColumn = addAwpColumn;
-    this.addAwpDiffColumn = addAwpDiffColumn;
-    this.addNextStrengthColumn = addNextStrengthColumn;
-  }
+    private readonly addColumnTransferPriceNextAgeNextStrength: boolean
+  ) {}
 
   public extendStrengthColumnActivated(): boolean { return this.extendStrengthColumn; }
   public addAwpColumnActivated(): boolean { return this.addAwpColumn; }

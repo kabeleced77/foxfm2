@@ -13,19 +13,11 @@ export interface ITeamTableSetting {
 }
 
 export class TeamTableSetting implements ITeamTableSetting {
-  private readonly extendStrengthColumn: boolean;
-  private readonly addAwpDiffColumn: boolean;
-  private readonly addNextStrengthColumn: boolean;
-
   constructor(
-    extendStrengthColumn: boolean,
-    addAwpDiffColumn: boolean,
-    addNextStrengthColumn: boolean,
-  ) {
-    this.extendStrengthColumn = extendStrengthColumn;
-    this.addAwpDiffColumn = addAwpDiffColumn;
-    this.addNextStrengthColumn = addNextStrengthColumn;
-  }
+    private readonly extendStrengthColumn: boolean,
+    private readonly addAwpDiffColumn: boolean,
+    private readonly addNextStrengthColumn: boolean
+  ) {}
 
   public extendStrengthColumnActivated(): boolean {
     return this.extendStrengthColumn;

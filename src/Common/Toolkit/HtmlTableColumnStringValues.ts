@@ -2,13 +2,7 @@ import { IHtmlTableColumnByXpath } from "./HtmlTableColumnByXpath";
 import { IValues } from "./Values";
 
 export class HtmlTableColumnStringValues implements IValues<String> {
-  private columnValues: IHtmlTableColumnByXpath;
-
-  constructor(
-    columnValues: IHtmlTableColumnByXpath,
-  ) {
-    this.columnValues = columnValues;
-  }
+  constructor(private readonly columnValues: IHtmlTableColumnByXpath) {}
 
   public values(): String[] {
     return this.columnValues

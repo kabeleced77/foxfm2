@@ -6,22 +6,12 @@ import { ISetting } from '../../Common/Toolkit/Setting';
 import { IUrl } from '../../Common/Toolkit/Url';
 
 export class TransferMarketOfferDurationSelect implements IExtendWebElement {
-  private readonly url: IUrl;
-  private readonly select: IHtmlSelect;
-  private readonly tmSellingDurationSettings: ISetting<ITransferMarketSellingDurationSettings>;
-  private readonly log: IEasyLogger;
-
   constructor(
-    targetUrl: IUrl,
-    select: IHtmlSelect,
-    transferMarketSellingDurationSettings: ISetting<ITransferMarketSellingDurationSettings>,
-    log: IEasyLogger
-  ) {
-    this.url = targetUrl;
-    this.select = select;
-    this.tmSellingDurationSettings = transferMarketSellingDurationSettings;
-    this.log = log;
-  }
+    private readonly url: IUrl,
+    private readonly select: IHtmlSelect,
+    private readonly tmSellingDurationSettings: ISetting<ITransferMarketSellingDurationSettings>,
+    private readonly log: IEasyLogger
+  ) {}
 
   public targetUrl(): IUrl {
     return this.url;

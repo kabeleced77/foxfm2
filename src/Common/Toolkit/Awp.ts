@@ -3,13 +3,10 @@ export interface IAwp {
 }
 
 export class AwpByEpTp implements IAwp {
-  private experiencePointsField: Number;
-  private trainingPointsField: Number;
-
-  constructor(experiencePoints: Number, trainingPoints: Number) {
-    this.experiencePointsField = experiencePoints;
-    this.trainingPointsField = trainingPoints;
-  }
+  constructor(
+    private readonly experiencePointsField: Number,
+    private readonly trainingPointsField: Number
+  ) {}
 
   public awpPoints(): Number {
     var ep = this.experiencePointsField.valueOf();
@@ -19,11 +16,7 @@ export class AwpByEpTp implements IAwp {
 }
 
 export class Awp implements IAwp {
-  private awpField: Number;
-
-  constructor(awp: Number) {
-    this.awpField = awp;
-  }
+  constructor(private readonly awpField: Number) {}
 
   public awpPoints(): Number {
     return this.awpField;
