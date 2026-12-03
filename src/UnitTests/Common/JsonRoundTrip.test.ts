@@ -1,5 +1,4 @@
 import { ArrayInStorage } from "../../Common/ArrayInStorage";
-import { IStrengthLimits, IStrengthLimitsJson, StrengthLimits } from "../../Common/StrengthLimits";
 import { StrengthsLimits } from "../../Common/StrengthsLimits";
 import { StadiumPrices } from "../../Common/StadiumPrices";
 import { StadiumEntryPrice } from "../../Common/StadiumEntryPrice";
@@ -15,6 +14,8 @@ import { RegisteredLoggingModules } from "../../Common/Logger/RegisteredLoggingM
 import { HtmlId } from "../../Common/Toolkit/HtmlId";
 import { Url } from "../../Common/Toolkit/Url";
 import { XPathString } from "../../Common/Toolkit/XPathString";
+import { IStrengthLimit, IStrengthLimitJson, StrengthLimit } from "../../Common/StrengthLimit";
+import { IStrengthLimits, IStrengthLimitsJson, StrengthLimits } from "../../Common/StrengthLimits";
 
 function expectJsonRoundTrip<TJson>(value: { toJson(): TJson; fromJson(json: TJson): { toJson(): TJson } }): void {
   const json = value.toJson();
@@ -22,17 +23,17 @@ function expectJsonRoundTrip<TJson>(value: { toJson(): TJson; fromJson(json: TJs
 }
 
 test("Strength JSON round trips and keeps private-field keys", () => {
-  const strength = new StrengthLimits(10, 20, 30);
+  const strength = new StrengthLimit(10, 20, 30);
   expect(strength.toJson()).toEqual({ valueOfStrength: 10, wageOfStrength: 20, awpsOfStrength: 30 });
   expectJsonRoundTrip(strength);
 
-  const strengths = new StrengthsLimits([strength]);
+  const strengths = new StrengthLimits([strength]);
   expect(strengths.toJson()).toEqual({ strengthLimitsArray: [strength.toJson()] });
   expectJsonRoundTrip(strengths);
 });
 
 test("ArrayInStorage JSON round trips", () => {
-  const value = new ArrayInStorage<IStrengthLimits, IStrengthLimitsJson>([new StrengthLimits(1, 2, 3)]);
+  const value = new ArrayInStorage<IStrengthLimit, IStrengthLimitJson>([new StrengthLimit(1, 2, 3)]);
   expect(value.toJson()).toEqual({ arrayValue: [value.array()[0].toJson()] });
   expectJsonRoundTrip(value);
 });

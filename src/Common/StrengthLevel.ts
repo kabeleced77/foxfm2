@@ -1,6 +1,6 @@
 import { IAwp } from "./Toolkit/Awp";
+import { IStrengthLimit } from "./StrengthLimit";
 import { IStrengthLimits } from "./StrengthLimits";
-import { IStrengthsLimits } from "./StrengthsLimits";
 
 export interface IStrengthLevel {
   awp(): IAwp;
@@ -11,16 +11,16 @@ export interface IStrengthLevel {
 }
 
 export class StrengthLevel implements IStrengthLevel {
-  private readonly strengthsLimits: IStrengthsLimits;
+  private readonly strengthLimits: IStrengthLimits;
   private readonly strengthValue: Number;
   private readonly awpField: IAwp;
 
   constructor(
-    strengthLevelLimits: IStrengthsLimits,
+    strengthLimits: IStrengthLimits,
     strengthValue: Number,
     awp: IAwp
   ) {
-    this.strengthsLimits = strengthLevelLimits;
+    this.strengthLimits = strengthLimits;
     this.strengthValue = strengthValue;
     this.awpField = awp;
   }
@@ -32,17 +32,17 @@ export class StrengthLevel implements IStrengthLevel {
     return this.strengthValue;
   }
   public actualStrengthValue(): Number {
-    return this.strengthsLimits.strengthLimitsByAwp(this.awpField.awpPoints()).value();
+    return this.strengthLimits.strengthLimitByAwp(this.awpField.awpPoints()).value();
   }
   public missingAwpsToNextStrengthValue(): Number {
-    return this.nextStrengthLimits().awpDifference(this.awpField.awpPoints().valueOf());
+    return this.nextStrengthLimit().awpDifference(this.awpField.awpPoints().valueOf());
   }
   public nextStrengthValue(): Number {
-    return this.nextStrengthLimits().value();
+    return this.nextStrengthLimit().value();
   }
 
-  // at the highest strength this is a StrengthLimitsNotFound, which needs no special handling
-  private nextStrengthLimits(): IStrengthLimits {
-    return this.strengthsLimits.nextStrengthLimits(this.actualStrengthValue());
+  // at the highest strength this is a StrengthLimitNotFound, which needs no special handling
+  private nextStrengthLimit(): IStrengthLimit {
+    return this.strengthLimits.nextStrengthLimit(this.actualStrengthValue());
   }
 }

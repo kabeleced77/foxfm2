@@ -1,8 +1,8 @@
-import { IStrengthLimits, StrengthLimits } from "./StrengthLimits";
+import { IStrengthLimit, StrengthLimit } from "./StrengthLimit";
 
-export class StrengthLimitsNotFound
-  extends StrengthLimits
-  implements IStrengthLimits
+export class StrengthLimitNotFound
+  extends StrengthLimit
+  implements IStrengthLimit
 {
   constructor() {
     super(-1, -1, -1);

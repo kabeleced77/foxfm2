@@ -10,15 +10,15 @@ import {
   RessourceSettingsPageStrengthAwpLimitsTableHeaderAwps,
   RessourceSettingsPageStrengthAwpLimitsTableHeaderStrength,
 } from '../../Common/Ressource';
-import { StrengthsLimitsSetting } from '../../Common/Settings/StrengthsLimitsSetting';
-import { StrengthLimits } from '../../Common/StrengthLimits';
+import { StrengthLimitsSetting } from '../../Common/Settings/StrengthLimitsSetting';
+import { StrengthLimit } from '../../Common/StrengthLimit';
 import SettingsForm from '../Components/SettingsForm';
 
 interface ISettingsStrengthAwpRowsProps {
   logger: ILogger;
 }
 
-interface StrengthLimitsViewModel {
+interface StrengthLimitViewModel {
   strength: number;
   strengthLabel: string;
   awps: string;
@@ -26,11 +26,11 @@ interface StrengthLimitsViewModel {
 }
 
 const SettingsStrengthAwps: React.FC<ISettingsStrengthAwpRowsProps> = ({ logger }) => {
-  const [strengthsLimits, setStrengthsLimits] = useState<StrengthLimitsViewModel[]>([]);
+  const [strengthLimits, setStrengthLimits] = useState<StrengthLimitViewModel[]>([]);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
   const [feedbackIsError, setFeedbackIsError] = useState(false);
-  const [settingsModel] = useState(() => new StrengthsLimitsSetting());
+  const [settingsModel] = useState(() => new StrengthLimitsSetting());
 
   const easyLogger = new EasyLogger(
     logger,
@@ -48,9 +48,9 @@ const SettingsStrengthAwps: React.FC<ISettingsStrengthAwpRowsProps> = ({ logger 
 
   useEffect(() => {
     const loadSettings = async () => {
-      const stored = await settingsModel.strengthsLimits();
-      setStrengthsLimits(
-        stored.strengthsLimits().map((limit) => ({
+      const stored = await settingsModel.strengthLimits();
+      setStrengthLimits(
+        stored.array().map((limit) => ({
           strength: limit.value(),
           strengthLabel: String(limit.value()),
           awps: String(limit.awpPoints()),
@@ -64,22 +64,22 @@ const SettingsStrengthAwps: React.FC<ISettingsStrengthAwpRowsProps> = ({ logger 
   }, [settingsModel]);
 
   const updateAwpsValue = (strength: number, awps: string) => {
-    setStrengthsLimits((current) =>
+    setStrengthLimits((current) =>
       current.map((limit) => (limit.strength === strength ? { ...limit, awps } : limit)),
     );
   };
 
-  const saveStrengthsLimits = async () => {
-    const changedLimits = strengthsLimits.map((limit) => {
+  const saveStrengthLimits = async () => {
+    const changedLimits = strengthLimits.map((limit) => {
       const parsed = parseLocalizedNumber(limit.awps);
       const awpsValue = Number.isNaN(parsed) ? NaN : Math.trunc(parsed);
       if (Number.isNaN(awpsValue)) {
         throw new Error('ofm.strengthlevel.importerror');
       }
-      return new StrengthLimits(limit.strength, limit.wage, awpsValue);
+      return new StrengthLimit(limit.strength, limit.wage, awpsValue);
     });
 
-    await settingsModel.changeStrengthsLimits(changedLimits);
+    await settingsModel.changeStrengthLimits(changedLimits);
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -87,7 +87,7 @@ const SettingsStrengthAwps: React.FC<ISettingsStrengthAwpRowsProps> = ({ logger 
     easyLogger.info(`Save rows called`);
 
     try {
-      await saveStrengthsLimits();
+      await saveStrengthLimits();
       setFeedbackIsError(false);
       setFeedbackMessage(new RessourceCommonButtonApply().value().toString());
     } catch (error) {
@@ -147,10 +147,10 @@ const SettingsStrengthAwps: React.FC<ISettingsStrengthAwpRowsProps> = ({ logger 
               {(() => {
                 const pairsPerRow = 3;
 
-                const rows: StrengthLimitsViewModel[][] = [];
-                // split the strengthsLimits into rows of pairsPerRow
-                for (let i = 0; i < strengthsLimits.length; i += pairsPerRow)
-                  rows.push(strengthsLimits.slice(i, i + pairsPerRow));
+                const rows: StrengthLimitViewModel[][] = [];
+                // split the strengthLimits into rows of pairsPerRow
+                for (let i = 0; i < strengthLimits.length; i += pairsPerRow)
+                  rows.push(strengthLimits.slice(i, i + pairsPerRow));
 
                 return rows.map((row, rowIndex) => (
                   <tr key={`row-${rowIndex}`}>

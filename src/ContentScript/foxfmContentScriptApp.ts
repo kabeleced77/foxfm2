@@ -16,7 +16,7 @@ import {
   SettingNameTransferMarketProfessionalsSearchResultTable,
 } from '../Common/Settings/SettingNameTransferMarketProfessionalsSearchResultTable';
 import { SettingNameTransferTablePossibleOffers } from '../Common/Settings/SettingNameTransferTablePossibleOffers';
-import { StrengthsLimitsSetting } from '../Common/Settings/StrengthsLimitsSetting';
+import { StrengthLimitsSetting } from '../Common/Settings/StrengthLimitsSetting';
 import { ITeamTableSetting, TeamTableSetting } from '../Common/Settings/TeamTableSetting';
 import {
   ITransferMarketAmateurPlayerTableSettings,
@@ -172,7 +172,7 @@ var messagingContentScript = new MessagingContentScript(
                   window.document,
                   new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[5]'))))),
           new StrengthLevels(
-            new StrengthsLimitsSetting(),
+            new StrengthLimitsSetting(),
             new StrengthValues(
               new HtmlTableColumnByXpath(
                 new XPathHtmlTableCell(
@@ -224,7 +224,7 @@ var messagingContentScript = new MessagingContentScript(
             ),
             // all AWP values
             new StrengthLevels(
-              new StrengthsLimitsSetting(),
+              new StrengthLimitsSetting(),
               new StrengthValues(
                 new HtmlTableColumnByXpath(
                   new XPathHtmlTableCell(
@@ -331,7 +331,7 @@ var messagingContentScript = new MessagingContentScript(
                   window.document,
                   new XPathString('//*[@id="staerke"]'))))),
           new StrengthLevels(
-            new StrengthsLimitsSetting(),
+            new StrengthLimitsSetting(),
             new StrengthValues(
               new HtmlTableColumnByXpath(
                 new XPathHtmlTableCell(
@@ -386,7 +386,7 @@ var messagingContentScript = new MessagingContentScript(
                   window.document,
                   new XPathString('//*[@id="playerTable"]/thead/tr/th[10]'))))),
           new StrengthLevels(
-            new StrengthsLimitsSetting(),
+            new StrengthLimitsSetting(),
             new StrengthValues(
               new HtmlTableColumnByXpath(
                 new XPathHtmlTableCell(
@@ -442,7 +442,7 @@ var messagingContentScript = new MessagingContentScript(
                   window.document,
                   new XPathString('//*[@id="amateurmarkt"]/table/tbody/tr/td[1]/div/table[1]/tbody/tr/td/table[2]/tbody/tr/td/table/thead/tr/td[5]'))))),
           new StrengthLevels(
-            new StrengthsLimitsSetting(),
+            new StrengthLimitsSetting(),
             new StrengthValues(
               new HtmlTableColumnByXpath(
                 new XPathHtmlTableCell(

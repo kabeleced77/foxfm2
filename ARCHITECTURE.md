@@ -16,7 +16,7 @@ Gemeinsamer Code liegt in `src/Common` (Domäne, Settings, Toolkit, Logger, Inde
 
 - Fast alles ist **Interface `IXxx` + Klasse `Xxx`**, Abhängigkeiten per Konstruktor-Injektion.
 - Objekt-Stil: kleine Klassen, Zugriff über Methoden (`value()`, `name()`), keine öffentlichen Felder (Ausnahme: Messaging-/DataModel-Klassen, die serialisiert werden und deshalb öffentliche Properties haben).
-- Wrapper-Typen `Number`/`String` statt `number`/`string` sind üblich (Altlast, nicht angleichen ohne Grund).
+- Neue Implementierungen verwenden sofort die primitiven Typen `number`/`string`. Bestehender Code mit den Wrapper-Typen `Number`/`String` (Altlast) wird nicht nebenbei angeglichen, sondern in einem eigenen Refactoring-Patch umgestellt.
 - Jede Klasse, die in Storage landet, kann sich über `fromJson(json: IXxxJson): IXxx` aus dem gespeicherten JSON neu aufbauen.
 - `ITypeInStorage<T, TJson = unknown>` definiert `fromJson(json: TJson): T` und `toJson(): TJson`; migrierte Klassen geben ihren konkreten `IXxxJson`-Typ an.
 - Pro Klasse gibt es ein exportiertes `IXxxJson`-Interface. Seine Felder legen die bisherigen privaten Feldnamen als JSON-Schlüssel fest (z.B. `valueOfStrength`, `strengthLimitsArray`). `fromJson(json: IXxxJson)` baut direkt daraus eine neue Instanz und verwendet keine internen Casts; `toJson()` baut das Objekt explizit aus den privaten Feldern auf.
@@ -36,7 +36,7 @@ Wichtig:
 - Ist noch nichts gespeichert, wird der **Default zurückgegeben und gespeichert**.
 - Der Default wird **an jeder Verwendungsstelle neu angegeben** (Content Script *und* Settings-Seite) und muss dort identisch sein.
 - `StorageLocalSync` + `Mutex` serialisieren Zugriffe (aktuell für die Logger-Module).
-- Komplexere Settings kapseln das in eigener Klasse: `StrengthsLimitsSetting`, `StadiumBlocksSetting`, `StadiumOverallEntryPricesSetting` (enthalten Defaults und Änderungsmethoden).
+- Komplexere Settings kapseln das in eigener Klasse: `StrengthLimitsSetting`, `StadiumBlocksSetting`, `StadiumOverallEntryPricesSetting` (enthalten Defaults und Änderungsmethoden).
 
 ## 4. Seiten erweitern (Content Script)
 
@@ -66,10 +66,10 @@ Tabellen: `HtmlTable` (Operationen `addColumn`, `extendColumn`, `addNewCellToBod
 
 ## 5. Domäne: Stärke / AWP
 
-- `StrengthLimits(value, wage, awps)` – Untergrenze der AWPs für eine Stärke; `StrengthsLimits` – Liste, `strengthLimitsByAwp(awps)` liefert die tatsächliche Stärke. `StrengthLimitsNotFound` = Nullobjekt (-1).
-- `StrengthsLimitsSetting` – Defaults (Stärke 1–27) + Persistenz. Bearbeitung/Import auf der Settings-Seite (`strength-awp-limits/`).
+- `StrengthLimit(value, wage, awps)` – Untergrenze der AWPs für **eine** Stärke; `StrengthLimits` – Sammlung aller `StrengthLimit`s (Key = Stärke, aufsteigend sortiert): `strengthLimit(stärke)`, `strengthLimitByAwp(awps)` liefert die tatsächliche Stärke, `nextStrengthLimit(stärke)`, `array()` die Einträge als Liste. `StrengthLimitNotFound` = Nullobjekt (-1). Namensschema: Singular = ein Eintrag, Plural = die Sammlung (gilt auch für `IStrengthLimitJson` / `IStrengthLimitsJson`).
+- `StrengthLimitsSetting` – Defaults (Stärke 1–27) + Persistenz. Bearbeitung/Import auf der Settings-Seite (`strength-awp-limits/`). Der Storage-Key bleibt `foxfm2.strengthsLimits` (`SettingNameStrengthLimits`), damit gespeicherte Werte erhalten bleiben.
 - `IAwp`: `Awp` (fester Wert), `AwpByEpTp` (`round(2·ep·tp/(ep+tp))`). `IAwpPoints`: `AwpPoints`, `AwpPointsByEpTp` (zwei Spalten), `AwpPointsBySplittedString` (Zelle `"ep/tp"`).
-- `StrengthLevel(strengthsLimits, aktuelleStärke, awp)` → `actualStrengthValue`, `missingAwpsToNextStrengthValue`, `nextStrengthValue`. `StrengthLevels` zippt `IStrengthValues` mit `IAwpPoints` (gleiche Länge, sonst Fehler).
+- `StrengthLevel(strengthLimits, aktuelleStärke, awp)` → `actualStrengthValue`, `missingAwpsToNextStrengthValue`, `nextStrengthValue`. `StrengthLevels` zippt `IStrengthValues` mit `IAwpPoints` (gleiche Länge, sonst Fehler).
 - `PlayerCategory(position, age, strength)` + `StrengthLevel` = `Player`; `Players`, `PlayerCategories` bilden Listen aus Tabellenspalten.
 
 ## 6. Messaging, Import und IndexedDB

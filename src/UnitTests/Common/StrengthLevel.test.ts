@@ -1,12 +1,12 @@
 import { StrengthLevel } from "../../Common/StrengthLevel";
+import { StrengthLimit } from "../../Common/StrengthLimit";
 import { StrengthLimits } from "../../Common/StrengthLimits";
-import { StrengthsLimits } from "../../Common/StrengthsLimits";
 import { IAwp } from "../../Common/Toolkit/Awp";
 
-const limits = new StrengthsLimits([
-  new StrengthLimits(1, 10, 0),
-  new StrengthLimits(2, 20, 96),
-  new StrengthLimits(3, 30, 293),
+const limits = new StrengthLimits([
+  new StrengthLimit(1, 10, 0),
+  new StrengthLimit(2, 20, 96),
+  new StrengthLimit(3, 30, 293),
 ]);
 const awp = (points: number) => ({ awpPoints: () => points }) as unknown as IAwp;
 

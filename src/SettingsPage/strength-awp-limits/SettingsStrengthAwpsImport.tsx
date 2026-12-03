@@ -10,8 +10,8 @@ import {
   RessourceSettingsPageStrengthAwpLimitsImportLabel,
   RessourceSettingsPageStrengthAwpLimitsImportSuccess,
 } from "../../Common/Ressource";
-import { StrengthsLimitsSetting } from "../../Common/Settings/StrengthsLimitsSetting";
-import { IStrengthLimits, StrengthLimits } from "../../Common/StrengthLimits";
+import { StrengthLimitsSetting } from "../../Common/Settings/StrengthLimitsSetting";
+import { IStrengthLimit, StrengthLimit } from "../../Common/StrengthLimit";
 import SettingsForm from "../Components/SettingsForm";
 
 interface ISettingsStrengthAwpImportProps {
@@ -22,7 +22,7 @@ const SettingsStrengthAwpImport: React.FC<ISettingsStrengthAwpImportProps> = ({ 
   const [strengthLevelLimits, setStrengthLevelLimits] = useState("");
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
   const [feedbackIsError, setFeedbackIsError] = useState(false);
-  const [settingsModel] = useState(() => new StrengthsLimitsSetting());
+  const [settingsModel] = useState(() => new StrengthLimitsSetting());
 
   const easyLogger = new EasyLogger(
     logger,
@@ -42,22 +42,22 @@ const SettingsStrengthAwpImport: React.FC<ISettingsStrengthAwpImportProps> = ({ 
     }
 
     // collect all pairs first, so that the result is validated and saved as a whole
-    const importedLimits: IStrengthLimits[] = [];
+    const importedLimits: IStrengthLimit[] = [];
     let strDebug = "";
     for (let i = 0; i + 1 < matched.length; i += 2) {
       const strengthlevel = parseInt(matched[i], 10);
       const strengthlevelawps = parseInt(matched[i + 1], 10);
       if (strengthlevel > 0) {
         strDebug += `${strengthlevel} - ${strengthlevelawps}; `;
-        // an unknown strength has no wage yet, StrengthLimits then uses the default wage
-        const currentStrengthLimits = await settingsModel.strengthLevel(strengthlevel);
+        // an unknown strength has no wage yet, StrengthLimit then uses the default wage
+        const currentStrengthLimit = await settingsModel.strengthLimit(strengthlevel);
         importedLimits.push(
-          new StrengthLimits(strengthlevel, currentStrengthLimits.wage(), strengthlevelawps),
+          new StrengthLimit(strengthlevel, currentStrengthLimit.wage(), strengthlevelawps),
         );
       }
     }
 
-    await settingsModel.changeStrengthsLimits(importedLimits);
+    await settingsModel.changeStrengthLimits(importedLimits);
     easyLogger.debug(strDebug);
   };
 
