@@ -1,7 +1,7 @@
 import { IXPathHtmlTableCell } from "./XPathHtmlTableCell";
 
 export interface IHtmlTableColumnByXpath {
-  index(): Number;
+  index(): number;
   values(): HTMLTableDataCellElement[];
 }
 
@@ -14,13 +14,13 @@ export class HtmlTableColumnByXpath implements IHtmlTableColumnByXpath {
     this.columnXPath = xPath;
   }
 
-  public index(): Number {
+  public index(): number {
     return this.columnXPath.columnIndex();
   }
   public values(): HTMLTableDataCellElement[] {
     var valueArray = new Array<HTMLTableDataCellElement>(0);
     var teamTableBody = this.columnXPath.firstTableBody();
-    var columnIndex = this.columnXPath.columnIndex().valueOf();
+    var columnIndex = this.columnXPath.columnIndex();
 
     for (var i = 0; i < teamTableBody.rows.length; i++) {
       var row = <HTMLTableRowElement>teamTableBody.rows[i];

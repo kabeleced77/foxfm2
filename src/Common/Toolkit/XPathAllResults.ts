@@ -4,7 +4,7 @@ export interface IXPathAllResults {
   xPath(): IXPathString;
   xPathFirstResult(): Node;
   xPathAllResults(): XPathResult;
-  xPathNumberOfResults(): Number;
+  xPathNumberOfResults(): number;
   allNodes(): Node[];
 }
 
@@ -48,7 +48,7 @@ export class XPathAllResults implements IXPathAllResults {
     }
     return cNodes;
   }
-  public xPathNumberOfResults(): Number {
+  public xPathNumberOfResults(): number {
     return this.xPathAllResults().snapshotLength;
   }
 }

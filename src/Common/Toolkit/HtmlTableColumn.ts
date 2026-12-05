@@ -3,25 +3,25 @@ import { IHtmlElement } from './HtmlElement';
 export interface IHtmlTableColumn {
   header(): IHtmlElement<HTMLTableHeaderCellElement>;
   columnElements(): IHtmlElement<HTMLTableCellElement>[];
-  index(): Number;
+  index(): number;
 }
 
 export class HtmlTableColumn implements IHtmlTableColumn {
   private columnHeader: IHtmlElement<HTMLTableHeaderCellElement>;
   private columnElementsArray: IHtmlElement<HTMLTableCellElement>[];
-  private columnNumber: Number;
+  private columnNumber: number;
 
   constructor(
     header: IHtmlElement<HTMLTableHeaderCellElement>,
     columnElements: IHtmlElement<HTMLTableCellElement>[],
-    columnNumber: Number,
+    columnNumber: number,
   ) {
     this.columnHeader = header;
     this.columnElementsArray = columnElements;
     this.columnNumber = columnNumber;
   }
 
-  public index(): Number {
+  public index(): number {
     return this.columnNumber;
   }
   public header(): IHtmlElement<HTMLTableHeaderCellElement> {

@@ -1,18 +1,18 @@
 export interface IHtmlIdJson {
-  idString: String;
+  idString: string;
 }
 
 export interface IHtmlId {
-  id(): String;
+  id(): string;
   fromJson(json: IHtmlIdJson): IHtmlId;
   toJson(): IHtmlIdJson;
 }
 
 export class HtmlId implements IHtmlId {
-  private idString: String;
+  private idString: string;
 
-  constructor(id: String) { this.idString = id; }
-  public id(): String { return this.idString; }
+  constructor(id: string) { this.idString = id; }
+  public id(): string { return this.idString; }
 
   public fromJson(json: IHtmlIdJson): IHtmlId {
     return new HtmlId(json.idString);

@@ -1,12 +1,12 @@
 import { IUrl } from './Url';
 import { IValueAsync } from './ValueAsync';
 
-export class FetchedText implements IValueAsync<String> {
+export class FetchedText implements IValueAsync<string> {
   constructor(
     private target: IUrl,
   ) { }
 
-  public async value(): Promise<String> {
+  public async value(): Promise<string> {
     try {
       return (await fetch(this.target.url().toString())).text();
     }

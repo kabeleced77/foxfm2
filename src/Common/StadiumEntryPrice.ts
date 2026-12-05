@@ -2,12 +2,12 @@ import { IGameKind, IGameKindJson } from "./GameKind"
 
 export interface IStadiumEntryPriceJson {
   kind: IGameKindJson;
-  entryPrice: Number;
+  entryPrice: number;
 }
 
 export interface IStadiumEntryPrice {
   kindOfGame(): IGameKind;
-  price(): Number;
+  price(): number;
   fromJson(json: IStadiumEntryPriceJson): IStadiumEntryPrice;
   toJson(): IStadiumEntryPriceJson;
 }
@@ -15,13 +15,13 @@ export interface IStadiumEntryPrice {
 export class StadiumEntryPrice implements IStadiumEntryPrice {
   constructor(
     private readonly kind: IGameKind,
-    private readonly entryPrice: Number
+    private readonly entryPrice: number
   ) {}
 
   public kindOfGame(): IGameKind {
     return this.kind;
   }
-  public price(): Number {
+  public price(): number {
     return this.entryPrice;
   }
   public fromJson(json: IStadiumEntryPriceJson): IStadiumEntryPrice {

@@ -10,17 +10,17 @@ import { StorageLocal } from "../Toolkit/StorageLocal";
 
 export interface IStadiumOverallEntryPricesSetting {
   overallEntryPrices(): Promise<IStadiumOverallEntryPrices>;
-  changeOverallEntryPrice(kindOfGame: IGameKind, price: Number): void;
+  changeOverallEntryPrice(kindOfGame: IGameKind, price: number): void;
   changeOverallEntryPricesStatus(status: Boolean): void;
-  changeOverallEntryPriceLeague(price: Number): void;
-  changeOverallEntryPriceFriendly(price: Number): void;
-  changeOverallEntryPriceCup(price: Number): void;
+  changeOverallEntryPriceLeague(price: number): void;
+  changeOverallEntryPriceFriendly(price: number): void;
+  changeOverallEntryPriceCup(price: number): void;
 }
 
 export class SettingNameStadiumOverllEntryPrices implements ISettingName {
-  private settingName: String = "foxfm2.stadium.overallEntryPrices";
+  private settingName: string = 'foxfm2.stadium.overallEntryPrices';
   constructor() {}
-  public name(): String {
+  public name(): string {
     return this.settingName;
   }
 }
@@ -63,7 +63,7 @@ export class StadiumOverallEntryPricesSetting implements IStadiumOverallEntryPri
     });
   }
 
-  public changeOverallEntryPrice(kindOfGame: IGameKind, price: Number): void {
+  public changeOverallEntryPrice(kindOfGame: IGameKind, price: number): void {
     switch (kindOfGame.name()) {
       case new GameKindLeague().name():
         this.changeOverallEntryPriceLeague(price);
@@ -79,7 +79,7 @@ export class StadiumOverallEntryPricesSetting implements IStadiumOverallEntryPri
     }
   }
 
-  public changeOverallEntryPriceLeague(price: Number): void {
+  public changeOverallEntryPriceLeague(price: number): void {
     this.stadiumOverallEntryPrices.update((overallEntryPrices: IStadiumOverallEntryPrices) => {
       overallEntryPrices.updatePrices(
         new StadiumEntryPrices(
@@ -95,7 +95,7 @@ export class StadiumOverallEntryPricesSetting implements IStadiumOverallEntryPri
     });
   }
 
-  public changeOverallEntryPriceFriendly(price: Number): void {
+  public changeOverallEntryPriceFriendly(price: number): void {
     this.stadiumOverallEntryPrices.update((overallEntryPrices: IStadiumOverallEntryPrices) => {
       overallEntryPrices.updatePrices(
         new StadiumEntryPrices(
@@ -111,7 +111,7 @@ export class StadiumOverallEntryPricesSetting implements IStadiumOverallEntryPri
     });
   }
 
-  public changeOverallEntryPriceCup(price: Number): void {
+  public changeOverallEntryPriceCup(price: number): void {
     this.stadiumOverallEntryPrices.update((overallEntryPrices: IStadiumOverallEntryPrices) => {
       overallEntryPrices.updatePrices(
         new StadiumEntryPrices(

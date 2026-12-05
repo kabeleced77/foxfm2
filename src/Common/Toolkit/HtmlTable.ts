@@ -9,9 +9,9 @@ export interface IHtmlTable {
   tableHeaders(): IHtmlElement<HTMLTableSectionElement>[];
   tableFooters(): IHtmlElement<HTMLTableSectionElement>[];
   columnGroups(): HTMLCollectionOf<HTMLTableColElement>;
-  tableBody(bodyIndex: Number): HTMLTableSectionElement;
+  tableBody(bodyIndex: number): HTMLTableSectionElement;
   addColumn(column: IHtmlTableColumn): IHtmlTable;
-  extendColumn(column: IHtmlTableColumnByXpath, values: String[]): void;
+  extendColumn(column: IHtmlTableColumnByXpath, values: string[]): void;
   /**
    * 
    * @param bodyIndex - index of the table body of the row
@@ -20,9 +20,9 @@ export interface IHtmlTable {
    * @param element - the new element added as the new cell before the given column index
    */
   addNewCellToBodyRow(
-    bodyIndex: Number,
-    rowIndex: Number,
-    columnIndex: Number,
+    bodyIndex: number,
+    rowIndex: number,
+    columnIndex: number,
     element: IHtmlElement<HTMLTableCellElement>,
   ): void;
 }
@@ -51,10 +51,10 @@ export class HtmlTable implements IHtmlTable {
     return this.table().getElementsByTagName("colgroup");
   }
 
-  public tableBody(bodyIndex: Number): HTMLTableSectionElement {
+  public tableBody(bodyIndex: number): HTMLTableSectionElement {
     var tableBodies = this.table().tBodies;
     if (tableBodies.length > 0) {
-      return <HTMLTableSectionElement>tableBodies[bodyIndex.valueOf()];
+      return <HTMLTableSectionElement>tableBodies[bodyIndex];
     }
     else {
       throw new Error(`HTML table has no table body.`);
@@ -71,22 +71,22 @@ export class HtmlTable implements IHtmlTable {
   }
 
   public addNewCellToBodyRow(
-    bodyIndex: Number,
-    rowIndex: Number,
-    columnIndex: Number,
+    bodyIndex: number,
+    rowIndex: number,
+    columnIndex: number,
     content: IHtmlElement<HTMLTableCellElement>,
   ): void {
 
-    const row = this.tableBody(bodyIndex).rows[rowIndex.valueOf()];
-    row.insertBefore(content.element(), row.cells[columnIndex.valueOf()]);
+    const row = this.tableBody(bodyIndex).rows[rowIndex];
+    row.insertBefore(content.element(), row.cells[columnIndex]);
   }
 
   public addColumn(column: IHtmlTableColumn): IHtmlTable {
     return this.addColumnToTable(column);
   }
 
-  public extendColumn(column: IHtmlTableColumnByXpath, values: String[]) {
-    values.forEach((value, i) => this.extendInnerHtml(document, this.tableBody(0).rows[i].cells[column.index().valueOf()], value));
+  public extendColumn(column: IHtmlTableColumnByXpath, values: string[]) {
+    values.forEach((value, i) => this.extendInnerHtml(document, this.tableBody(0).rows[i].cells[column.index()], value));
   }
 
   private addColumnToTable(column: IHtmlTableColumn): IHtmlTable {
@@ -96,12 +96,12 @@ export class HtmlTable implements IHtmlTable {
     let colgroup = this.columnGroups();
     if (colgroup.length > 0) {
       let newColgroupCell = window.document.createElement("col");
-      colgroup[0].insertBefore(newColgroupCell, this.columnGroups()[0].children[column.index().valueOf()]);
+      colgroup[0].insertBefore(newColgroupCell, this.columnGroups()[0].children[column.index()]);
     }
     // add header values
     let tHeads = this.tableHeaders();
     if (tHeads.length == 1) {
-      tHeads[0].element().rows[0].insertBefore(column.header().element(), tHeads[0].element().rows[0].children[column.index().valueOf()]);
+      tHeads[0].element().rows[0].insertBefore(column.header().element(), tHeads[0].element().rows[0].children[column.index()]);
     }
     column.columnElements()
       .forEach((element, i) => {
@@ -110,7 +110,7 @@ export class HtmlTable implements IHtmlTable {
     return table;
   }
 
-  private extendInnerHtml(doc: Document, element: Element, suffix: String): void {
+  private extendInnerHtml(doc: Document, element: Element, suffix: string): void {
     if (element.nodeType === 1
       && element.hasChildNodes()
       && this.allNodesOfType(element.childNodes, document.TEXT_NODE)
@@ -124,7 +124,7 @@ export class HtmlTable implements IHtmlTable {
     }
   }
 
-  private allNodesOfType(nodes: NodeList, type: Number): Boolean {
+  private allNodesOfType(nodes: NodeList, type: number): Boolean {
     var result = true;
     for (var i = 0; i < nodes.length; i++) {
       result = result && nodes[i].nodeType === type;

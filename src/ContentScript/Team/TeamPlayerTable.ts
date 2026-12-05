@@ -57,7 +57,7 @@ export class TeamPlayerTable implements IExtendWebElement {
 
               let tHeads = this.table.tableHeaders();
               if (tHeads.length === 1) {
-                tHeads[0].element().rows[0].cells[this.strengthColumn.index().valueOf()].style.width = "70px";
+                tHeads[0].element().rows[0].cells[this.strengthColumn.index()].style.width = '70px';
               }
               this.increaseStyleWidth(90);
               let tFooter = this.table.tableFooters();
@@ -70,21 +70,21 @@ export class TeamPlayerTable implements IExtendWebElement {
       .catch(e => { throw new Error(`"Error while extending team player table: ${e}. ${e.stack}"`); });
   }
 
-  private addNextStrengthColumn(strengthLevels: IStrengthLevel[], columnNumber: Number) {
+  private addNextStrengthColumn(strengthLevels: IStrengthLevel[], columnNumber: number) {
     this.table.addColumn(
       new HtmlTableColumn(
         this.header(this.ressourceTableHeaderNextStrength.value()),
         strengthLevels.map(sl => this.element(`${sl.nextStrengthValue()}`)),
         columnNumber));
   }
-  private addAwpDiffColumn(strengthLevels: IStrengthLevel[], columnNumber: Number) {
+  private addAwpDiffColumn(strengthLevels: IStrengthLevel[], columnNumber: number) {
     this.table.addColumn(
       new HtmlTableColumn(
         this.header(this.ressourceTableHeaderAwpDiff.value()),
         strengthLevels.map(sl => this.element(`${sl.missingAwpsToNextStrengthValue().toLocaleString()}`)),
         columnNumber));
   }
-  private header(headerText: String): IHtmlElement<HTMLTableHeaderCellElement> {
+  private header(headerText: string): IHtmlElement<HTMLTableHeaderCellElement> {
     return new HtmlElement(
       "th",
       new Array<IHtmlAttribute>(
@@ -106,14 +106,14 @@ export class TeamPlayerTable implements IExtendWebElement {
       this.strengthColumn,
       strengthLevels
         .map(sl =>
-          sl.actualStrengthValue().valueOf() !== sl.currentStrengthValue().valueOf()
+          sl.actualStrengthValue() !== sl.currentStrengthValue()
             ? ` (${sl.actualStrengthValue()})` : ""));
   }
   /* Dependent on the inserted content by this add-on the width of the header of
    * the team table must extended.
    * --> the name of the CSS rule is hard coded: '.pageWrapper'
    */
-  private increaseStyleWidth(addWidth: Number) {
+  private increaseStyleWidth(addWidth: number) {
     let i, j;
     // iterate through all external style sheets
     for (i = 0; i < window.document.styleSheets.length; i++) {
@@ -127,7 +127,7 @@ export class TeamPlayerTable implements IExtendWebElement {
             let width = currentRule.style.width;
             if (width !== null) {
               var iCurrentRuleWidth = Number(width.replace(/\D+/g, ''));
-              iCurrentRuleWidth += addWidth.valueOf();
+              iCurrentRuleWidth += addWidth;
               currentRule.style.width = `${iCurrentRuleWidth}px`;
             }
           }
@@ -135,15 +135,15 @@ export class TeamPlayerTable implements IExtendWebElement {
       }
     }
   }
-  private increaseColspanInFooter(footer: HTMLTableSectionElement, cell: Number, addColspan: Number) {
-    let footerCell = footer.rows[0].cells[cell.valueOf()];
-    var currentColspan = footerCell.getAttribute("colspan");
+  private increaseColspanInFooter(footer: HTMLTableSectionElement, cell: number, addColspan: number) {
+    let footerCell = footer.rows[0].cells[cell];
+    var currentColspan = footerCell.getAttribute('colspan');
     if (currentColspan !== null) {
-      var increasedColspan = new Number(currentColspan).valueOf() + addColspan.valueOf();
-      footerCell.setAttribute("colspan", increasedColspan.toString());
+      var increasedColspan = Number(currentColspan) + addColspan;
+      footerCell.setAttribute('colspan', increasedColspan.toString());
     }
   }
-  private element(content: String): IHtmlElement<HTMLTableCellElement> {
+  private element(content: string): IHtmlElement<HTMLTableCellElement> {
     return new HtmlElement(
       "td",
       new Array<IHtmlAttribute>(

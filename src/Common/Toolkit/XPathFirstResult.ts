@@ -10,10 +10,10 @@ export class XPathFirstResult<T extends Node> implements IXPathFirstResult<T> {
 
   constructor(
     private readonly doc: Document,
-    private readonly xPathStringValue: String
+    private readonly xPathStringValue: string
   ) { }
 
-  public xPathString(): String {
+  public xPathString(): string {
     return this.xPathStringValue;
   }
   public node(): T {

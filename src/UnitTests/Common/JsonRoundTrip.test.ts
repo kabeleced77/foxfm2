@@ -94,9 +94,9 @@ test("Logger and toolkit JSON round trips", () => {
   expect(modules.toJson()).toEqual({ loggingModules: [module.toJson()] });
   expectJsonRoundTrip(modules);
 
-  expect(new HtmlId("id" as unknown as String).toJson()).toEqual({ idString: "id" });
+  expect(new HtmlId('id').toJson()).toEqual({ idString: 'id' });
   expect(new Url("https://example.test").toJson()).toEqual({ urlField: "https://example.test" });
-  expect(new XPathString("//div" as unknown as String).toJson()).toEqual({ xPathStringValue: "//div" });
+  expect(new XPathString('//div').toJson()).toEqual({ xPathStringValue: '//div' });
 });
 
 test("Url JSON uses urlField and accepts legacy urlString", () => {

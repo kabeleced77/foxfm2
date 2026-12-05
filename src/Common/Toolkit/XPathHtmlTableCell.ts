@@ -5,8 +5,8 @@ export interface IXPathHtmlTableCell {
   table(): HTMLTableElement;
   tableCell(): HTMLTableCellElement;
   firstTableBody(): HTMLTableSectionElement;
-  rowIndex(): Number;
-  columnIndex(): Number;
+  rowIndex(): number;
+  columnIndex(): number;
 }
 
 export class XPathHtmlTableCell implements IXPathHtmlTableCell {
@@ -20,7 +20,7 @@ export class XPathHtmlTableCell implements IXPathHtmlTableCell {
     return this.cell.element();
   }
   public table(): HTMLTableElement {
-    let table = new FirstElementInXPathNodeOrParents<HTMLTableCellElement, HTMLTableElement>(this.cell, "table");
+    let table = new FirstElementInXPathNodeOrParents<HTMLTableCellElement, HTMLTableElement>(this.cell, 'table');
     return table.element();
   }
   public firstTableBody(): HTMLTableSectionElement {
@@ -29,17 +29,16 @@ export class XPathHtmlTableCell implements IXPathHtmlTableCell {
 
     if (tableBodies.length > 0) {
       firstBody = tableBodies.item(0)!;
-    }
-    else {
+    } else {
       firstBody = this.table().createTBody();
     }
 
     return firstBody;
   }
-  public columnIndex(): Number {
+  public columnIndex(): number {
     return this.tableCell().cellIndex;
   }
-  public rowIndex(): Number {
+  public rowIndex(): number {
     var row = <HTMLTableRowElement>this.tableCell().parentNode;
     return row.rowIndex;
   }
