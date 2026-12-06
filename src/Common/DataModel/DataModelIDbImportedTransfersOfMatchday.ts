@@ -1,17 +1,17 @@
 /**
- * Data model description for 
+ * Data model description for
  * imported player transfers of a certain matchday.
- * 
+ *
  * If such an entry exists, transfers of the matchday have already been imported.
- * 
+ *
  */
 export interface IDataModelIDbImportedTransfersOfMatchday {
-  id?: Number;
+  id?: number;
 
   /**
    * @public property @param matchdayId id of the matchday object the transfers have been imported at
    */
-  matchdayId: Number;
+  matchdayId: number;
   /**
    * @public property @param dateTime date and time the transfers have been imported at
    */
@@ -19,10 +19,10 @@ export interface IDataModelIDbImportedTransfersOfMatchday {
 }
 
 export class DataModelIDbImportedTransfersOfMatchday implements IDataModelIDbImportedTransfersOfMatchday {
-  public id: Number;
+  public id?: number;
 
   constructor(
-    public matchdayId: Number,
+    public matchdayId: number,
     public dateTime: Date,
-  ) { }
+  ) {}
 }

@@ -1,15 +1,9 @@
 export interface IDataModelIDbGameServer {
-  id?: Number;
-  uri: String;
+  id?: number;
+  uri: string;
 }
 
 export class DataModelIDbGameServer implements IDataModelIDbGameServer {
-  public id: Number;
-  public uri: String;
-
-  constructor(
-    uri: String,
-  ) {
-    this.uri = uri;
-  }
+  public id?: number;
+  constructor(public uri: string) {}
 }

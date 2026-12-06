@@ -1,27 +1,27 @@
 export interface ITransferOfferTableSettingsJson {
-  extendStrengthColumn: Boolean;
-  addAwpDiffColumn: Boolean;
-  addNextStrengthColumn: Boolean;
+  extendStrengthColumn: boolean;
+  addAwpDiffColumn: boolean;
+  addNextStrengthColumn: boolean;
 }
 
 export interface ITransferOfferTableSettings {
-  extendStrengthColumnActivated(): Boolean;
-  addAwpDiffColumnActivated(): Boolean;
-  addNextStrengthColumnActivated(): Boolean;
+  extendStrengthColumnActivated(): boolean;
+  addAwpDiffColumnActivated(): boolean;
+  addNextStrengthColumnActivated(): boolean;
   fromJson(json: ITransferOfferTableSettingsJson): ITransferOfferTableSettings;
   toJson(): ITransferOfferTableSettingsJson;
 }
 
 export class TransferOfferTableSettings implements ITransferOfferTableSettings {
   constructor(
-    private readonly extendStrengthColumn: Boolean,
-    private readonly addAwpDiffColumn: Boolean,
-    private readonly addNextStrengthColumn: Boolean
+    private readonly extendStrengthColumn: boolean,
+    private readonly addAwpDiffColumn: boolean,
+    private readonly addNextStrengthColumn: boolean
   ) {}
 
-  public extendStrengthColumnActivated(): Boolean { return this.extendStrengthColumn; }
-  public addAwpDiffColumnActivated(): Boolean { return this.addAwpDiffColumn; }
-  public addNextStrengthColumnActivated(): Boolean { return this.addNextStrengthColumn; }
+  public extendStrengthColumnActivated(): boolean { return this.extendStrengthColumn; }
+  public addAwpDiffColumnActivated(): boolean { return this.addAwpDiffColumn; }
+  public addNextStrengthColumnActivated(): boolean { return this.addNextStrengthColumn; }
 
   public fromJson(json: ITransferOfferTableSettingsJson): ITransferOfferTableSettings {
     return new TransferOfferTableSettings(json.extendStrengthColumn, json.addAwpDiffColumn, json.addNextStrengthColumn);

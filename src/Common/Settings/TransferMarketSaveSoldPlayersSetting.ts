@@ -1,7 +1,7 @@
 import { IUserSetting } from "../Toolkit/UserSetting";
 
 export interface ITransferMarketSaveSoldPlayersSettingJson {
-  saveSoldPlayersActivated: Boolean;
+  saveSoldPlayersActivated: boolean;
 }
 
 export interface ITransferMarketSaveSoldPlayersSetting extends IUserSetting {
@@ -10,9 +10,9 @@ export interface ITransferMarketSaveSoldPlayersSetting extends IUserSetting {
 }
 
 export class TransferMarketSaveSoldPlayersSetting implements ITransferMarketSaveSoldPlayersSetting {
-  constructor(private saveSoldPlayersActivated: Boolean) { }
+  constructor(private saveSoldPlayersActivated: boolean) { }
 
-  public activated(): Boolean { return this.saveSoldPlayersActivated; }
+  public activated(): boolean { return this.saveSoldPlayersActivated; }
 
   public fromJson(json: ITransferMarketSaveSoldPlayersSettingJson): ITransferMarketSaveSoldPlayersSetting {
     return new TransferMarketSaveSoldPlayersSetting(json.saveSoldPlayersActivated);

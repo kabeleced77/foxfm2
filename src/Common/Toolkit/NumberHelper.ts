@@ -9,31 +9,15 @@ export class NumberHelper {
     return coercedValue;
   }
 
-  public static getNumberFromNode(node, decimalPoint = ",") {
-    var i, num;
-    // this.info('getNumberFromNode(): started:\n' + node + '\ndecimalPoint: ' + decimalPoint);
-    if (node && node.tagName) {
-      // this.info('getNumberFromNode():\nnode: ' + node + '\ntagName: ' + node.tagName + '\ninnerHTML: ' + node.innerHTML);
-      for (i = 0; i < node.childNodes.length; i++) {
-        var childNode = node.childNodes[i];
-        var childNodeType = childNode.nodeType;
-        // this.info('getNumberFromNode(): childNode: ' + childNode + '; type of child: ' + childNodeType);
-        if (childNodeType == 1) {
-          return this.getNumberFromNode(childNode, decimalPoint);
-        }
-      }
-    }
-    if (node && node.innerHTML) {
-      num = this.getNumberFromString(node.innerHTML, decimalPoint);
-    } else {
-      num = this.getNumberFromString(node, decimalPoint);
-    }
-    return num;
+  public static getNumberFromNode(node: HTMLElement, decimalPoint = ','): number {
+    let current: Element = node;
+    while (current.firstElementChild) current = current.firstElementChild;
+    return this.getNumberFromString(current.textContent ?? '', decimalPoint);
   }
 
-  public static getNumberFromString(str, decimalPoint = ","): Number {
+  public static getNumberFromString(str: string, decimalPoint = ','): number {
     var sNum;
-    var num: Number = 0;
+    var num: number = 0;
     // infoMessage(4, 'getNumberFromString(): started: string: ' + str);
     if (str) {
       switch (decimalPoint) {
@@ -52,7 +36,7 @@ export class NumberHelper {
     return num;
   }
 
-  public static getAWP(ep, tp) {
-    return Number(Math.round(2 * ep * tp / (ep + tp)));
+  public static getAWP(ep: number, tp: number): number {
+    return Number(Math.round((2 * ep * tp) / (ep + tp)));
   }
 }

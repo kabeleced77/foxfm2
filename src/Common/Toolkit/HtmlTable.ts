@@ -124,7 +124,7 @@ export class HtmlTable implements IHtmlTable {
     }
   }
 
-  private allNodesOfType(nodes: NodeList, type: number): Boolean {
+  private allNodesOfType(nodes: NodeList, type: number): boolean {
     var result = true;
     for (var i = 0; i < nodes.length; i++) {
       result = result && nodes[i].nodeType === type;

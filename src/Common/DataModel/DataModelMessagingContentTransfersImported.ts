@@ -1,15 +1,15 @@
 export interface IDataModelMessagingContentTransfersImported {
-  gameServerUrl: String,
-  day: Number,
-  season: Number,
+  gameServerUrl: string,
+  day: number,
+  season: number,
   date: Date,
 }
 
 export class DataModelMessagingContentTransfersImported implements IDataModelMessagingContentTransfersImported {
   constructor(
-    public gameServerUrl: String,
-    public day: Number,
-    public season: Number,
+    public gameServerUrl: string,
+    public day: number,
+    public season: number,
     public date: Date,
   ) { }
 }

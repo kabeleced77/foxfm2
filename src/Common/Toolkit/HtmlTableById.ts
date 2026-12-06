@@ -4,7 +4,7 @@ import { IDom } from "./Dom";
 export class HtmlTableById implements ITable<HTMLTableElement> {
   constructor(
     private readonly doc: IDom,
-    private readonly id: String
+    private readonly id: string
   ) {}
 
   public table(): HTMLTableElement {

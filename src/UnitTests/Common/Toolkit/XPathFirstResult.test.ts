@@ -1,8 +1,7 @@
 import { XPathFirstResult } from "../../../Common/Toolkit/XPathFirstResult";
 
 test('The given XPath string is returned by method xPathString()', () => {
-  var expectedXpathString = "Expected XPath String";
-  var document = document;
+  var expectedXpathString = "Expected XPath string";
   expect(new XPathFirstResult(document, expectedXpathString).xPathString()).toBe(expectedXpathString);
 });
 

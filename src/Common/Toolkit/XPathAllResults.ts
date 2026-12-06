@@ -9,7 +9,7 @@ export interface IXPathAllResults {
 }
 
 export class XPathAllResults implements IXPathAllResults {
-  private allResults: XPathResult;
+  private allResults: XPathResult | null = null;
   private doc: Document;
   private xPathString: IXPathString;
 

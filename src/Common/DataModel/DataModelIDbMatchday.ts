@@ -1,18 +1,18 @@
 export interface IDataModelIDbMatchday {
-  id?: Number;
-  gameServerId: Number;
-  day: Number;
-  season: Number;
+  id?: number;
+  gameServerId: number;
+  day: number;
+  season: number;
   date: Date;
 }
 
 export class DataModelIDbMatchday implements IDataModelIDbMatchday {
-  public id: Number;
+  public id?: number;
 
   constructor(
-    public gameServerId: Number,
-    public season: Number,
-    public day: Number,
+    public gameServerId: number,
+    public season: number,
+    public day: number,
     public date: Date,
-  ) { }
+  ) {}
 }

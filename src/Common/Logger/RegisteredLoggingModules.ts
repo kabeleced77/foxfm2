@@ -8,7 +8,7 @@ export interface IRegisteredLoggingModulesJson {
 
 export interface IRegisteredLoggingModules {
   modules(): Array<IRegisteredLoggingModule>;
-  moduleByName(name: String): IRegisteredLoggingModule | undefined;
+  moduleByName(name: string): IRegisteredLoggingModule | undefined;
   add(module: IRegisteredLoggingModule): void;
   update(module: IRegisteredLoggingModule): void;
   fromJson(json: IRegisteredLoggingModulesJson): IRegisteredLoggingModules;
@@ -21,7 +21,7 @@ export class RegisteredLoggingModules implements IRegisteredLoggingModules {
   constructor(modules: Array<IRegisteredLoggingModule>) { this.loggingModules = modules; }
 
   public modules(): Array<IRegisteredLoggingModule> { return this.loggingModules; }
-  public moduleByName(moduleName: String): IRegisteredLoggingModule | undefined {
+  public moduleByName(moduleName: string): IRegisteredLoggingModule | undefined {
     var modules = this.modulesByName(moduleName);
     if (modules.length === 1) return modules[0];
     if (modules.length === 0) throw `"Did not find following Logging Module: ${moduleName}"`;
@@ -53,8 +53,8 @@ export class RegisteredLoggingModules implements IRegisteredLoggingModules {
     this.loggingModules.forEach((element, i) => { if (element.name() === module.name()) moduleIndex = i; });
     return moduleIndex;
   }
-  private moduleRegistered(module: IRegisteredLoggingModule): Boolean { return this.modulesByName(module.name()).length !== 0; }
-  private modulesByName(moduleName: String): Array<IRegisteredLoggingModule> {
+  private moduleRegistered(module: IRegisteredLoggingModule): boolean { return this.modulesByName(module.name()).length !== 0; }
+  private modulesByName(moduleName: string): Array<IRegisteredLoggingModule> {
     return this.modules().filter(m => m.name() === moduleName);
   }
 }

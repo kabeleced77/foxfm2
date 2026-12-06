@@ -61,9 +61,9 @@ export class ImportedPlayerTransfers implements IImportedPlayerTransfers {
 
   private async save(
     matchday: IMatchdayWithId,
-    serverId: Number,
-    serverUri: String,
-    day: Number,
+    serverId: number,
+    serverUri: string,
+    day: number,
     importedTransfersOfMatchdaysIDb: IImportedTransfersOfMatchdays,
   ): Promise<void> {
 
@@ -142,8 +142,8 @@ export class ImportedPlayerTransfers implements IImportedPlayerTransfers {
   }
 
   private async playerTransferTable(
-    serverUri: String,
-    day: Number,
+    serverUri: string,
+    day: number,
   ): Promise<ITable<HTMLTableElement>> {
     try {
       //      let serverUri = await (await matchday.gameServer()).uri();

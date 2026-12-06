@@ -1,5 +1,5 @@
 export interface IDataModelIDbOfmFeature {
-  id?: Number;
+  id?: number;
   name: string;
 }
 

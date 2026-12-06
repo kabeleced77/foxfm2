@@ -2,14 +2,14 @@ import { IGameServerWithId } from "./IGameServerWithId";
 import { IMatchdayWithId } from "./IMatchdayWithId";
 
 export interface IPlayerTransfer {
-  id(): Number;
-  gameServerId(): Promise<Number>;
+  id(): number;
+  gameServerId(): Promise<number>;
   gameServer(): Promise<IGameServerWithId>;
-  externalTransferId(): Promise<Number>;
-  matchdayId(): Promise<Number>;
+  externalTransferId(): Promise<number>;
+  matchdayId(): Promise<number>;
   matchday(): Promise<IMatchdayWithId>;
-  position(): Promise<String>;
-  age(): Promise<Number>;
-  strength(): Promise<Number>;
-  price(): Promise<Number>;
+  position(): Promise<string>;
+  age(): Promise<number>;
+  strength(): Promise<number>;
+  price(): Promise<number>;
 }

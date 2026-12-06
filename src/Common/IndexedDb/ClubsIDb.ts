@@ -16,11 +16,11 @@ export class ClubsIDb implements IClubs {
     return this.dataBase
       .clubs
       .toCollection()
-      .eachPrimaryKey((pk: Number) => vals.push(new ClubIDb(this.dataBase, pk)))
+      .eachPrimaryKey((pk: number) => vals.push(new ClubIDb(this.dataBase, pk)))
       .then(() => vals);
   }
 
-  public async add(gameServerUri: String, clubName: String, externalClubId: Number): Promise<IClub> {
+  public async add(gameServerUri: string, clubName: string, externalClubId: number): Promise<IClub> {
     return this.dataBase
       .transaction("rw", this.dataBase.gameServers, this.dataBase.clubs, async () => {
         let gameServers = this.dataBase.gameServers.filter(gs => gs.uri === gameServerUri);

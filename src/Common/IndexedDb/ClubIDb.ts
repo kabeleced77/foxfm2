@@ -1,29 +1,22 @@
-import { IDataModelIDbClub } from '../DataModel/DataModelIDbClub';
 import { IClub } from '../IClub';
 import { FoxfmIndexedDb } from './FoxfmIndexedDb';
 
 export class ClubIDb implements IClub {
   private source: FoxfmIndexedDb;
-  private idValue: Number;
+  private idValue: number;
 
-  constructor(db: FoxfmIndexedDb, id: Number) {
+  constructor(db: FoxfmIndexedDb, id: number) {
     this.source = db;
     this.idValue = id;
   }
 
-  public id(): Number {
+  public id(): number {
     return this.idValue;
   }
-  public name(): Promise<String> {
-    return this.source
-      .clubs
-      .get(this.idValue)
-      .then((result: IDataModelIDbClub) => result.name);
+  public async name(): Promise<string> {
+    return (await this.source.clubs.get(this.idValue))?.name ?? 'Club not found';
   }
-  public externalId(): Promise<Number> {
-    return this.source
-      .clubs
-      .get(this.idValue)
-      .then((result: IDataModelIDbClub) => result.externalId);
+  public async externalId(): Promise<number> {
+    return (await this.source.clubs.get(this.idValue))?.externalId ?? -1;
   }
 }

@@ -9,8 +9,8 @@
  * - Player strength
  */
 export interface IMessagingMessageDataModelTransferPricesAverage {
-  gameServerUri: String;
-  position: String;
-  age: Number;
-  strength: Number;
+  gameServerUri: string;
+  position: string;
+  age: number;
+  strength: number;
 }

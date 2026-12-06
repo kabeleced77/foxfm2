@@ -1,18 +1,19 @@
 import { IValues } from "./Values";
 import { IXPathAllResults } from "./XPathAllResults";
 
-export class LabelsOfCheckedCheckboxes implements IValues<String> {
+export class LabelsOfCheckedCheckboxes implements IValues<string> {
   constructor(
     private readonly mcXPathAllResults: IXPathAllResults,
   ) { }
 
-  public values(): String[] {
+  public values(): string[] {
     return this.mcXPathAllResults
       .allNodes()
-      .filter((checkbox: HTMLInputElement) => true
-        && checkbox.checked
-        && checkbox.parentNode
-        && checkbox.parentNode.textContent)
+      .filter((node): node is HTMLInputElement =>
+        node instanceof HTMLInputElement
+        && node.checked
+        && !!node.parentNode
+        && !!node.parentNode.textContent)
       .map(checkbox => checkbox.parentNode!.textContent!.trim());
   }
 }

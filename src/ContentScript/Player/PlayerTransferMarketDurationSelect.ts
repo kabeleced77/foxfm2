@@ -27,7 +27,7 @@ export class PlayerTransferMarketDurationSelect implements IExtendWebElement {
           let currentSellingDurationIndex = this.select.select().selectedIndex;
           let configuredSellingDurationIndex = setting.defaultSellingDuration();
           this.log.info(`adjustment of selling duration selection activated: will change selection index from currently '${currentSellingDurationIndex}' to '${configuredSellingDurationIndex}'`)
-          this.select.select().selectedIndex = configuredSellingDurationIndex.valueOf();
+          this.select.select().selectedIndex = configuredSellingDurationIndex;
         }
       })
       .catch(e => { throw new Error(`"Error while settings the transfer market duration: ${e}. ${e.stack}"`); });

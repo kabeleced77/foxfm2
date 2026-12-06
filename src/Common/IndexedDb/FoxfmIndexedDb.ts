@@ -1,5 +1,4 @@
 import Dexie from "dexie";
-
 import { IDataModelIDbClub } from "../DataModel/DataModelIDbClub";
 import { IDataModelIDbGameServer } from "../DataModel/DataModelIDbGameServer";
 import { IDataModelIDbMatchday } from "../DataModel/DataModelIDbMatchday";
@@ -9,16 +8,16 @@ import { IDataModelIDbOfmFeature } from "../DataModel/DataModelIDbOfmFeature";
 import { IDataModelIDbXPath } from "../DataModel/DataModelIDbXPath";
 
 export class FoxfmIndexedDb extends Dexie {
-  public matchdays: Dexie.Table<IDataModelIDbMatchday, Number>;
-  public clubs: Dexie.Table<IDataModelIDbClub, Number>;
-  public gameServers: Dexie.Table<IDataModelIDbGameServer, Number>;
-  public playerTransfers: Dexie.Table<IDataModelIDbPlayerTransfer, Number>;
+  public matchdays: Dexie.Table<IDataModelIDbMatchday, number>;
+  public clubs: Dexie.Table<IDataModelIDbClub, number>;
+  public gameServers: Dexie.Table<IDataModelIDbGameServer, number>;
+  public playerTransfers: Dexie.Table<IDataModelIDbPlayerTransfer, number>;
   public importedTransfersOfMatchdays: Dexie.Table<
     IDataModelIDbImportedTransfersOfMatchday,
-    Number
+    number
   >;
-  public ofmFeatures: Dexie.Table<IDataModelIDbOfmFeature, Number>;
-  public xPaths: Dexie.Table<IDataModelIDbXPath, Number>;
+  public ofmFeatures: Dexie.Table<IDataModelIDbOfmFeature, number>;
+  public xPaths: Dexie.Table<IDataModelIDbXPath, number>;
 
   constructor() {
     super("foxfm");

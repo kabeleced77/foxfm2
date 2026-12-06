@@ -1,3 +1,3 @@
 export interface IGameServer {
-  uri(): Promise<String>;
+  uri(): Promise<string>;
 }

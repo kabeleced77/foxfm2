@@ -66,7 +66,7 @@ export class TransferMarketOfferPlayerTable implements IExtendWebElement {
       });
   }
 
-  private header(headerText: String, width: String): IHtmlElement<HTMLTableHeaderCellElement> {
+  private header(headerText: string, width: string): IHtmlElement<HTMLTableHeaderCellElement> {
     return new HtmlElement(
       "th",
       new Array<IHtmlAttribute>(
@@ -84,7 +84,7 @@ export class TransferMarketOfferPlayerTable implements IExtendWebElement {
           headerText,
           new Array(0))));
   }
-  private element(content: String): IHtmlElement<HTMLTableCellElement> {
+  private element(content: string): IHtmlElement<HTMLTableCellElement> {
     return new HtmlElement(
       "td",
       new Array<IHtmlAttribute>(
@@ -105,7 +105,7 @@ export class TransferMarketOfferPlayerTable implements IExtendWebElement {
       this.strengthColumn,
       strengthLevels
         .map((sl, i) => {
-          return sl.actualStrengthValue().valueOf() !== sl.currentStrengthValue().valueOf()
+          return sl.actualStrengthValue() !== sl.currentStrengthValue()
             ? ` (${sl.actualStrengthValue()})` : "";
         }));
   }

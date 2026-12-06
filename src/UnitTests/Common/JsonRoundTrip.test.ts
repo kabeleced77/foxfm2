@@ -1,5 +1,4 @@
 import { ArrayInStorage } from "../../Common/ArrayInStorage";
-import { StrengthsLimits } from "../../Common/StrengthsLimits";
 import { StadiumPrices } from "../../Common/StadiumPrices";
 import { StadiumEntryPrice } from "../../Common/StadiumEntryPrice";
 import { StadiumEntryPrices } from "../../Common/StadiumEntryPrices";
@@ -15,7 +14,7 @@ import { HtmlId } from "../../Common/Toolkit/HtmlId";
 import { Url } from "../../Common/Toolkit/Url";
 import { XPathString } from "../../Common/Toolkit/XPathString";
 import { IStrengthLimit, IStrengthLimitJson, StrengthLimit } from "../../Common/StrengthLimit";
-import { IStrengthLimits, IStrengthLimitsJson, StrengthLimits } from "../../Common/StrengthLimits";
+import { StrengthLimits } from "../../Common/StrengthLimits";
 
 function expectJsonRoundTrip<TJson>(value: { toJson(): TJson; fromJson(json: TJson): { toJson(): TJson } }): void {
   const json = value.toJson();

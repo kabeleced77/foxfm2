@@ -3,7 +3,7 @@ import { IValueAsync } from './ValueAsync';
 
 export class DomFromStringAsync implements IDomAsync {
   constructor(
-    private string: IValueAsync<String>,
+    private string: IValueAsync<string>,
   ) { }
 
   public async dom(): Promise<Document> {

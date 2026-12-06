@@ -77,7 +77,7 @@ export class TransferMarketAmateurPlayerTable implements IExtendWebElement {
       });
   }
 
-  private header(headerText: String): IHtmlElement<HTMLTableHeaderCellElement> {
+  private header(headerText: string): IHtmlElement<HTMLTableHeaderCellElement> {
     return new HtmlElement(
       "th",
       new Array<IHtmlAttribute>(
@@ -92,8 +92,8 @@ export class TransferMarketAmateurPlayerTable implements IExtendWebElement {
           headerText,
           new Array(0))));
   }
-  private element(content: String, i: Number): IHtmlElement<HTMLTableCellElement> {
-    let background = i.valueOf() % 2 ? "background:#d4e6bc;" : "background:#ebf0d9;";
+  private element(content: string, i: number): IHtmlElement<HTMLTableCellElement> {
+    let background = i % 2 ? "background:#d4e6bc;" : "background:#ebf0d9;";
     return new HtmlElement(
       "td",
       new Array<IHtmlAttribute>(
@@ -113,7 +113,7 @@ export class TransferMarketAmateurPlayerTable implements IExtendWebElement {
       this.strengthColumn,
       strengthLevels
         .map((sl, i) =>
-          sl.actualStrengthValue().valueOf() !== sl.currentStrengthValue().valueOf()
+          sl.actualStrengthValue() !== sl.currentStrengthValue()
             ? ` (${sl.actualStrengthValue()})` : ""));
   }
 }

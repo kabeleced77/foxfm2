@@ -9,7 +9,7 @@ export class OfmFeaturesIDb implements IOfmFeatures {
     private readonly dataBase: FoxfmIndexedDb,
   ) { }
 
-  public getOrAdd(name: String): Promise<IOfmFeature> {
+  public getOrAdd(name: string): Promise<IOfmFeature> {
     return this.dataBase.transaction("rw", this.dataBase.ofmFeatures, async () => {
       const existing = await this.dataBase
         .ofmFeatures

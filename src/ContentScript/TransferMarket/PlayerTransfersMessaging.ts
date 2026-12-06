@@ -1,50 +1,51 @@
-import { IMessaging } from "../../Common/Messaging/IMessaging";
-import { MessagingMessage } from "../../Common/Messaging/MessagingMessage";
-import { IPlayerTransfersMessaging } from "../../Common/Messaging/IPlayerTransfersMessaging";
-import { IPlayerCategory } from "../../Common/IPlayerCategory";
-import { MessagingMessageTypeIndexedDbTransferPricesAverages } from "../../Common/Messaging/MessagingMessageTypeIndexedDbTransferPricesAverages";
-import { MessagingMessageDataModelTransferPricesAverages } from "../../Common/DataModel/MessagingMessageDataModelTransferPricesAverages";
-import { IValues } from "../../Common/Toolkit/Values";
-import { IValue } from "../../Common/Toolkit/IValue";
+import { IMessaging } from '../../Common/Messaging/IMessaging';
+import { MessagingMessage } from '../../Common/Messaging/MessagingMessage';
+import { IPlayerTransfersMessaging } from '../../Common/Messaging/IPlayerTransfersMessaging';
+import { IPlayerCategory } from '../../Common/IPlayerCategory';
+import { MessagingMessageTypeIndexedDbTransferPricesAverages } from '../../Common/Messaging/MessagingMessageTypeIndexedDbTransferPricesAverages';
+import { MessagingMessageDataModelTransferPricesAverages } from '../../Common/DataModel/MessagingMessageDataModelTransferPricesAverages';
+import { IValues } from '../../Common/Toolkit/Values';
+import { IValue } from '../../Common/Toolkit/IValue';
 
 export class PlayerTransfersMessaging implements IPlayerTransfersMessaging {
-  private mcAverages: {};
+  private mcAverages: Record<string, number> = {};
 
   constructor(
     private readonly dataSource: IMessaging<Object, Object>,
-    private readonly gameServerUri: String,
-    private readonly positions: IValues<String>,
-    private readonly minAge: IValue<Number>,
-    private readonly maxAge: IValue<Number>,
-    private readonly minStrength: IValue<Number>,
-    private readonly maxStrength: IValue<Number>,
-  ) { }
+    private readonly gameServerUri: string,
+    private readonly positions: IValues<string>,
+    private readonly minAge: IValue<number>,
+    private readonly maxAge: IValue<number>,
+    private readonly minStrength: IValue<number>,
+    private readonly maxStrength: IValue<number>,
+  ) {}
 
-  public async averages(): Promise<{}> {
-    if (!this.mcAverages) {
+  public async averages(): Promise<Record<string, number>> {
+    if (Object.keys(this.mcAverages).length === 0) {
       this.mcAverages = await this.marketValues();
     }
     return this.mcAverages;
   }
 
-  public async average(category: IPlayerCategory): Promise<Number> {
-    const cAverages = await this.averages();
-    let average = cAverages[JSON.stringify(category)];
-    return average ? average : 0;
+  public async average(category: IPlayerCategory): Promise<number> {
+    return (await this.averages())[JSON.stringify(category)] ?? 0;
   }
 
-  private marketValues(): Promise<Object> {
-    return <Promise<Object>>this
-      .dataSource
-      .send(new MessagingMessage(
-        new MessagingMessageTypeIndexedDbTransferPricesAverages(),
-        new MessagingMessageDataModelTransferPricesAverages(
-          this.gameServerUri,
-          this.positions.values(),
-          this.minAge.value(),
-          this.maxAge.value(),
-          this.minStrength.value(),
-          this.maxStrength.value(),
-        )));
+  private marketValues(): Promise<Record<string, number>> {
+    return <Promise<Record<string, number>>>(
+      this.dataSource.send(
+        new MessagingMessage(
+          new MessagingMessageTypeIndexedDbTransferPricesAverages(),
+          new MessagingMessageDataModelTransferPricesAverages(
+            this.gameServerUri,
+            this.positions.values(),
+            this.minAge.value(),
+            this.maxAge.value(),
+            this.minStrength.value(),
+            this.maxStrength.value(),
+          ),
+        ),
+      )
+    );
   }
 }

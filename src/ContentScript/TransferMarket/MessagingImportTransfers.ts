@@ -64,9 +64,9 @@ export class MessagingImportTransfers implements IImport {
   }
 
   private async importRecursively(
-    serverUri: String,
-    season: Number,
-    day:Number,
+    serverUri: string,
+    season: number,
+    day: number,
     date: Date,
   ) {
     if (day >= 0) {
@@ -76,8 +76,8 @@ export class MessagingImportTransfers implements IImport {
           new GameServerConst(
             serverUri,
           ),
-          new Value<Number>(day),
-          new Value<Number>(season),
+          new Value<number>(day),
+          new Value<number>(season),
           date,
         )))
       ) {
@@ -102,7 +102,7 @@ export class MessagingImportTransfers implements IImport {
             this.importRecursively(
               serverUri,
               season,
-              day.valueOf() - 1,
+              day - 1,
               date);
           },
           this.logger,
@@ -112,7 +112,7 @@ export class MessagingImportTransfers implements IImport {
         this.importRecursively(
           serverUri,
           season,
-          day.valueOf() - 1,
+          day - 1,
           date);
       }
     }
@@ -120,8 +120,8 @@ export class MessagingImportTransfers implements IImport {
 
   private notificationOptions(
     body: string,
-    season: Number,
-    day: Number,
+    season: number,
+    day: number,
   ): NotificationOptions {
     return {
       "icon": browser.runtime.getURL("icon/64.png"),
@@ -131,9 +131,9 @@ export class MessagingImportTransfers implements IImport {
   }
 
   private async importTransfers(
-    gameServerUri: String,
-    season: Number,
-    day: Number,
+    gameServerUri: string,
+    season: number,
+    day: number,
     options: NotificationOptions,
   ): Promise<void> {
     this.logger.debug(`will import transfers of matchday ${season}-${day}@${gameServerUri}`);

@@ -19,10 +19,10 @@ export class ImportedTransfersOfMatchdaysIDb implements IImportedTransfersOfMatc
 
   public async importedOfMatchday(
     matchday: IMatchday,
-  ): Promise<Boolean> {
+  ): Promise<boolean> {
     const matchdayString = await matchday.toString();
     this.logger.debug(`will look up if transfers of matchday '${matchdayString}' have already been imported`);
-    let imported: Boolean = false;
+    let imported: boolean = false;
     const gameServers = await new GameServersIDb(
       this.dataBase,
       new EasyLogger(
@@ -58,9 +58,9 @@ export class ImportedTransfersOfMatchdaysIDb implements IImportedTransfersOfMatc
 
   public imported(
     matchday: IMatchdayWithId,
-  ): Promise<Boolean> {
+  ): Promise<boolean> {
 
-    return new Promise<Boolean>((resolve, reject) => {
+    return new Promise<boolean>((resolve, reject) => {
       const count = this.dataBase
         .importedTransfersOfMatchdays
         .where("matchdayId")

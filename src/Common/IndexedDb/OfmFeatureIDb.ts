@@ -4,14 +4,14 @@ import { FoxfmIndexedDb } from "./FoxfmIndexedDb";
 export class OfmFeatureIDb implements IOfmFeature {
   constructor(
     private readonly dataBase: FoxfmIndexedDb,
-    private readonly idValue: Number,
+    private readonly idValue: number,
   ) { }
 
-  public id(): Number {
+  public id(): number {
     return this.idValue;
   }
 
-  public async name(): Promise<String> {
+  public async name(): Promise<string> {
     const feature = await this.dataBase.ofmFeatures.get(this.idValue);
     if (!feature) throw new Error(`OFM feature with id '${this.idValue}' not found.`);
     return feature.name;

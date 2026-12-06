@@ -1,9 +1,9 @@
 import { ISettingName } from "../Toolkit/SettingName";
 
 export class SettingNameTransferMarketProfessionalsSearchResultTable implements ISettingName {
-  private settingName: String = "foxfm2.setting.transfer.market.professionals.searchresulttable";
+  private settingName: string = "foxfm2.setting.transfer.market.professionals.searchresulttable";
   constructor() { }
-  public name(): String {
+  public name(): string {
     return this.settingName;
   }
 }

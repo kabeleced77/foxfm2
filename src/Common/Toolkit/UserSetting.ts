@@ -1,4 +1,4 @@
 
 export interface IUserSetting {
-  activated(): Boolean;
+  activated(): boolean;
 }

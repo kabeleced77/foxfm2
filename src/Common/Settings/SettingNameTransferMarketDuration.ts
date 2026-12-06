@@ -1,11 +1,11 @@
 import { ISettingName } from "../Toolkit/SettingName";
 
 export class SettingNameTransferMarketSellingDuration implements ISettingName {
-  private settingName: String = "foxfm2.setting.transfermarket.sellingduration";
+  private settingName: string = "foxfm2.setting.transfermarket.sellingduration";
 
   constructor() { }
 
-  public name(): String {
+  public name(): string {
     return this.settingName;
   }
 }

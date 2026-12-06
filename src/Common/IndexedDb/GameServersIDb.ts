@@ -16,7 +16,7 @@ export class GameServersIDb implements IGameServers {
   }
 
   public async gameServersByUri(
-    uri: String,
+    uri: string,
   ): Promise<IGameServerWithId[]> {
     this.logger.debug(`will search for game servers by uri '${uri}'`);
     let gameServers: IGameServerWithId[] = [];
@@ -24,7 +24,7 @@ export class GameServersIDb implements IGameServers {
       .gameServers
       .where(`uri`)
       .equals(uri.toString())
-      .eachPrimaryKey((pk: Number) => gameServers.push(new GameServerIDb(this.dataBase, pk)));
+      .eachPrimaryKey((pk: number) => gameServers.push(new GameServerIDb(this.dataBase, pk)));
     this.logger.debug(`number of found game servers by uri '${uri}': ${gameServers.length}`);
     return gameServers;
   }
@@ -34,11 +34,11 @@ export class GameServersIDb implements IGameServers {
     return this.dataBase
       .gameServers
       .toCollection()
-      .eachPrimaryKey((pk: Number) => vals.push(new GameServerIDb(this.dataBase, pk)))
+      .eachPrimaryKey((pk: number) => vals.push(new GameServerIDb(this.dataBase, pk)))
       .then(() => vals);
   }
 
-  public add(name: String): Promise<void | IGameServerWithId> {
+  public add(name: string): Promise<void | IGameServerWithId> {
     return this.dataBase
       .gameServers
       .add(new DataModelIDbGameServer(name))

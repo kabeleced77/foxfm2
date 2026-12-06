@@ -12,22 +12,22 @@ export class MatchdaysIDb implements IMatchdays {
     private logger: IEasyLogger,
   ) { }
 
-  public matchdays(season?: Number): Promise<IMatchdayWithId[]> {
+  public matchdays(season?: number): Promise<IMatchdayWithId[]> {
     const seasonMin = season === undefined ? 0 : season;
-    const seasonMax = season === undefined ? Number.MAX_SAFE_INTEGER : season.valueOf();
+    const seasonMax = season === undefined ? Number.MAX_SAFE_INTEGER : season;
     let mds: IMatchdayWithId[] = [];
     return this.dataBase
       .matchdays
       .where("season")
-      .between(seasonMin.valueOf(), seasonMax.valueOf(), true, true)
-      .eachPrimaryKey((pk: Number) => mds.push(new MatchdayIDb(this.dataBase, pk)))
+      .between(seasonMin, seasonMax, true, true)
+      .eachPrimaryKey((pk: number) => mds.push(new MatchdayIDb(this.dataBase, pk)))
       .then(() => mds);
   }
 
   public async matchdaysByServerSeasonDay(
     gameServer: IGameServerWithId,
-    season: Number,
-    day: Number,
+    season: number,
+    day: number,
   ): Promise<IMatchdayWithId[]> {
     const serverUrl = await gameServer.uri();
     const serverId = gameServer.id();
@@ -36,13 +36,13 @@ export class MatchdaysIDb implements IMatchdays {
     await this.dataBase
       .matchdays
       .where(`[gameServerId+season+day]`)
-      .equals([serverId.valueOf(), season.valueOf(), day.valueOf()])
-      .eachPrimaryKey((pk: Number) => mds.push(new MatchdayIDb(this.dataBase, pk)));
+      .equals([serverId, season, day])
+      .eachPrimaryKey((pk: number) => mds.push(new MatchdayIDb(this.dataBase, pk)));
     this.logger.debug(`number of found matchdays by game server '${serverUrl}(Id:${serverId})', season '${season}' and day '${day}': ${mds.length}`);
     return mds;
   }
 
-  public add(gameServerUri: String, gameSeason: Number, gameDay: Number, date: Date): Promise<IMatchdayWithId> {
+  public add(gameServerUri: string, gameSeason: number, gameDay: number, date: Date): Promise<IMatchdayWithId> {
     return this.dataBase
       .transaction("rw", this.dataBase.gameServers, this.dataBase.matchdays, async () => {
         let gameServers = this.dataBase.gameServers.filter(gs => gs.uri === gameServerUri);

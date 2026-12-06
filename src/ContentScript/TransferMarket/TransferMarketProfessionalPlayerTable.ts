@@ -158,7 +158,7 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
               const categoryNextStrength = new PlayerCategory(
                 player.category().position(),
                 player.category().age(),
-                player.category().strength().valueOf() + 1,
+                player.category().strength() + 1,
               )
               this.table
                 .addNewCellToBodyRow(
@@ -173,7 +173,7 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
             if (addTransferPriceOfNextAgeCurrentLevel) {
               const categoryNextAgeCurrentStrength = new PlayerCategory(
                 player.category().position(),
-                player.category().age().valueOf() + 1,
+                player.category().age() + 1,
                 player.category().strength(),
               )
               this.table
@@ -189,8 +189,8 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
             if (addTransferPriceOfNextAgeNextLevel) {
               const categoryNextAgeNextStrength = new PlayerCategory(
                 player.category().position(),
-                player.category().age().valueOf() + 1,
-                player.category().strength().valueOf() + 1,
+                player.category().age() + 1,
+                player.category().strength() + 1,
               )
               this.table
                 .addNewCellToBodyRow(
@@ -255,7 +255,7 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
       .width = "100%";
   }
 
-  private header(headerText: String): IHtmlElement<HTMLTableCellElement> {
+  private header(headerText: string): IHtmlElement<HTMLTableCellElement> {
     return new HtmlElement(
       "td",
       new Array<IHtmlAttribute>(
@@ -270,8 +270,8 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
           headerText,
           new Array(0))));
   }
-  private element(content: String, i: Number): IHtmlElement<HTMLTableCellElement> {
-    let background = i.valueOf() % 2 ? "background:#ebf0d9;" : "background:#d4e6bc;";
+  private element(content: string, i: number): IHtmlElement<HTMLTableCellElement> {
+    let background = i % 2 ? "background:#ebf0d9;" : "background:#d4e6bc;";
     return new HtmlElement(
       "td",
       new Array<IHtmlAttribute>(
@@ -294,7 +294,7 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
           if (i === 0) {
             return " (St)"
           }
-          return sl.actualStrengthValue().valueOf() !== sl.currentStrengthValue().valueOf()
+          return sl.actualStrengthValue() !== sl.currentStrengthValue()
             ? ` (${sl.actualStrengthValue()})` : "";
         }));
   }

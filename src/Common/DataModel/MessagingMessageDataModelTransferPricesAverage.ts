@@ -2,9 +2,9 @@ import { IMessagingMessageDataModelTransferPricesAverage } from "./IMessagingMes
 
 export class MessagingMessageDataModelTransferPricesAverage implements IMessagingMessageDataModelTransferPricesAverage {
   constructor(
-    public gameServerUri: String,
-    public position: String,
-    public age: Number,
-    public strength: Number,
+    public gameServerUri: string,
+    public position: string,
+    public age: number,
+    public strength: number,
   ) { }
 }

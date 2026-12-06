@@ -136,3 +136,6 @@ Setting (s.o.) → in `extend()` der Table-Klasse `table.addColumn(new HtmlTable
 - In `_locales/common-en.json` heißen die Keys `common_matchDay(s)`, in `Ressource.ts` `common_matchday(s)` (Groß-/Kleinschreibung): englischer Text wird so vermutlich nicht gefunden.
 - Einige Texte (z.B. Fehlermeldung `ofm.strengthlevel.importerror`) sind keine Ressourcen.
 - `MessagingBackgroundScript.send` und `MatchdayIDb.toString` sind nicht sauber implementiert.
+
+- **TODO:** Prüfen, ob die Durchschnitte von `PlayerTransfers` als `Record<string, number>` gespeichert und verwendet werden können.
+- **TODO:** `NumberHelper.getNumberFromString()` durch die Klasse `NumberFromString` ersetzen und Aufrufer refaktorieren.

@@ -7,7 +7,7 @@ import { Value } from "../../../Common/Toolkit/Value";
 const gameServerUri = "www.unit.test.org";
 
 test("Get average transfer price of exisiting player category", async () => {
-  const marketValues = {};
+  const marketValues = {} as { [key: string]: number };
   const playerCategory1 = new PlayerCategory("TW", 18, 5);
   const playerCategory1MarketValue = 1000;
   const playerCategory2 = new PlayerCategory("LM", 19, 6);
@@ -33,7 +33,7 @@ test("Get average transfer price of exisiting player category", async () => {
 });
 
 test("Get '0' when player category is not existing", async () => {
-  const marketValues = {};
+  const marketValues = {} as { [key: string]: number };
   const mockMessaging: IMessaging<Object, Object> = {
     send: () => Promise.resolve(marketValues),
   };

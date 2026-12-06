@@ -7,13 +7,13 @@ export interface IHtmlElement<T> {
 export class HtmlElement<K extends keyof HTMLElementTagNameMap> implements IHtmlElement<HTMLElementTagNameMap[K]> {
   private tag: K;
   private attributes: IHtmlAttribute[];
-  private textContent: String;
+  private textContent: string;
   private childElements: IHtmlElement<HTMLElement>[];
 
   constructor(
     tag: K,
     attributes: IHtmlAttribute[],
-    textContent: String,
+    textContent: string,
     childElements: IHtmlElement<HTMLElement>[],
   ) {
     this.tag = tag;

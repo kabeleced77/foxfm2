@@ -6,9 +6,9 @@ export interface IFirstElementInXPathNodeOrParents<T, R> {
 
 export class FirstElementInXPathNodeOrParents<T extends Node, R extends Node> implements IFirstElementInXPathNodeOrParents<T, R> {
   private xPathSingleResult: IXPathSingleResult<T>;
-  private elementName: String;
+  private elementName: string;
 
-  constructor(xpathSingleResult: IXPathSingleResult<T>, elementName: String) {
+  constructor(xpathSingleResult: IXPathSingleResult<T>, elementName: string) {
     this.xPathSingleResult = xpathSingleResult;
     this.elementName = elementName;
   }
@@ -17,7 +17,7 @@ export class FirstElementInXPathNodeOrParents<T extends Node, R extends Node> im
     return <R>this.get1stOccurenceOfNode(this.xPathSingleResult.element(), this.elementName);
   }
 
-  private get1stOccurenceOfNode(node: Node, parentTagName: String): Node | undefined {
+  private get1stOccurenceOfNode(node: Node, parentTagName: string): Node | undefined {
     while (node) {
       if (parentTagName.toUpperCase() === node.nodeName.toUpperCase()) {
         return node;

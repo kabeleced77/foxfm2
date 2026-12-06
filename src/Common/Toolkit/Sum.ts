@@ -1,12 +1,12 @@
 import { IValue } from "./IValue";
 
-export class Sum implements IValue<Number> {
+export class Sum implements IValue<number> {
   constructor(
-    private readonly moAugend: IValue<Number>,
+    private readonly moAugend: IValue<number>,
     private readonly miAddend: number,
   ) { }
 
-  public value(): Number {
-    return this.moAugend.value().valueOf() + this.miAddend;
+  public value(): number {
+    return this.moAugend.value() + this.miAddend;
   }
 }

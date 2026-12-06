@@ -1,13 +1,13 @@
 export interface IDataModelIDbXPath {
-  id?: Number;
-  ofmFeatureId: Number;
+  id?: number;
+  ofmFeatureId: number;
   name: string;
   xPath: string;
 }
 
 export class DataModelIDbXPath implements IDataModelIDbXPath {
   constructor(
-    public ofmFeatureId: Number,
+    public ofmFeatureId: number,
     public name: string,
     public xPath: string,
   ) { }

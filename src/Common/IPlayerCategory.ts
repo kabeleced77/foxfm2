@@ -5,7 +5,7 @@
  * - strength
  */
 export interface IPlayerCategory {
-  position(): String;
-  age(): Number;
-  strength(): Number;
+  position(): string;
+  age(): number;
+  strength(): number;
 }

@@ -11,10 +11,10 @@ export interface ILogger {
 	registerModuleForLogging(module: IRegisteredLoggingModule): Promise<void>;
   registeredModules(): ISetting<IRegisteredLoggingModules>;
   applicationLogLevel(): ISetting<ILogLevel>;
-	info(module: String, msg: string): void;
-	debug(module: String, msg: string): void;
-	warn(module: String, msg: string): void;
-	error(module: String, msg: string): void;
+	info(module: string, msg: string): void;
+	debug(module: string, msg: string): void;
+	warn(module: string, msg: string): void;
+	error(module: string, msg: string): void;
 }
 
 export class Logger implements ILogger {
@@ -57,13 +57,13 @@ export class Logger implements ILogger {
     this.checkIfLogLevelIsActivated(module, new LogLevelWarn(), msg);
   }
 
-  private checkIfLogLevelIsActivated(module: String, logLevel: ILogLevel, msg: String) {
+  private checkIfLogLevelIsActivated(module: string, logLevel: ILogLevel, msg: string) {
     this.loggerLogLevel.value().then(level => {
       if (logLevel.level() <= level.level()) this.printMessage(module, logLevel, msg);
     });
   }
 
-  private printMessage(moduleName: String, logLevel: ILogLevel, msg: String): void {
+  private printMessage(moduleName: string, logLevel: ILogLevel, msg: string): void {
     this.loggingModules.value().then(modules => {
       var module = modules.moduleByName(moduleName);
       if (module && logLevel.level() > module.logLevel().level()) return;
@@ -88,7 +88,7 @@ export class Logger implements ILogger {
     });
   }
 
-  private getPrefix(moduleName: String, logLevelName: String): string {
+  private getPrefix(moduleName: string, logLevelName: string): string {
     var currentDate = new Date();
     return currentDate.toLocaleString('en-GB') + '|' + logLevelName + '| ' + moduleName + ': ';
   }

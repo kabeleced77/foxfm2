@@ -1,11 +1,11 @@
 import { ISettingName } from "../Toolkit/SettingName";
 
 export class FoxfmSettingName implements ISettingName {
-  private settingName: String = "foxfm2.setting.application";
+  private settingName: string = "foxfm2.setting.application";
 
   constructor() { }
 
-  public name(): String {
+  public name(): string {
     return this.settingName;
   }
 }

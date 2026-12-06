@@ -10,10 +10,10 @@
  * - Range of player strengths (min-max)
  */
 export interface IMessagingMessageDataModelTransferPricesAverages {
-  gameServerUri: String;
-  positions: String[];
-  minAge: Number;
-  maxAge: Number;
-  minStrength: Number;
-  maxStrength: Number;
+  gameServerUri: string;
+  positions: string[];
+  minAge: number;
+  maxAge: number;
+  minStrength: number;
+  maxStrength: number;
 }

@@ -1,24 +1,24 @@
 export interface IDataModelIDbPlayerTransfer {
-  id?: Number;
-  gameServerId: Number;
-  matchdayId: Number;
-  externalTransferId: Number;
-  position: String;
-  age: Number;
-  strength: Number;
-  price: Number;
+  id?: number;
+  gameServerId: number;
+  matchdayId: number;
+  externalTransferId: number;
+  position: string;
+  age: number;
+  strength: number;
+  price: number;
 }
 
 export class DataModelIDbPlayerTransfer implements IDataModelIDbPlayerTransfer {
-  public id: Number;
+  public id?: number;
 
   constructor(
-    public gameServerId: Number,
-    public matchdayId: Number,
-    public externalTransferId: Number,
-    public position: String,
-    public age: Number,
-    public strength: Number,
-    public price: Number,
-  ) { }
+    public gameServerId: number,
+    public matchdayId: number,
+    public externalTransferId: number,
+    public position: string,
+    public age: number,
+    public strength: number,
+    public price: number,
+  ) {}
 }

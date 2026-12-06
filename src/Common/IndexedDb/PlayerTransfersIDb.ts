@@ -15,18 +15,18 @@ export class PlayerTransfersIDb implements IPlayerTransfers {
     return this.dataBase
       .playerTransfers
       .toCollection()
-      .eachPrimaryKey((pk: Number) => vals.push(new PlayerTransferIDb(this.dataBase, pk)))
+      .eachPrimaryKey((pk: number) => vals.push(new PlayerTransferIDb(this.dataBase, pk)))
       .then(() => vals);
   }
 
   public add(
-    gameServerId: Number,
-    matchdayId: Number,
-    externalTransferId: Number,
-    position: String,
-    age: Number,
-    strength: Number,
-    price: Number,
+    gameServerId: number,
+    matchdayId: number,
+    externalTransferId: number,
+    position: string,
+    age: number,
+    strength: number,
+    price: number,
   ): Promise<void | IPlayerTransfer> {
     return this.dataBase
       .playerTransfers
@@ -47,11 +47,11 @@ export class PlayerTransfersIDb implements IPlayerTransfers {
   }
 
   async average(
-    gameServerUri: String,
-    position: String,
-    age: Number,
-    strength: Number,
-  ): Promise<Number> {
+    gameServerUri: string,
+    position: string,
+    age: number,
+    strength: number,
+  ): Promise<number> {
 
     let sumOfAllTransfers = 0;
     let countOfAllTransfers = 0;
@@ -62,10 +62,10 @@ export class PlayerTransfersIDb implements IPlayerTransfers {
       await this.dataBase
         .playerTransfers
         .where(`[gameServerId+position+age+strength]`)
-        .equals([gameServerId.valueOf(), position.toString(), age.valueOf(), strength.valueOf()])
+        .equals([gameServerId, position, age, strength])
         .each(transfer => {
           countOfAllTransfers++;
-          sumOfAllTransfers += transfer.price.valueOf();
+          sumOfAllTransfers += transfer.price;
         });
     } else {
       console.warn(`Could not calculate average transfer price: invalid game server uri: ${gameServerUri}`);
@@ -75,14 +75,14 @@ export class PlayerTransfersIDb implements IPlayerTransfers {
   }
 
   public async averages(
-    gameServerUri: String,
-    positions: String[],
+    gameServerUri: string,
+    positions: string[],
     minAge: number,
     maxAge: number,
     minStrength: number,
     maxStrength: number,
-  ): Promise<{}> {
-    let cAverages = {};
+  ): Promise<Record<string, number>> {
+    let cAverages: Record<string, number> = {};
     await Promise.all(positions
       .map(async position => {
         for (let age = minAge; age <= maxAge; age++) {

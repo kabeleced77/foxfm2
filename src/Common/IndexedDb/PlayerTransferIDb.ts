@@ -1,4 +1,3 @@
-import { IDataModelIDbMatchday } from '../DataModel/DataModelIDbMatchday';
 import { IDataModelIDbPlayerTransfer } from '../DataModel/DataModelIDbPlayerTransfer';
 import { GameServerIDb } from './GameServerIDb';
 import { IGameServerWithId } from "../IGameServerWithId";
@@ -9,21 +8,21 @@ import { IPlayerTransfer } from '../IPlayerTransfer';
 
 export class PlayerTransferIDb implements IPlayerTransfer {
   private source: FoxfmIndexedDb;
-  private idValue: Number;
+  private idValue: number;
 
-  constructor(db: FoxfmIndexedDb, id: Number) {
+  constructor(db: FoxfmIndexedDb, id: number) {
     this.source = db;
     this.idValue = id;
   }
 
-  public id(): Number {
+  public id(): number {
     return this.idValue;
   }
-  public gameServerId(): Promise<Number> {
+  public gameServerId(): Promise<number> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.gameServerId);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.gameServerId);
   }
 
   public gameServer(): Promise<IGameServerWithId> {
@@ -41,39 +40,18 @@ export class PlayerTransferIDb implements IPlayerTransfer {
     });
   }
 
-  public externalTransferId(): Promise<Number> {
+  public externalTransferId(): Promise<number> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.externalTransferId);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.externalTransferId);
   }
 
-  public day(): Promise<Number> {
-    return this.source
-      .matchdays
-      .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.day);
-  }
-
-  public season(): Promise<Number> {
-    return this.source
-      .matchdays
-      .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.season);
-  }
-
-  public date(): Promise<Date> {
-    return this.source
-      .matchdays
-      .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.date);
-  }
-
-  public matchdayId(): Promise<Number> {
+  public matchdayId(): Promise<number> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.matchdayId);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.matchdayId);
   }
 
   public matchday(): Promise<IMatchdayWithId> {
@@ -91,28 +69,28 @@ export class PlayerTransferIDb implements IPlayerTransfer {
     });
   }
 
-  public position(): Promise<String> {
+  public position(): Promise<string> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.position);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.position);
   }
-  public age(): Promise<Number> {
+  public age(): Promise<number> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.age);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.age);
   }
-  public strength(): Promise<Number> {
+  public strength(): Promise<number> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.strength);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.strength);
   }
-  public price(): Promise<Number> {
+  public price(): Promise<number> {
     return this.source
       .playerTransfers
       .get(this.idValue)
-      .then((result: IDataModelIDbPlayerTransfer) => result.price);
+      .then((result: IDataModelIDbPlayerTransfer | undefined) => result!.price);
   }
 }

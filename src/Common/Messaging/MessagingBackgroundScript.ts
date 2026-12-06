@@ -115,7 +115,7 @@ export class MessagingBackgroundScript implements IMessaging<Object, Object> {
             break;
           case new MessagingMessageTypeIndexedDbTransferPricesAverages().name:
             const c2 = <IMessagingMessageDataModelTransferPricesAverages>message.content;
-            messageToSend = await new PlayerTransfersIDb(this.indexedDb).averages(c2.gameServerUri, c2.positions, c2.minAge.valueOf(), c2.maxAge.valueOf(), c2.minStrength.valueOf(), c2.maxStrength.valueOf())
+            messageToSend = await new PlayerTransfersIDb(this.indexedDb).averages(c2.gameServerUri, c2.positions, c2.minAge, c2.maxAge, c2.minStrength, c2.maxStrength)
 
             break;
           case new DataModelMessagingTypeTransfersImported().name:

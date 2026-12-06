@@ -3,10 +3,10 @@ import { IRegisteredLoggingModule } from "./RegisteredLoggingModule";
 
 export interface IEasyLogger {
   logger(): ILogger;
-  info(msg: String): void;
-  warn(msg: String): void;
-  debug(msg: String): void;
-  error(msg: String): void;
+  info(msg: string): void;
+  warn(msg: string): void;
+  debug(msg: string): void;
+  error(msg: string): void;
 }
 
 export class EasyLogger implements IEasyLogger {
@@ -22,16 +22,16 @@ export class EasyLogger implements IEasyLogger {
   public logger(): ILogger {
     return this.log;
   }
-  info(msg: String): void {
+  info(msg: string): void {
     this.log.info(this.loggingModule.name().toString(), msg.toString());
   }
-  warn(msg: String): void {
+  warn(msg: string): void {
     this.log.warn(this.loggingModule.name().toString(), msg.toString());
   }
-  debug(msg: String): void {
+  debug(msg: string): void {
     this.log.debug(this.loggingModule.name().toString(), msg.toString());
   }
-  error(msg: String): void {
+  error(msg: string): void {
     this.log.error(this.loggingModule.name().toString(), msg.toString());
   }
 }

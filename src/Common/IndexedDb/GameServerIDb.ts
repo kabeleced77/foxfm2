@@ -4,20 +4,20 @@ import { IGameServerWithId } from "../IGameServerWithId";
 
 export class GameServerIDb implements IGameServerWithId {
   private source: FoxfmIndexedDb;
-  private idValue: Number;
+  private idValue: number;
 
-  constructor(db: FoxfmIndexedDb, id: Number) {
+  constructor(db: FoxfmIndexedDb, id: number) {
     this.source = db;
     this.idValue = id;
   }
 
-  public id(): Number {
+  public id(): number {
     return this.idValue;
   }
-  public uri(): Promise<String> {
+  public uri(): Promise<string> {
     return this.source
       .gameServers
       .get(this.idValue)
-      .then((result: IDataModelIDbGameServer) => result.uri);
+      .then((result: IDataModelIDbGameServer | undefined) => result!.uri);
   }
 }

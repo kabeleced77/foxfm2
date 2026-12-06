@@ -2,18 +2,18 @@ import { IPlayerCategory } from "./IPlayerCategory";
 
 export class PlayerCategory implements IPlayerCategory {
   constructor(
-    private readonly positionValue: String,
-    private readonly ageValue: Number,
-    private readonly strengthValue: Number,
+    private readonly positionValue: string,
+    private readonly ageValue: number,
+    private readonly strengthValue: number,
   ) { }
 
-  public position(): String {
+  public position(): string {
     return this.positionValue;
   }
-  public age(): Number {
+  public age(): number {
     return this.ageValue;
   }
-  public strength(): Number {
+  public strength(): number {
     return this.strengthValue;
   }
 }

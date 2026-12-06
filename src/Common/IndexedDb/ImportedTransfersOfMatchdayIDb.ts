@@ -7,11 +7,11 @@ import { IImportedTransfersOfMatchday } from '../IImportedTransfersOfMatchday';
 export class ImportedTransfersOfMatchdayIDb implements IImportedTransfersOfMatchday {
   constructor(
     private database: FoxfmIndexedDb,
-    private idValue: Number,
+    private idValue: number,
   ) {
   }
 
-  public id(): Number {
+  public id(): number {
     return this.idValue;
   }
 
@@ -38,6 +38,6 @@ export class ImportedTransfersOfMatchdayIDb implements IImportedTransfersOfMatch
     return this.database
       .importedTransfersOfMatchdays
       .get(this.idValue)
-      .then((result: IDataModelIDbImportedTransfersOfMatchday) => result.dateTime);
+      .then((result: IDataModelIDbImportedTransfersOfMatchday | undefined) => result!.dateTime);
   }
 }

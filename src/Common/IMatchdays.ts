@@ -3,17 +3,17 @@ import { IGameServerWithId } from "./IGameServerWithId";
 
 export interface IMatchdays {
   matchdays(
-    season?: Number,
+    season?: number,
   ): Promise<IMatchdayWithId[]>;
   matchdaysByServerSeasonDay(
     gameServer: IGameServerWithId,
-    season: Number,
-    day: Number,
+    season: number,
+    day: number,
   ): Promise<IMatchdayWithId[]>;
   add(
-    gameServerName: String,
-    gameSeason: Number,
-    gameDay: Number,
+    gameServerName: string,
+    gameSeason: number,
+    gameDay: number,
     date: Date,
   ): Promise<IMatchdayWithId>;
 }

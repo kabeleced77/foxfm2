@@ -2,11 +2,11 @@
 export interface IMutex<T> {
   synchronize(task: () => Promise<T>): Promise<T>;
   dequeue(): void;
-  execute(record): void;
+  execute(record: any[]): void;
 }
 
 export class Mutex<T> implements IMutex<T> {
-  private busy: boolean;
+  private busy: boolean = false;
   private queue = Array();
 
   constructor() {
@@ -33,7 +33,7 @@ export class Mutex<T> implements IMutex<T> {
       this.busy = false;
   };
 
-  execute(record): void {
+  execute(record: any[]): void {
     var task = <() => Promise<T>>record[0],
       resolve = record[1],
       reject = record[2],

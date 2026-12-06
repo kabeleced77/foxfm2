@@ -6,7 +6,7 @@ import { IXPathFirstResult } from "./IXPathFirstResult";
  * Throws an exception if none is found.
  */
 export class XPathFirstResult<T extends Node> implements IXPathFirstResult<T> {
-  private firstResult: Node;
+  private firstResult: Node | null = null;
 
   constructor(
     private readonly doc: Document,

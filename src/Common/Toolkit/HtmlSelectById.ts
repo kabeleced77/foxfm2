@@ -4,7 +4,7 @@ import { ISelect } from "./Select";
 export class HtmlSelectById implements ISelect<HTMLSelectElement> {
   constructor(
     private readonly doc: IDom,
-    private readonly id: String
+    private readonly id: string
   ) {}
 
   public select(): HTMLSelectElement {

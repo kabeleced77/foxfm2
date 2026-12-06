@@ -7,19 +7,19 @@ import { IGameServerWithId } from "../IGameServerWithId";
 export class MatchdayIDb implements IMatchdayWithId {
   constructor(
     private source: FoxfmIndexedDb,
-    private idValue: Number,
+    private idValue: number,
   ) {
   }
 
-  public id(): Number {
+  public id(): number {
     return this.idValue;
   }
 
-  public gameServerId(): Promise<Number> {
+  public gameServerId(): Promise<number> {
     return this.source
       .matchdays
       .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.gameServerId);
+      .then((result: IDataModelIDbMatchday | undefined) => result!.gameServerId);
   }
 
   public gameServer(): Promise<IGameServerWithId> {
@@ -37,30 +37,30 @@ export class MatchdayIDb implements IMatchdayWithId {
     });
   }
 
-  public day(): Promise<Number> {
+  public day(): Promise<number> {
     return this.source
       .matchdays
       .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.day);
+      .then((result: IDataModelIDbMatchday | undefined) => result!.day);
   }
 
-  public season(): Promise<Number> {
+  public season(): Promise<number> {
     return this.source
       .matchdays
       .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.season);
+      .then((result: IDataModelIDbMatchday | undefined) => result!.season);
   }
 
   public date(): Promise<Date> {
     return this.source
       .matchdays
       .get(this.idValue)
-      .then((result: IDataModelIDbMatchday) => result.date);
+      .then((result: IDataModelIDbMatchday | undefined) => result!.date);
   }
-  public async toString(): Promise<String> {
+  public async toString(): Promise<string> {
     const server = this.gameServer();
     const season = await this.season();
     const day = await this.day();
-    return new Promise(() => { return `Matchday['${server}':${season}-${day}]`; });
+    return `Matchday['${await server}':${season}-${day}]`;
   }
 }

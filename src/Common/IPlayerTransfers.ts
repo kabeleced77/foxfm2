@@ -3,26 +3,26 @@ import { IPlayerTransfer } from "./IPlayerTransfer";
 export interface IPlayerTransfers {
   all(): Promise<IPlayerTransfer[]>;
   add(
-    gameServerId: Number,
-    matchdayId: Number,
-    externalTransferId: Number,
-    position: String,
-    age: Number,
-    strength: Number,
-    price: Number,
+    gameServerId: number,
+    matchdayId: number,
+    externalTransferId: number,
+    position: string,
+    age: number,
+    strength: number,
+    price: number,
   ): Promise<void | IPlayerTransfer>;
   average(
-    gameServerUri: String,
-    position: String,
-    age: Number,
-    strength: Number,
-  ): Promise<Number>;
+    gameServerUri: string,
+    position: string,
+    age: number,
+    strength: number,
+  ): Promise<number>;
   averages(
-    gameServerUri: String,
-    positions: String[],
-    minAge: Number,
-    maxAge: Number,
-    minStrength: Number,
-    maxStrength: Number,
+    gameServerUri: string,
+    positions: string[],
+    minAge: number,
+    maxAge: number,
+    minStrength: number,
+    maxStrength: number,
   ): Promise<{}>;
 }

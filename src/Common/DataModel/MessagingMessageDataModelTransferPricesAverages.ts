@@ -1,12 +1,12 @@
-import { IMessagingMessageDataModelTransferPricesAverages } from "./IMessagingMessageDataModelTransferPricesAverages";
+import { IMessagingMessageDataModelTransferPricesAverages } from './IMessagingMessageDataModelTransferPricesAverages';
 
 export class MessagingMessageDataModelTransferPricesAverages implements IMessagingMessageDataModelTransferPricesAverages {
   constructor(
-    public gameServerUri: String,
-    public positions: String[],
-    public minAge: Number,
-    public maxAge: Number,
-    public minStrength: Number,
-    public maxStrength: Number,
-  ) { }
+    public gameServerUri: string,
+    public positions: string[],
+    public minAge: number,
+    public maxAge: number,
+    public minStrength: number,
+    public maxStrength: number,
+  ) {}
 }

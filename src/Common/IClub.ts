@@ -1,5 +1,5 @@
 export interface IClub {
-  id(): Number;
-  name(): Promise<String>;
-  externalId(): Promise<Number>;
+  id(): number;
+  name(): Promise<string>;
+  externalId(): Promise<number>;
 }

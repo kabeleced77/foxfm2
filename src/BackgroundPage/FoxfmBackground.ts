@@ -61,8 +61,6 @@ export class FoxfmBackground {
           ),
         ),
       ).connect();
-      // TODO: remove task feature entirely
-      //   await this.tasks.run();
     } catch (e: unknown) {
       this.log.error(this.thisModule, `Error in background script: ${(e as Error).message}`);
     }

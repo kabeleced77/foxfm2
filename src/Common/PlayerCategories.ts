@@ -5,9 +5,9 @@ import { IValues } from "./Toolkit/Values";
 
 export class PlayerCategories implements IPlayerCategories {
   constructor(
-    private readonly positions: IValues<String>,
-    private readonly ages: IValues<Number>,
-    private readonly strengths: IValues<Number>,
+    private readonly positions: IValues<string>,
+    private readonly ages: IValues<number>,
+    private readonly strengths: IValues<number>,
   ) { }
 
   public categories(): IPlayerCategory[] {

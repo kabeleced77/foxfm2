@@ -1,13 +1,13 @@
 export interface ICheckboxViewModel {
-  state: Boolean;
-  label: String;
+  state: boolean;
+  label: string;
 }
 
 export class CheckboxViewModel implements ICheckboxViewModel {
-  public state: Boolean;
-  public label: String;
+  public state: boolean;
+  public label: string;
 
-  constructor(state: Boolean, label: String) {
+  constructor(state: boolean, label: string) {
     this.state = state;
     this.label = label;
   }
