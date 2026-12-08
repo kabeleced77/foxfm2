@@ -13,6 +13,7 @@ import {
 } from "../../Common/Messaging/StadiumPageMessages";
 import { IMessagingMessage } from "../../Common/Messaging/IMessagingMessage";
 import { IEasyLogger } from "../../Common/Logger/EasyLogger";
+import { stadiumFeatureName } from "../../Common/StadiumXPaths";
 import { IExtendWebElement } from "../../Common/Toolkit/IExtendWebElement";
 import { IUrl } from "../../Common/Toolkit/Url";
 import { XPathAllResults } from "../../Common/Toolkit/XPathAllResults";
@@ -53,7 +54,7 @@ export class StadiumSidePanelBridge implements IExtendWebElement {
   private handle(message: IMessagingMessage<any> | undefined): Promise<unknown> | undefined {
     switch (message?.type?.name) {
       case new MessagingMessageTypeStadiumPagePing().name:
-        return Promise.resolve(<IStadiumPagePingResponse>{ ready: true });
+        return Promise.resolve(<IStadiumPagePingResponse>{ ready: true, feature: stadiumFeatureName });
       case new MessagingMessageTypeStadiumPageApplyPrices().name:
         return Promise.resolve(this.applyPrices(message.content));
       case new MessagingMessageTypeStadiumPageStartPicking().name:

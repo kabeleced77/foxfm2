@@ -8,8 +8,12 @@ import { OfmFeatureXPathsIDb } from "../Common/IndexedDb/OfmFeatureXPathsIDb";
 import { SettingNameStadiumPrices } from "../Common/Settings/SettingNameStadiumPrices";
 import { IStadiumPrices, StadiumPriceLimits, StadiumPrices } from "../Common/StadiumPrices";
 import { OfmStadiumXPathEntries, stadiumFeatureName } from "../Common/StadiumXPaths";
+import {
+  TransferMarketProfessionalXPathEntries,
+  transferMarketProfessionalFeatureName,
+} from "../Common/TransferMarketProfessionalXPaths";
 import { StorageLocal } from "../Common/Toolkit/StorageLocal";
-import StadiumSidePanel from "./StadiumSidePanel";
+import OfmSidePanel from "./OfmSidePanel";
 import { StadiumPricesOnPage } from "./StadiumPricesOnPage";
 
 // composition root of the side panel
@@ -21,20 +25,31 @@ const stadiumXPaths = new OfmFeatureXPathsIDb(
   stadiumFeatureName,
   stadiumXPathEntries.defaults(),
 );
+const transferMarketProfessionalXPathEntries = new TransferMarketProfessionalXPathEntries();
+const transferMarketProfessionalXPaths = new OfmFeatureXPathsIDb(
+  db,
+  new OfmFeaturesIDb(db),
+  transferMarketProfessionalFeatureName,
+  transferMarketProfessionalXPathEntries.defaults(),
+);
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <StadiumSidePanel
-      priceLimits={priceLimits}
-      xPathEntries={stadiumXPathEntries}
-      xPaths={stadiumXPaths}
-      pricesSetting={
-        new StorageLocal<IStadiumPrices>(
+    <OfmSidePanel
+      stadium={{
+        priceLimits,
+        xPathEntries: stadiumXPathEntries,
+        xPaths: stadiumXPaths,
+        pricesSetting: new StorageLocal<IStadiumPrices>(
           new SettingNameStadiumPrices(),
           new StadiumPrices({}, {}, priceLimits),
-        )
-      }
-      pricesOnPage={new StadiumPricesOnPage(stadiumXPaths)}
+        ),
+        pricesOnPage: new StadiumPricesOnPage(stadiumXPaths),
+      }}
+      transferMarketProfessional={{
+        xPathEntries: transferMarketProfessionalXPathEntries,
+        xPaths: transferMarketProfessionalXPaths,
+      }}
     />
   </React.StrictMode>,
 );

@@ -31,6 +31,10 @@ import { ImportedPlayerTransfers } from '../../BackgroundPage/PlayerTransfers/Im
 import { ImportedTransfersOfMatchdaysIDb } from '../IndexedDb/ImportedTransfersOfMatchdaysIDb';
 import { DataModelMessagingTypeTransfersImported } from './DataModelMessagingTypeTransfersImported';
 import { IDataModelMessagingContentTransfersImported } from '../DataModel/DataModelMessagingContentTransfersImported';
+import { MessagingMessageTypeIndexedDbOfmFeatureXPaths } from './MessagingMessageTypeIndexedDbOfmFeatureXPaths';
+import { IMessagingMessageDataModelOfmFeatureXPaths } from '../DataModel/IMessagingMessageDataModelOfmFeatureXPaths';
+import { OfmFeatureXPathsIDb } from '../IndexedDb/OfmFeatureXPathsIDb';
+import { OfmFeaturesIDb } from '../IndexedDb/OfmFeaturesIDb';
 
 export class MessagingBackgroundScript implements IMessaging<Object, Object> {
   private portName: String;
@@ -137,6 +141,15 @@ export class MessagingBackgroundScript implements IMessaging<Object, Object> {
               .importedOfMatchday(
                 matchday
               );
+            break;
+          case new MessagingMessageTypeIndexedDbOfmFeatureXPaths().name:
+            const c4 = <IMessagingMessageDataModelOfmFeatureXPaths>message.content;
+            messageToSend = await new OfmFeatureXPathsIDb(
+              this.indexedDb,
+              new OfmFeaturesIDb(this.indexedDb),
+              c4.featureName,
+              c4.defaults,
+            ).xPaths();
             break;
           default:
             const errMsg = `Unsupported messaging message type: ${message.type.name}`;

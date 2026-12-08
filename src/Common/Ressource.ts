@@ -102,6 +102,14 @@ export class RessourceSidePanelXPathPickTooltip extends Ressource { constructor(
 export class RessourceSidePanelXPathCancelPickTooltip extends Ressource { constructor() { super("sidePanelXPath_cancelPickTooltip"); } }
 export class RessourceSidePanelXPathConfirmTooltip extends Ressource { constructor() { super("sidePanelXPath_confirmTooltip"); } }
 
+export class RessourceSidePanelTransferMarketProfessionalTitle extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_title"); } }
+export class RessourceSidePanelTransferMarketProfessionalXPathsIntro extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_xPathsIntro"); } }
+export class RessourceSidePanelTransferMarketProfessionalGroupResultTable extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_groupResultTable"); } }
+export class RessourceSidePanelTransferMarketProfessionalResultPosition extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_resultPosition"); } }
+export class RessourceSidePanelTransferMarketProfessionalResultAge extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_resultAge"); } }
+export class RessourceSidePanelTransferMarketProfessionalResultStrength extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_resultStrength"); } }
+export class RessourceSidePanelTransferMarketProfessionalResultAwp extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_resultAwp"); } }
+
 export class RessourceSettingsPageTeamTableMenu extends Ressource { constructor() { super("settingsTeamTable_menu"); } }
 export class RessourceSettingsPageTeamTableHeader extends Ressource { constructor() { super("settingsTeamTable_header"); } }
 export class RessourceSettingsPageTeamTableIntro extends Ressource { constructor() { super("settingsTeamTable_intro"); } }

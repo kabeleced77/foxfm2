@@ -67,6 +67,17 @@ import { FoxfmContentScript } from './FoxfmContentScript';
 import { PlayerTransferMarketDurationSelect } from './Player/PlayerTransferMarketDurationSelect';
 import { ElementPicker } from './ElementPicker';
 import { StadiumSidePanelBridge } from './Stadium/StadiumSidePanelBridge';
+import { ExtendWebElementOnDomChange } from './ExtendWebElementOnDomChange';
+import { OfmFeatureXPathsMessaging } from './OfmFeatureXPathsMessaging';
+import { TransferMarketProfessionalSidePanelBridge } from './TransferMarket/TransferMarketProfessionalSidePanelBridge';
+import {
+  TransferMarketProfessionalXPathEntries,
+  TransferMarketProfessionalXPaths,
+  transferMarketProfessionalFeatureName,
+} from '../Common/TransferMarketProfessionalXPaths';
+import { DistinctValues } from '../Common/Toolkit/DistinctValues';
+import { MaxOfValues } from '../Common/Toolkit/MaxOfValues';
+import { MinOfValues } from '../Common/Toolkit/MinOfValues';
 import { TeamPlayerTable } from './Team/TeamPlayerTable';
 import { TransferMarketAmateurPlayerTable } from './TransferMarket/TransferMarketAmateurPlayerTable';
 import { TransferMarketOfferDurationSelect } from './TransferMarket/TransferMarketOfferDurationSelect';
@@ -124,6 +135,17 @@ var messagingContentScript = new MessagingContentScript(
  * - extends web pages
  */
 (async () => {
+  // XPaths of the transfer market of the professionals; they are configured in the side panel
+  const tmProXPaths = new TransferMarketProfessionalXPaths(
+    await new OfmFeatureXPathsMessaging(
+      messagingContentScript,
+      transferMarketProfessionalFeatureName,
+      new TransferMarketProfessionalXPathEntries().defaults(),
+      new EasyLogger(
+        logger,
+        new RegisteredLoggingModule(
+          "OfmFeatureXPathsMessaging",
+          new LogLevelError()))).xPaths());
   new FoxfmContentScript(
     new StorageLocal<IFoxfmSetting>(
       new FoxfmSettingName(),
@@ -155,74 +177,24 @@ var messagingContentScript = new MessagingContentScript(
               "PlayerTransferMarketPlayerDurationSelect",
               new LogLevelError()))),
         // Extend transfer market - search result table
-        new TransferMarketProfessionalPlayerTable(
-          new TransferMarketProfessionalsUiUrl(),
-          new HtmlTable(
-            new HtmlTableByXPath<HTMLTableCellElement>(
-              new FirstElementInXPathNodeOrParents<HTMLTableCellElement, HTMLTableElement>(
-                new XPathSingleResult<HTMLTableCellElement>(
-                  new XPathAllResults(
-                    window.document,
-                    new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[2]'))),
-                "table"))),
-          new HtmlTableColumnByXpath(
-            new XPathHtmlTableCell(
-              new XPathSingleResult<HTMLTableCellElement>(
-                new XPathAllResults(
-                  window.document,
-                  new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[5]'))))),
-          new StrengthLevels(
-            new StrengthLimitsSetting(),
-            new StrengthValues(
-              new HtmlTableColumnByXpath(
-                new XPathHtmlTableCell(
+        // (the results are shown after the search: the table is extended every time it is shown)
+        new ExtendWebElementOnDomChange(
+          new TransferMarketProfessionalPlayerTable(
+            new TransferMarketProfessionalsUiUrl(),
+            new HtmlTable(
+              new HtmlTableByXPath<HTMLTableCellElement>(
+                new FirstElementInXPathNodeOrParents<HTMLTableCellElement, HTMLTableElement>(
                   new XPathSingleResult<HTMLTableCellElement>(
                     new XPathAllResults(
                       window.document,
-                      new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[5]')))))),
-            new AwpPointsBySplittedString(
-              new SplitStringsToNumbers(
-                new HtmlTableColumnStringValues(
-                  new HtmlTableColumnByXpath(
-                    new XPathHtmlTableCell(
-                      new XPathSingleResult<HTMLTableCellElement>(
-                        new XPathAllResults(
-                          window.document,
-                          new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[6]')))))),
-                "/",
-                ","))),
-          // all players presented in the table 'Professional Transfer Market'
-          new Players(
-            // all categories
-            new PlayerCategories(
-              // player position values
-              new HtmlTableColumnStringValues(
-                new HtmlTableColumnByXpath(
-                  new XPathHtmlTableCell(
-                    new XPathSingleResult<HTMLTableCellElement>(
-                      new XPathAllResults(
-                        window.document,
-                        new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[2]'))))),
-              ),
-              // player age values
-              new HtmlTableColumnNumberValues(
-                new HtmlTableColumnByXpath(
-                  new XPathHtmlTableCell(
-                    new XPathSingleResult<HTMLTableCellElement>(
-                      new XPathAllResults(
-                        window.document,
-                        new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[4]'))))),
-              ),
-              // player strength values
-              new StrengthValues(
-                new HtmlTableColumnByXpath(
-                  new XPathHtmlTableCell(
-                    new XPathSingleResult<HTMLTableCellElement>(
-                      new XPathAllResults(
-                        window.document,
-                        new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[5]')))))),
-            ),
-            // all AWP values
+                      new XPathString(tmProXPaths.resultPosition()))),
+                  "table"))),
+            new HtmlTableColumnByXpath(
+              new XPathHtmlTableCell(
+                new XPathSingleResult<HTMLTableCellElement>(
+                  new XPathAllResults(
+                    window.document,
+                    new XPathString(tmProXPaths.resultStrength()))))),
             new StrengthLevels(
               new StrengthLimitsSetting(),
               new StrengthValues(
@@ -231,7 +203,7 @@ var messagingContentScript = new MessagingContentScript(
                     new XPathSingleResult<HTMLTableCellElement>(
                       new XPathAllResults(
                         window.document,
-                        new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[5]')))))),
+                        new XPathString(tmProXPaths.resultStrength())))))),
               new AwpPointsBySplittedString(
                 new SplitStringsToNumbers(
                   new HtmlTableColumnStringValues(
@@ -240,79 +212,143 @@ var messagingContentScript = new MessagingContentScript(
                         new XPathSingleResult<HTMLTableCellElement>(
                           new XPathAllResults(
                             window.document,
-                            new XPathString('//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]/tbody/tr[1]/td[6]')))))),
+                            new XPathString(tmProXPaths.resultAwp())))))),
                   "/",
                   ","))),
-          ),
-          // all transfer prices
-          new PlayerTransfersMessaging(
-            messagingContentScript,
-            currentHost,
-            new LabelsOfCheckedCheckboxes(
-              new XPathAllResults(
-                doc,
-                new XPathString(
-                  '//*[@id="transfermarkt"]/div[1]/form/div/table/tbody/tr[1]/td/table/tbody/tr/td[1]/table/tbody/tr[1]/td[2]/table//input[@type="checkbox"]',
-                )
+            // all players presented in the table 'Professional Transfer Market'
+            new Players(
+              // all categories
+              new PlayerCategories(
+                // player position values
+                new HtmlTableColumnStringValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultPosition())))))),
+                // player age values
+                new HtmlTableColumnNumberValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultAge())))))),
+                // player strength values
+                new StrengthValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultStrength()))))))),
+              // all AWP values
+              new StrengthLevels(
+                new StrengthLimitsSetting(),
+                new StrengthValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultStrength())))))),
+                new AwpPointsBySplittedString(
+                  new SplitStringsToNumbers(
+                    new HtmlTableColumnStringValues(
+                      new HtmlTableColumnByXpath(
+                        new XPathHtmlTableCell(
+                          new XPathSingleResult<HTMLTableCellElement>(
+                            new XPathAllResults(
+                              window.document,
+                              new XPathString(tmProXPaths.resultAwp())))))),
+                    "/",
+                    ",")))),
+            // all transfer prices: of the categories of the players of the result table (and of their next age and strength)
+            new PlayerTransfersMessaging(
+              messagingContentScript,
+              currentHost,
+              new DistinctValues(
+                new HtmlTableColumnStringValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultPosition()))))))),
+              new MinOfValues(
+                new HtmlTableColumnNumberValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultAge()))))))),
+              new Sum(
+                new MaxOfValues(
+                  new HtmlTableColumnNumberValues(
+                    new HtmlTableColumnByXpath(
+                      new XPathHtmlTableCell(
+                        new XPathSingleResult<HTMLTableCellElement>(
+                          new XPathAllResults(
+                            window.document,
+                            new XPathString(tmProXPaths.resultAge()))))))),
+                1),
+              new MinOfValues(
+                new StrengthValues(
+                  new HtmlTableColumnByXpath(
+                    new XPathHtmlTableCell(
+                      new XPathSingleResult<HTMLTableCellElement>(
+                        new XPathAllResults(
+                          window.document,
+                          new XPathString(tmProXPaths.resultStrength()))))))),
+              new Sum(
+                new MaxOfValues(
+                  new StrengthValues(
+                    new HtmlTableColumnByXpath(
+                      new XPathHtmlTableCell(
+                        new XPathSingleResult<HTMLTableCellElement>(
+                          new XPathAllResults(
+                            window.document,
+                            new XPathString(tmProXPaths.resultStrength()))))))),
+                1)),
+            // settings
+            new StorageLocal<ITransferMarketSearchResultTableSettings>(
+              new SettingNameTransferMarketProfessionalsSearchResultTable(),
+              new TransferMarketSearchResultTableSettings(
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
               )),
-            new NumberFromString(
-              new HtmlSelectValue(
-                new XPathFirstResult(
-                  doc,
-                  '//*[@id="alt_von"]',
-                ),
-              ),
-              ""),
-            new Sum(
-              new NumberFromString(
-                new HtmlSelectValue(
-                  new XPathFirstResult(
-                    doc,
-                    '//*[@id="alt_bis"]',
-                  ),
-                ),
-                ""),
-              1),
-            new NumberFromString(
-              new HtmlSelectValue(
-                new XPathFirstResult(
-                  doc,
-                  '//*[@id="staerke_von"]',
-                ),
-              ),
-              ""),
-            new Sum(
-              new NumberFromString(
-                new HtmlSelectValue(
-                  new XPathFirstResult(
-                    doc,
-                    '//*[@id="staerke_bis"]',
-                  ),
-                ),
-                ""),
-              1),
-          ),
-          // settings
-          new StorageLocal<ITransferMarketSearchResultTableSettings>(
-            new SettingNameTransferMarketProfessionalsSearchResultTable(),
-            new TransferMarketSearchResultTableSettings(
-              false,
-              false,
-              false,
-              false,
-              false,
-              false,
-              false,
-              false,
-            )),
-          // logger
+            // logger
+            new EasyLogger(
+              logger,
+              new RegisteredLoggingModule(
+                "TransferMarketProfessionalPlayerTable",
+                new LogLevelError(),
+              ))),
+          new XPathString(tmProXPaths.resultStrength()),
+          doc,
           new EasyLogger(
             logger,
             new RegisteredLoggingModule(
-              "TransferMarketProfessionalPlayerTable",
-              new LogLevelError(),
-            )
-          )),
+              "ExtendWebElementOnDomChange",
+              new LogLevelError()))),
+        // Extend transfer market - connection to the side panel
+        new TransferMarketProfessionalSidePanelBridge(
+          new TransferMarketProfessionalsUiUrl(),
+          new ElementPicker(doc),
+          doc,
+          new EasyLogger(
+            logger,
+            new RegisteredLoggingModule(
+              "TransferMarketProfessionalSidePanelBridge",
+              new LogLevelError()))),
         // Extend transfer market - possible offer table
         new TransferMarketOfferPlayerTable(
           new TransferOfferWebPageUrl(),

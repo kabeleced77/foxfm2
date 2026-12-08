@@ -16,5 +16,16 @@
   },
   "common_matchdays": {
     "message": "Spieltage"
-  }
+  },
+  "sidePanelTransferMarketProfessional_title": { "message": "Transfermarkt Profis" },
+  "sidePanelTransferMarketProfessional_xPathsIntro": {
+    "message": "XPaths der Spaltenköpfe der Ergebnistabelle auf der Transfermarkt-Seite der Profis. Mit dem Fadenkreuz wählst du das Element direkt auf der OFM-Seite aus; ein Klick übernimmt den XPath. Änderungen wirken nach dem Neuladen der OFM-Seite."
+  },
+  "sidePanelTransferMarketProfessional_groupResultTable": {
+    "message": "Ergebnistabelle (Kopfzeile)"
+  },
+  "sidePanelTransferMarketProfessional_resultPosition": { "message": "Position" },
+  "sidePanelTransferMarketProfessional_resultAge": { "message": "Alter" },
+  "sidePanelTransferMarketProfessional_resultStrength": { "message": "Stärke" },
+  "sidePanelTransferMarketProfessional_resultAwp": { "message": "AWP" }
 }

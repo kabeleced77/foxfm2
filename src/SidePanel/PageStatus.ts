@@ -5,16 +5,19 @@ import {
   IStadiumPagePingResponse,
   MessagingMessageTypeStadiumPagePing,
 } from "../Common/Messaging/StadiumPageMessages";
+import { transferMarketProfessionalFeatureName } from "../Common/TransferMarketProfessionalXPaths";
 
 /**
  * - unknown: not checked yet
  * - unavailable: the active tab does not show the OFM stadium page
  * - stadium: the active tab shows the OFM stadium page
+ * - transferMarketProfessional: the active tab shows the OFM transfer market of the professionals
  */
 export type PageStatus =
   | { kind: "unknown" }
   | { kind: "unavailable" }
-  | { kind: "stadium"; tabId: number };
+  | { kind: "stadium"; tabId: number }
+  | { kind: "transferMarketProfessional"; tabId: number };
 
 async function queryPageStatus(): Promise<PageStatus> {
   const tabs = await browser.tabs.query({ active: true, currentWindow: true });
@@ -26,7 +29,10 @@ async function queryPageStatus(): Promise<PageStatus> {
       tabId,
       new MessagingMessage<Object>(new MessagingMessageTypeStadiumPagePing(), {}),
     )) as IStadiumPagePingResponse | undefined;
-    return response?.ready ? { kind: "stadium", tabId } : { kind: "unavailable" };
+    if (!response?.ready) return { kind: "unavailable" };
+    return response.feature === transferMarketProfessionalFeatureName
+      ? { kind: "transferMarketProfessional", tabId }
+      : { kind: "stadium", tabId };
   } catch {
     // no receiver: the stadium page is not shown in this tab
     return { kind: "unavailable" };

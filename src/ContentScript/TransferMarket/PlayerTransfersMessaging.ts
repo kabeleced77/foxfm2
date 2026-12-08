@@ -9,6 +9,8 @@ import { IValue } from '../../Common/Toolkit/IValue';
 
 export class PlayerTransfersMessaging implements IPlayerTransfersMessaging {
   private mcAverages: Record<string, number> = {};
+  /** the request the cached averages belong to: a new search needs new averages */
+  private mcAveragesRequest = "";
 
   constructor(
     private readonly dataSource: IMessaging<Object, Object>,
@@ -21,14 +23,27 @@ export class PlayerTransfersMessaging implements IPlayerTransfersMessaging {
   ) {}
 
   public async averages(): Promise<Record<string, number>> {
-    if (Object.keys(this.mcAverages).length === 0) {
+    const request = this.request();
+    if (request !== this.mcAveragesRequest) {
       this.mcAverages = await this.marketValues();
+      this.mcAveragesRequest = request;
     }
     return this.mcAverages;
   }
 
   public async average(category: IPlayerCategory): Promise<number> {
     return (await this.averages())[JSON.stringify(category)] ?? 0;
+  }
+
+  private request(): string {
+    return JSON.stringify([
+      this.gameServerUri,
+      this.positions.values(),
+      this.minAge.value(),
+      this.maxAge.value(),
+      this.minStrength.value(),
+      this.maxStrength.value(),
+    ]);
   }
 
   private marketValues(): Promise<Record<string, number>> {

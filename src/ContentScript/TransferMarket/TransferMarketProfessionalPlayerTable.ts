@@ -15,17 +15,20 @@ import { IExtendWebElement } from '../../Common/Toolkit/IExtendWebElement';
 import { HtmlAttribute, IHtmlAttribute } from '../../Common/Toolkit/HtmlAttribute';
 import { HtmlElement, IHtmlElement } from '../../Common/Toolkit/HtmlElement';
 import { IHtmlTable } from '../../Common/Toolkit/HtmlTable';
+import { HtmlTableColumn } from '../../Common/Toolkit/HtmlTableColumn';
 import { IHtmlTableColumnByXpath } from '../../Common/Toolkit/HtmlTableColumnByXpath';
 import { ISetting } from '../../Common/Toolkit/Setting';
 import { IUrl } from '../../Common/Toolkit/Url';
+import { IPlayer } from '../../Common/IPlayer';
+import { IPlayerCategory } from '../../Common/IPlayerCategory';
 import { IPlayers } from '../../Common/IPlayers';
 import { IEasyLogger } from '../../Common/Logger/EasyLogger';
-import { XPathFirstResult } from '../../Common/Toolkit/XPathFirstResult';
 import { PlayerCategory } from '../../Common/PlayerCategory';
 import { IPlayerTransfersMessaging } from '../../Common/Messaging/IPlayerTransfersMessaging';
 
 /**
- * Extend the table showing the professional player transfers by
+ * Extend the table showing the professional player transfers by (the header is in the table head,
+ * the players are the rows of the first table body)
  *   - a new column showing the current AWP
  *   - a new column showing the difference AWP to the next level
  *   - a new column showing the next level
@@ -90,212 +93,121 @@ export class TransferMarketProfessionalPlayerTable implements IExtendWebElement 
           || addTransferPriceOfNextAgeCurrentLevel
           || addTransferPriceOfNextAgeNextLevel
         ) {
+          // read all values before the table is changed: the columns are found by their position
+          const strengthLevels = await this.strengthLevels.strengthLevels();
+          const players = await this.players.all();
+
+          // new columns: header and one cell for each player
+          const columns: HtmlTableColumn[] = [];
+          // initial column number where to start inserting the new columns: behind the column EP/TP
+          var columnNumber = 5;
+          const addColumn = (header: IRessource, cells: string[]) => columns.push(
+            new HtmlTableColumn(
+              this.header(header.value()),
+              cells.map((cell, i) => this.element(cell, i)),
+              columnNumber++));
+
+          // - add AWPs
+          if (addAwp) {
+            addColumn(
+              this.ressourceTableHeaderAwp,
+              strengthLevels.map(sl => sl.awp().awpPoints().toLocaleString()));
+          }
+          // - add AWP diff to next strength
+          if (addAwpDiff) {
+            addColumn(
+              this.ressourceTableHeaderAwpDiff,
+              strengthLevels.map(sl => sl.missingAwpsToNextStrengthValue().toLocaleString()));
+          }
+          // - add next strength
+          if (addNextStrength) {
+            addColumn(
+              this.ressourceTableHeaderNextStrength,
+              strengthLevels.map(sl => `${sl.nextStrengthValue()}`));
+          }
+          // - add transfer prices
+          if (addTransferPriceOfCurrentLevel
+            || addTransferPriceOfNextLevel
+            || addTransferPriceOfNextAgeCurrentLevel
+            || addTransferPriceOfNextAgeNextLevel) {
+            try {
+              // TODO: bad but currently no other idea: call here to fill cache - requires implementation knowledge of used class
+              await this.playerTransfers.averages();
+
+              // transfer price of actual strength
+              if (addTransferPriceOfCurrentLevel) {
+                addColumn(
+                  this.ressourceTableHeaderTransferPriceCurrentStrength,
+                  await this.transferPrices(players, c => c));
+              }
+              // transfer price of next strength
+              if (addTransferPriceOfNextLevel) {
+                addColumn(
+                  this.ressourceTableHeaderTransferPriceNextStrength,
+                  await this.transferPrices(players, c => new PlayerCategory(c.position(), c.age(), c.strength() + 1)));
+              }
+              // transfer price of next age and current strength
+              if (addTransferPriceOfNextAgeCurrentLevel) {
+                addColumn(
+                  this.ressourceTableHeaderTransferPriceNextAgeCurrentStrength,
+                  await this.transferPrices(players, c => new PlayerCategory(c.position(), c.age() + 1, c.strength())));
+              }
+              // transfer price of next age and next strength
+              if (addTransferPriceOfNextAgeNextLevel) {
+                addColumn(
+                  this.ressourceTableHeaderTransferPriceNextAgeNextStrength,
+                  await this.transferPrices(players, c => new PlayerCategory(c.position(), c.age() + 1, c.strength() + 1)));
+              }
+            } catch (e) {
+              // the other extensions are still added
+              this.log.error(`Could not add the columns showing the transfer prices: ${e}`);
+            }
+          }
 
           //  - extend strength column
-          this.strengthLevels
-            .strengthLevels()
-            .then(async (strengthLevels: IStrengthLevel[]) => {
-              if (extendStrength) this.extendStrengthColumn(strengthLevels);
-            });
-
-          // TODO: bad but currently no other idea: call here to fill cache - requires implementation knowledge of used class
-          await this.playerTransfers.averages();
-
-          // iterate through transfer market result table
-          // for each row - if correspondent feature is activated - do
-          //  - add AWPs
-          //  - add AWP diff to next strength
-          //  - add next strength
-          //  - add transfer price of actual strength
-          //  - add transfer price of next strength
-          (await this.players.all()).forEach(async (player, i) => {
-            // initial column number where to start inserting the new columns
-            var columnNumber = 6;
-
-            // add new column displaying current AWPs
-            if (addAwp) {
-              this.addCell(
-                i,
-                columnNumber++,
-                i === 0
-                  ? this.header(this.ressourceTableHeaderAwp.value())
-                  : this.element(`${player.strengthLevel().awp().awpPoints().toLocaleString()}`, i)
-              );
-            }
-            // add new column displaying diff-AWPs to next strength
-            if (addAwpDiff) {
-              this.addCell(
-                i,
-                columnNumber++,
-                i === 0
-                  ? this.header(this.ressourceTableHeaderAwpDiff.value())
-                  : this.element(`${player.strengthLevel().missingAwpsToNextStrengthValue().toLocaleString()}`, i),
-              );
-            }
-            // add new column displaying next strength
-            if (addNextStrength) {
-              this.addCell(
-                i,
-                columnNumber++,
-                i === 0
-                  ? this.header(this.ressourceTableHeaderNextStrength.value())
-                  : this.element(`${player.strengthLevel().nextStrengthValue()}`, i),
-              );
-            }
-            // add new column for average transfer price of current strength
-            if (addTransferPriceOfCurrentLevel) {
-              this.table
-                .addNewCellToBodyRow(
-                  0,
-                  i,
-                  columnNumber++,
-                  i === 0
-                    ? this.header(this.ressourceTableHeaderTransferPriceCurrentStrength.value())
-                    : this.element((await this.playerTransfers.average(player.category())).toLocaleString(), i));
-            }
-            // add new column for average transfer price of next strength
-            if (addTransferPriceOfNextLevel) {
-              const categoryNextStrength = new PlayerCategory(
-                player.category().position(),
-                player.category().age(),
-                player.category().strength() + 1,
-              )
-              this.table
-                .addNewCellToBodyRow(
-                  0,
-                  i,
-                  columnNumber++,
-                  i === 0
-                    ? this.header(this.ressourceTableHeaderTransferPriceNextStrength.value())
-                    : this.element((await this.playerTransfers.average(categoryNextStrength)).toLocaleString(), i));
-            };
-            // add new column for average transfer price of next age and current strength
-            if (addTransferPriceOfNextAgeCurrentLevel) {
-              const categoryNextAgeCurrentStrength = new PlayerCategory(
-                player.category().position(),
-                player.category().age() + 1,
-                player.category().strength(),
-              )
-              this.table
-                .addNewCellToBodyRow(
-                  0,
-                  i,
-                  columnNumber++,
-                  i === 0
-                    ? this.header(this.ressourceTableHeaderTransferPriceNextAgeCurrentStrength.value())
-                    : this.element((await this.playerTransfers.average(categoryNextAgeCurrentStrength)).toLocaleString(), i));
-            }
-            // add new column for average transfer price of next age and next strength
-            if (addTransferPriceOfNextAgeNextLevel) {
-              const categoryNextAgeNextStrength = new PlayerCategory(
-                player.category().position(),
-                player.category().age() + 1,
-                player.category().strength() + 1,
-              )
-              this.table
-                .addNewCellToBodyRow(
-                  0,
-                  i,
-                  columnNumber++,
-                  i === 0
-                    ? this.header(this.ressourceTableHeaderTransferPriceNextAgeNextStrength.value())
-                    : this.element((await this.playerTransfers.average(categoryNextAgeNextStrength)).toLocaleString(), i));
-            };
-
-          });
-          // adjust width of div containing the transfer result table to 100%
-          this.adjustWidthOfTables();
+          if (extendStrength) this.extendStrengthColumn(strengthLevels);
+          columns.forEach(column => this.table.addColumn(column));
         }
-      });
+      })
+      .catch(e => this.log.error(`Could not extend the transfer market table: ${e}`));
   }
 
-  private addCell(
-    rowNumber: number,
-    columnNumber: number,
-    textCellContent: IHtmlElement<HTMLTableCellElement>,
-  ) {
-    this
-      .table
-      .addNewCellToBodyRow(
-        0,
-        rowNumber,
-        columnNumber,
-        textCellContent,
-      );
+  private transferPrices(
+    players: IPlayer[],
+    category: (playerCategory: IPlayerCategory) => IPlayerCategory,
+  ): Promise<string[]> {
+    return Promise.all(
+      players.map(async player => (await this.playerTransfers.average(category(player.category()))).toLocaleString()));
   }
 
-  private adjustWidthOfTables() {
-    // adjust width of div-element surrounding transfer filter and result table/header
-    new XPathFirstResult<HTMLTableElement>(
-      document,
-      '//*[@id="transfermarkt"]/div/form/div')
-      .node()
-      .style
-      .width = "100%";
-    // adjust width of div-element surrounding transfer result table/header
-    new XPathFirstResult<HTMLTableElement>(
-      document,
-      '//*[@id="transfermarkt"]/div/form/div/div[2]')
-      .node()
-      .style
-      .width = "100%";
-    // adjust width of header of transfer result table
-    new XPathFirstResult<HTMLTableElement>(
-      document,
-      '//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[1]')
-      .node()
-      .style
-      .width = "100%";
-    // adjust width of transfer result table
-    new XPathFirstResult<HTMLTableElement>(
-      document,
-      '//*[@id="transfermarkt"]//div[2]/table/tbody/tr/td/table[2]')
-      .node()
-      .style
-      .width = "100%";
-  }
-
-  private header(headerText: string): IHtmlElement<HTMLTableCellElement> {
+  private header(headerText: string): IHtmlElement<HTMLTableHeaderCellElement> {
     return new HtmlElement(
-      "td",
+      "th",
       new Array<IHtmlAttribute>(
-        new HtmlAttribute("class", "textCenter")),
+        new HtmlAttribute("style", "text-align: center;")),
       "",
       new Array(
         new HtmlElement(
           "span",
           new Array<IHtmlAttribute>(
-            new HtmlAttribute("style", "color:#04143e;"),
-            new HtmlAttribute("class", "bold")),
+            new HtmlAttribute("style", "font-weight: bold;")),
           headerText,
           new Array(0))));
   }
   private element(content: string, i: number): IHtmlElement<HTMLTableCellElement> {
-    let background = i % 2 ? "background:#ebf0d9;" : "background:#d4e6bc;";
     return new HtmlElement(
       "td",
       new Array<IHtmlAttribute>(
-        new HtmlAttribute("class", "textRight"),
-        new HtmlAttribute("style", background)),
-      "",
-      new Array(
-        new HtmlElement(
-          "span",
-          new Array<IHtmlAttribute>(
-            new HtmlAttribute("style", "padding:5px;")),
-          content,
-          new Array(0))));
+        new HtmlAttribute("style", "text-align: center;")),
+      content,
+      new Array(0));
   }
   private extendStrengthColumn(strengthLevels: IStrengthLevel[]) {
     this.table.extendColumn(
       this.strengthColumn,
       strengthLevels
-        .map((sl, i) => {
-          if (i === 0) {
-            return " (St)"
-          }
-          return sl.actualStrengthValue() !== sl.currentStrengthValue()
-            ? ` (${sl.actualStrengthValue()})` : "";
-        }));
+        .map(sl =>
+          sl.actualStrengthValue() !== sl.currentStrengthValue()
+            ? ` (${sl.actualStrengthValue()})` : ""));
   }
 }

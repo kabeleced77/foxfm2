@@ -16,5 +16,16 @@
   },
   "common_matchdays": {
     "message": "Matchdays"
-  }
+  },
+  "sidePanelTransferMarketProfessional_title": { "message": "Transfer market professionals" },
+  "sidePanelTransferMarketProfessional_xPathsIntro": {
+    "message": "XPaths of the header cells of the result table on the transfer market page of the professionals. Use the crosshair to choose the element directly on the OFM page; a click takes over its XPath. Changes take effect after reloading the OFM page."
+  },
+  "sidePanelTransferMarketProfessional_groupResultTable": {
+    "message": "Result table (header row)"
+  },
+  "sidePanelTransferMarketProfessional_resultPosition": { "message": "Position" },
+  "sidePanelTransferMarketProfessional_resultAge": { "message": "Age" },
+  "sidePanelTransferMarketProfessional_resultStrength": { "message": "Strength" },
+  "sidePanelTransferMarketProfessional_resultAwp": { "message": "AWP" }
 }

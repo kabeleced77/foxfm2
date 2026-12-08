@@ -9,14 +9,15 @@ import {
 import { IStadiumPriceLimits, IStadiumPrices } from "../Common/StadiumPrices";
 import { IStadiumXPathEntries } from "../Common/StadiumXPaths";
 import { ISetting } from "../Common/Toolkit/Setting";
-import { usePageStatus } from "./PageStatus";
+import { PageStatus } from "./PageStatus";
 import { IStadiumPricesOnPage } from "./StadiumPricesOnPage";
 import StadiumPricesTab from "./StadiumPricesTab";
 import StadiumXPathsTab from "./StadiumXPathsTab";
 
 type Tab = "prices" | "xpaths";
 
-interface IStadiumSidePanelProps {
+export interface IStadiumSidePanelProps {
+  page: PageStatus;
   priceLimits: IStadiumPriceLimits;
   xPathEntries: IStadiumXPathEntries;
   xPaths: IOfmFeatureXPaths;
@@ -26,7 +27,7 @@ interface IStadiumSidePanelProps {
 
 export default function StadiumSidePanel(props: IStadiumSidePanelProps) {
   const [tab, setTab] = useState<Tab>("prices");
-  const page = usePageStatus();
+  const { page } = props;
 
   const tabClass = (name: Tab) => `w3-bar-item w3-button ${tab === name ? "w3-red" : ""}`;
 

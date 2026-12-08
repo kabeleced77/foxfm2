@@ -9,7 +9,6 @@ export interface IXPathAllResults {
 }
 
 export class XPathAllResults implements IXPathAllResults {
-  private allResults: XPathResult | null = null;
   private doc: Document;
   private xPathString: IXPathString;
 
@@ -22,10 +21,8 @@ export class XPathAllResults implements IXPathAllResults {
     return this.xPathString;
   }
   public xPathAllResults(): XPathResult {
-    if (!this.allResults) {
-      this.allResults = this.doc.evaluate(this.xPath().xPathString().toString(), this.doc.documentElement, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
-    }
-    return this.allResults;
+    // not cached: the web page might change, e.g. the table of the search results is replaced
+    return this.doc.evaluate(this.xPath().xPathString().toString(), this.doc.documentElement, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
   }
   public xPathFirstResult(): Node {
     var result = this.xPathAllResults();

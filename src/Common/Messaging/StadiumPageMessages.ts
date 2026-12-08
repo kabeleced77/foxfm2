@@ -20,6 +20,8 @@ export class MessagingMessageTypeStadiumPageCancelPicking implements IMessagingM
 /** only the content script of the stadium page answers, i.e. any answer means: stadium page */
 export interface IStadiumPagePingResponse {
   ready: boolean;
+  /** name of the OFM feature of the page; missing in answers of older bridges: stadium */
+  feature?: string;
 }
 
 export interface IStadiumPageApplyPricesContent {
