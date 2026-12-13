@@ -54,7 +54,6 @@ export class RessourcePlayerTransferImportFieldPrice implements IRessource {
 export class RessourceCommonAppName extends Ressource { constructor() { super("common_appName"); } }
 export class RessourceCommonButtonApply extends Ressource { constructor() { super("common_buttonApply"); } }
 export class RessourceCommonButtonImport extends Ressource { constructor() { super("common_buttonImport"); } }
-export class RessourceCommonSelectElement extends Ressource { constructor() { super("common_selectElement"); } }
 export class RessourceCommonMatchday extends Ressource { constructor() { super("common_matchday"); } }
 export class RessourceCommonMatchdays extends Ressource { constructor() { super("common_matchdays"); } }
 
@@ -122,10 +121,7 @@ export class RessourceSettingsPageTransfersProfessionalsMenu extends Ressource {
 export class RessourceSettingsPageTransfersProfessionalsHeader extends Ressource { constructor() { super("transferMarketProfessionalsTableSettings_header"); } }
 export class RessourceSettingsPageTransfersProfessionalsIntro extends Ressource { constructor() { super("transferMarketProfessionalsTableSettings_intro"); } }
 export class RessourceSettingsPageTransfersProfessionalsWarningSlidersAreNotSupported extends Ressource { constructor() { super("setting_page_transfer_market_professionals_warning_slidersAreNotSupported"); } }
-
 export class RessourceSettingsPageTransfersProfessionalsImportMenu extends Ressource { constructor() { super("settings_page_transfer_market_professionals_import_menu"); } }
-export class RessourceSettingsPageTransfersProfessionalsImportHeader extends Ressource { constructor() { super("settings_page_transfer_market_professionals_import_header"); } }
-export class RessourceSettingsPageTransfersProfessionalsImportIntro extends Ressource { constructor() { super("settings_page_transfer_market_professionals_import_intro"); } }
 
 export class RessourceSettingsPageTransferMarketSellingMenu extends Ressource { constructor() { super("settings_page_transfer_market_selling_menu"); } }
 export class RessourceSettingsPageTransferMarketSellingHeader extends Ressource { constructor() { super("settings_page_transfer_market_selling_header"); } }
@@ -139,7 +135,6 @@ export class RessourceSettingsPageTransferMarketOfferTableIntro extends Ressourc
 export class RessourceSettingsPageStrengthAwpLimitsMenu extends Ressource { constructor() { super("settings_page_strength_awps_menu"); } }
 export class RessourceSettingsPageStrengthAwpLimitsHeader extends Ressource { constructor() { super("settings_page_strength_awps_header"); } }
 export class RessourceSettingsPageStrengthAwpLimitsIntro extends Ressource { constructor() { super("settings_page_strength_awps_intro"); } }
-export class RessourceSettingsPageStrengthAwpLimitsSuccess extends Ressource { constructor() { super("settings_page_strength_awps_success"); } }
 export class RessourceSettingsPageStrengthAwpLimitsTableHeaderStrength extends Ressource { constructor() { super("settings_page_strength_awps_table_header_strength"); } }
 export class RessourceSettingsPageStrengthAwpLimitsTableHeaderAwps extends Ressource { constructor() { super("settings_page_strength_awps_table_header_awps"); } }
 
@@ -148,19 +143,6 @@ export class RessourceSettingsPageStrengthAwpLimitsImportHeader extends Ressourc
 export class RessourceSettingsPageStrengthAwpLimitsImportIntro extends Ressource { constructor() { super("strengthAwpLimitsSettings_intro"); } }
 export class RessourceSettingsPageStrengthAwpLimitsImportLabel extends Ressource { constructor() { super("strengthAwpLimitsSettings_importLabel"); } }
 export class RessourceSettingsPageStrengthAwpLimitsImportSuccess extends Ressource { constructor() { super("strengthAwpLimitsSettings_importSuccess"); } }
-
-export class RessourceStadium extends Ressource { constructor() { super("stadium"); } }
-export class RessourceStadiumLeague extends Ressource { constructor() { super("league"); } }
-export class RessourceStadiumFriendly extends Ressource { constructor() { super("friendly"); } }
-export class RessourceStadiumCup extends Ressource { constructor() { super("cup"); } }
-export class RessourceStadiumCurrencySign extends Ressource { constructor() { super("currencySign"); } }
-export class RessourceStadiumOverallPriceLeague extends Ressource { constructor() { super("generalPriceLeague"); } }
-export class RessourceStadiumOverallPriceFriendly extends Ressource { constructor() { super("generalPriceFriendly"); } }
-export class RessourceStadiumOverallPriceCup extends Ressource { constructor() { super("generalPriceCup"); } }
-export class RessourceStadiumOffset extends Ressource { constructor() { super("offset"); } }
-export class RessourceStadiumOffsetPriceLeague extends Ressource { constructor() { super("offsetPriceLeague"); } }
-export class RessourceStadiumOffsetPriceFriendly extends Ressource { constructor() { super("offsetPriceFriendly"); } }
-export class RessourceStadiumOffsetPriceCup extends Ressource { constructor() { super("offsetPriceCup"); } }
 
 export class RessourceCommonSettingsAddColumnAwp extends Ressource { constructor() { super("commonSettings_addColumnAwp"); } }
 export class RessourceCommonSettingsAddColumnAwpDiff extends Ressource { constructor() { super("commonSettings_addColumnAwpDiff"); } }
@@ -176,15 +158,6 @@ export class RessourceSettingsPageTransferMarketProfessionalsImportTransfersHead
 export class RessourceSettingsPageTransferMarketProfessionalsImportTransfersDescription extends Ressource { constructor() { super("setting_page_transfer_market_professionals_importTransfers_description"); } }
 export class RessourceSettingsPageTransferMarketProfessionalsImportTransfers extends Ressource { constructor() { super("setting_page_transfer_market_professionals_importTransfers"); } }
 export class RessourceSettingsPageTransferMarketProfessionalsImportTransfersWarningBrowserLanguageMustMatch extends Ressource { constructor() { super("setting_page_transfer_market_professionals_importTransfers_warning_browserLanguageMustMatch"); } }
-
-export class RessourcePlayerInformationWebPageElementExtendContract extends Ressource { constructor() { super("playerInformationWebPage_elementExtendContract"); } }
-
-export class RessourcePlayerTransferMarketPageElementCloseWindow extends Ressource { constructor() { super("playerTransferMarketPage_elementCloseWindow"); } }
-export class RessourcePlayerTransferMarketPageElementBack extends Ressource { constructor() { super("playerTransferMarketPage_elementBack"); } }
-
-export class RessourcePlayerTransferMarketPlayerPageElementCloseWindow extends Ressource { constructor() { super("playerTransferMarketPlayerPage_elementCloseWindow"); } }
-export class RessourcePlayerTransferMarketPlayerPageElementBack extends Ressource { constructor() { super("playerTransferMarketPlayerPage_elementBack"); } }
-
 export class RessourceUserInteractionImportPlayerTransfersQuestionStartImport extends Ressource { constructor() { super("userInteractionImportPlayerTransfers_questionStartImport"); } }
 export class RessourceUserInteractionImportPlayerTransfersImportingStarted extends Ressource { constructor() { super("userInteractionImportPlayerTransfers_importingStarted"); } }
 export class RessourceUserInteractionImportPlayerTransfersImportingFinished extends Ressource { constructor() { super("userInteractionImportPlayerTransfers_importingFinished"); } }

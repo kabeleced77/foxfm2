@@ -1,8 +1,5 @@
 import { ArrayInStorage } from "../../Common/ArrayInStorage";
 import { StadiumPrices } from "../../Common/StadiumPrices";
-import { StadiumEntryPrice } from "../../Common/StadiumEntryPrice";
-import { StadiumEntryPrices } from "../../Common/StadiumEntryPrices";
-import { StadiumOverallEntryPrices } from "../../Common/StadiumOverallEntryPrices";
 import { GameKindLeague } from "../../Common/GameKind";
 import { StadiumBlockName1 } from "../../Common/StadiumBlockName";
 import { TeamTableSetting } from "../../Common/Settings/TeamTableSetting";
@@ -46,23 +43,6 @@ test("Stadium JSON round trips and keeps private-field keys", () => {
   });
   expect(prices.toJson()).toEqual({ base: { League: 12 }, offsets: { "1": { League: 2 } } });
   expectJsonRoundTrip(prices);
-
-  const league = new GameKindLeague();
-  const entry = new StadiumEntryPrice(league, 15);
-  expect(entry.toJson()).toEqual({ kind: { kindName: "League" }, entryPrice: 15 });
-  expectJsonRoundTrip(entry);
-
-  const entries = new StadiumEntryPrices(entry, entry, entry);
-  expect(entries.toJson()).toEqual({
-    priceLeague: entry.toJson(),
-    priceFriendly: entry.toJson(),
-    priceCup: entry.toJson(),
-  });
-  expectJsonRoundTrip(entries);
-
-  const overall = new StadiumOverallEntryPrices(true, entries);
-  expect(overall.toJson()).toEqual({ overallPricesActivated: true, overallPrices: entries.toJson() });
-  expectJsonRoundTrip(overall);
 });
 
 test("GameKind and StadiumBlockName JSON keys stay fixed", () => {

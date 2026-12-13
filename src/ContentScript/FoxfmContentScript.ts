@@ -1,12 +1,9 @@
 import { IEasyLogger } from '../Common/Logger/EasyLogger';
-import { IFoxfmSetting } from '../Common/Settings/FoxfmSetting';
 import { IExtendWebPage } from '../Common/Toolkit/ExtendWebPage';
-import { ISetting } from '../Common/Toolkit/Setting';
 import { IImports } from "../Common/Toolkit/IImports";
 
 export class FoxfmContentScript {
   constructor(
-    private readonly settings: ISetting<IFoxfmSetting>,
     private readonly logger: IEasyLogger,
     private readonly extendWebPage: IExtendWebPage,
     private readonly imports: IImports,

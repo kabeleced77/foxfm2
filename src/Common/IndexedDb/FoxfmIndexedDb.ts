@@ -1,5 +1,4 @@
 import Dexie from "dexie";
-import { IDataModelIDbClub } from "../DataModel/DataModelIDbClub";
 import { IDataModelIDbGameServer } from "../DataModel/DataModelIDbGameServer";
 import { IDataModelIDbMatchday } from "../DataModel/DataModelIDbMatchday";
 import { IDataModelIDbPlayerTransfer } from "../DataModel/DataModelIDbPlayerTransfer";
@@ -9,7 +8,6 @@ import { IDataModelIDbXPath } from "../DataModel/DataModelIDbXPath";
 
 export class FoxfmIndexedDb extends Dexie {
   public matchdays: Dexie.Table<IDataModelIDbMatchday, number>;
-  public clubs: Dexie.Table<IDataModelIDbClub, number>;
   public gameServers: Dexie.Table<IDataModelIDbGameServer, number>;
   public playerTransfers: Dexie.Table<IDataModelIDbPlayerTransfer, number>;
   public importedTransfersOfMatchdays: Dexie.Table<
@@ -53,10 +51,10 @@ export class FoxfmIndexedDb extends Dexie {
             delete row.meaningXPath;
           }),
       );
+    this.version(5).stores({ clubs: null });
 
     // tell Typescript about the tables
     this.matchdays = this.table("matchdays");
-    this.clubs = this.table("clubs");
     this.gameServers = this.table("gameServers");
     this.playerTransfers = this.table("playerTransfers");
     this.importedTransfersOfMatchdays = this.table(

@@ -5,8 +5,6 @@ import { IRegisteredLoggingModule, RegisteredLoggingModule } from '../Common/Log
 import { IRegisteredLoggingModules, RegisteredLoggingModules } from '../Common/Logger/RegisteredLoggingModules';
 import { MessagingContentScript } from '../Common/Messaging/MessagingContentScript';
 import { MessagingPortIndexedDb } from '../Common/Messaging/MessagingPortIndexedDb';
-import { IFoxfmSetting } from '../Common/Settings/FoxfmSetting';
-import { FoxfmSettingName } from '../Common/Settings/FoxfmSettingName';
 import { SettingNameApplicationLogLevel } from '../Common/Settings/SettingNameApplicationLogLevel';
 import { SettingNameLoggingModules } from '../Common/Settings/SettingNameLoggingModules';
 import { SettingNameTeamTable } from '../Common/Settings/SettingNameTeamTable';
@@ -28,7 +26,6 @@ import {
 } from '../Common/Settings/TransferMarketSearchResultTableSettings';
 import { ITransferMarketSellingDurationSettings } from '../Common/Settings/TransferMarketSellingDurationSettings';
 import { ITransferOfferTableSettings, TransferOfferTableSettings } from '../Common/Settings/TransferOfferTableSettings';
-import { FoxfmSettingDefaultValue } from '../Common/SettingsDefaultValues/FoxfmSettingDefaultValue';
 import {
   TransferMarketSellingDurationSettingsDefaultValue,
 } from '../Common/SettingsDefaultValues/TransferMarketSellingDurationSettingsDefaultValue';
@@ -147,9 +144,6 @@ var messagingContentScript = new MessagingContentScript(
           "OfmFeatureXPathsMessaging",
           new LogLevelError()))).xPaths());
   new FoxfmContentScript(
-    new StorageLocal<IFoxfmSetting>(
-      new FoxfmSettingName(),
-      new FoxfmSettingDefaultValue()),
     new EasyLogger(
       logger,
       new RegisteredLoggingModule(

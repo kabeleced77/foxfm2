@@ -36,7 +36,7 @@ Wichtig:
 - Ist noch nichts gespeichert, wird der **Default zurückgegeben und gespeichert**.
 - Der Default wird **an jeder Verwendungsstelle neu angegeben** (Content Script *und* Settings-Seite) und muss dort identisch sein.
 - `StorageLocalSync` + `Mutex` serialisieren Zugriffe (aktuell für die Logger-Module).
-- Komplexere Settings kapseln das in eigener Klasse: `StrengthLimitsSetting`, `StadiumBlocksSetting`, `StadiumOverallEntryPricesSetting` (enthalten Defaults und Änderungsmethoden).
+- Komplexere Settings kapseln das in eigener Klasse: `StrengthLimitsSetting` (enthalten Defaults und Änderungsmethoden).
 
 ## 4. Seiten erweitern (Content Script)
 
@@ -54,7 +54,6 @@ Wichtig:
 | `TransferMarketOfferDurationSelect` | `transfer/angebote.php` | Standard-Verkaufsdauer |
 | `PlayerTransferMarketDurationSelect` | `player/spieler_anbieten_small.php?spielerid=…` | Standard-Verkaufsdauer |
 | `TeamPlayerTable` | `team/players.php` | Diff, nächste Stärke, Stärke erweitern |
-| `StadiumManagerUi` | `stadium/stadium.php` | Gesamt- und Block-Aufpreise |
 | `MessagingImportTransfers` (Import) | `HeaderWebPageUrl` (`/game/`) | Import täglicher Transfers anstoßen |
 
 ### DOM-Zugriff
@@ -62,7 +61,7 @@ Wichtig:
 XPath-Kette, von innen nach außen:
 `XPathString` → `XPathAllResults` → `XPathSingleResult` (genau 1 Treffer, sonst Fehler) → `XPathHtmlTableCell` → `HtmlTableColumnByXpath` → `HtmlTableColumnNumberValues` / `HtmlTableColumnStringValues` / `StrengthValues`.
 Tabellen: `HtmlTable` (Operationen `addColumn`, `extendColumn`, `addNewCellToBodyRow`) über `HtmlTableByXPath` + `FirstElementInXPathNodeOrParents`. Neue DOM-Elemente: `HtmlElement` + `HtmlAttribute`.
-**Alle XPaths sind hart kodiert** (`foxfmContentScriptApp.ts`, bei Stadion zusätzlich in `StadiumBlocksSetting` und `StadiumManagerUi`). Ändert OFM das Layout, sind sie die erste Fehlerquelle.
+**Alle XPaths sind hart kodiert** (`foxfmContentScriptApp.ts`). Das Stadion wird über das SidePanel (`StadiumSidePanelBridge`) erweitert; die XPaths werden in IndexedDB verwaltet und können in `StadiumXPaths` konfiguriert werden. Ändert OFM das Layout, sind sie die erste Fehlerquelle.
 
 ## 5. Domäne: Stärke / AWP
 
@@ -83,7 +82,7 @@ Background: MessagingBackgroundScript.connect()  ◄────┘  switch (mes
         └─ Abfragen (Durchschnittspreise, „schon importiert?“) → Antwort per port.postMessage
 ```
 
-Nachrichtentypen (`name`): `/indexedDb/addMatchday`, `/indexedDb/addClub`, `/import/transfers`, `/transfers/imported`, `/indexedDb/transferprices/average`, `/indexedDb/transferprices/averages`.
+Nachrichtentypen (`name`): `/import/transfers`, `/transfers/imported`, `/indexedDb/transferprices/averages`.
 
 **Neue Nachricht anlegen:** Typ-Klasse in `Common/Messaging/` (`IMessagingMessageTypeDataModel`), Inhalts-Klasse + Interface in `Common/DataModel/`, `case` in `MessagingBackgroundScript.connect()`, Client-Klasse im Content Script (Beispiele: `PlayerTransfersMessaging`, `ImportedTransfersOfMatchdaysMessaging`).
 
@@ -91,7 +90,7 @@ Nachrichtentypen (`name`): `/indexedDb/addMatchday`, `/indexedDb/addClub`, `/imp
 
 **Preise in der Tabelle:** `PlayerTransfersMessaging.averages()` holt (und cached) alle Durchschnitte für Positionen × Alter × Stärke aus den Suchfiltern; Schlüssel ist `JSON.stringify(PlayerCategory)`.
 
-**IndexedDB (Dexie, `FoxfmIndexedDb`, DB „foxfm“, Schema v1):** Tabellen `matchdays`, `clubs`, `gameServers`, `playerTransfers`, `importedTransfersOfMatchdays`. Pro Entität `XxxIDb` (hält nur die id, liest lazy) und Sammlung `XxxsIDb`; Datenmodelle in `Common/DataModel/IDataModelIDb*`. Schemaänderung = neue `this.version(n)`.
+**IndexedDB (Dexie, `FoxfmIndexedDb`, DB „foxfm“, aktuelles Schema v5):** Tabellen `matchdays`, `gameServers`, `playerTransfers`, `importedTransfersOfMatchdays`, `ofmFeatures`, `xPaths`. Pro Entität `XxxIDb` (hält nur die id, liest lazy) und Sammlung `XxxsIDb`; Datenmodelle in `Common/DataModel/IDataModelIDb*`. Schemaänderung = neue `this.version(n)`.
 
 ## 7. Settings-Seite (React)
 
@@ -135,7 +134,7 @@ Setting (s.o.) → in `extend()` der Table-Klasse `table.addColumn(new HtmlTable
 - **Tasking** (`Common/Tasking/*`, `TaskExecutionsIDb`, `TaskConfigurationsIDb` u.a.) ist stillgelegt (`TODO: remove task feature entirely` in `FoxfmBackground`) und referenziert IndexedDB-Tabellen, die im Schema nicht mehr existieren. Kann ignoriert werden.
 - In `_locales/common-en.json` heißen die Keys `common_matchDay(s)`, in `Ressource.ts` `common_matchday(s)` (Groß-/Kleinschreibung): englischer Text wird so vermutlich nicht gefunden.
 - Einige Texte (z.B. Fehlermeldung `ofm.strengthlevel.importerror`) sind keine Ressourcen.
-- `MessagingBackgroundScript.send` und `MatchdayIDb.toString` sind nicht sauber implementiert.
+- `MessagingBackgroundScript` implementiert kein Interface mehr.
 
 - **TODO:** Prüfen, ob die Durchschnitte von `PlayerTransfers` als `Record<string, number>` gespeichert und verwendet werden können.
 - **TODO:** `NumberHelper.getNumberFromString()` durch die Klasse `NumberFromString` ersetzen und Aufrufer refaktorieren.

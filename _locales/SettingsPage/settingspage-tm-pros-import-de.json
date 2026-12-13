@@ -2,12 +2,6 @@
   "settings_page_transfer_market_professionals_import_menu": {
     "message": "Spielerwechsel Import"
   },
-  "settings_page_transfer_market_professionals_import_header": {
-    "message": "Spielerwechsel Import"
-  },
-  "settings_page_transfer_market_professionals_import_intro": {
-    "message": "Einstellungen für den Import der Spielerwechsel der Profis."
-  },
   "setting_page_transfer_market_professionals_importTransfers_warning_browserLanguageMustMatch": {
     "message": "Achtung: für den korrekten Import der Spielertransfers, muss der Browser in der Sprache der jeweiligen OFM Website eingestellt sein. Z.B. für Imports auf onlinefootballmanager.com muss die Browersprache 'English' sein."
   },
