@@ -6,6 +6,11 @@ import { db } from "../Common/IndexedDb/FoxfmIndexedDb";
 import { OfmFeaturesIDb } from "../Common/IndexedDb/OfmFeaturesIDb";
 import { OfmFeatureXPathsIDb } from "../Common/IndexedDb/OfmFeatureXPathsIDb";
 import { SettingNameStadiumPrices } from "../Common/Settings/SettingNameStadiumPrices";
+import { SettingNameTransferMarketProfessionalsSearchResultTable } from "../Common/Settings/SettingNameTransferMarketProfessionalsSearchResultTable";
+import {
+  ITransferMarketSearchResultTableSettings,
+  TransferMarketSearchResultTableSettings,
+} from "../Common/Settings/TransferMarketSearchResultTableSettings";
 import { IStadiumPrices, StadiumPriceLimits, StadiumPrices } from "../Common/StadiumPrices";
 import { OfmStadiumXPathEntries, stadiumFeatureName } from "../Common/StadiumXPaths";
 import {
@@ -49,6 +54,13 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       transferMarketProfessional={{
         xPathEntries: transferMarketProfessionalXPathEntries,
         xPaths: transferMarketProfessionalXPaths,
+        settings: new StorageLocal<ITransferMarketSearchResultTableSettings>(
+          new SettingNameTransferMarketProfessionalsSearchResultTable(),
+          // the default must be the same as in the content script and on the settings page
+          new TransferMarketSearchResultTableSettings(
+            false, false, false, false, false, false, false, false,
+          ),
+        ),
       }}
     />
   </React.StrictMode>,

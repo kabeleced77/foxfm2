@@ -102,6 +102,9 @@ export class RessourceSidePanelXPathCancelPickTooltip extends Ressource { constr
 export class RessourceSidePanelXPathConfirmTooltip extends Ressource { constructor() { super("sidePanelXPath_confirmTooltip"); } }
 
 export class RessourceSidePanelTransferMarketProfessionalTitle extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_title"); } }
+export class RessourceSidePanelTransferMarketProfessionalTabSettings extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_tabSettings"); } }
+export class RessourceSidePanelTransferMarketProfessionalTabXPaths extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_tabXPaths"); } }
+export class RessourceSidePanelTransferMarketProfessionalSettingsIntro extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_settingsIntro"); } }
 export class RessourceSidePanelTransferMarketProfessionalXPathsIntro extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_xPathsIntro"); } }
 export class RessourceSidePanelTransferMarketProfessionalGroupResultTable extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_groupResultTable"); } }
 export class RessourceSidePanelTransferMarketProfessionalResultPosition extends Ressource { constructor() { super("sidePanelTransferMarketProfessional_resultPosition"); } }

@@ -15,6 +15,11 @@
     "message": "Matchdays"
   },
   "sidePanelTransferMarketProfessional_title": { "message": "Transfer market professionals" },
+  "sidePanelTransferMarketProfessional_tabSettings": { "message": "Settings" },
+  "sidePanelTransferMarketProfessional_tabXPaths": { "message": "XPaths" },
+  "sidePanelTransferMarketProfessional_settingsIntro": {
+    "message": "These columns are added to the result table of the transfer market (professionals). Changes are saved immediately and apply from the next search."
+  },
   "sidePanelTransferMarketProfessional_xPathsIntro": {
     "message": "XPaths of the header cells of the result table on the transfer market page of the professionals. Use the crosshair to choose the element directly on the OFM page; a click takes over its XPath. Changes take effect after reloading the OFM page."
   },

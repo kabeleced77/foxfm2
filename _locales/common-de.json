@@ -15,6 +15,11 @@
     "message": "Spieltage"
   },
   "sidePanelTransferMarketProfessional_title": { "message": "Transfermarkt Profis" },
+  "sidePanelTransferMarketProfessional_tabSettings": { "message": "Einstellungen" },
+  "sidePanelTransferMarketProfessional_tabXPaths": { "message": "XPaths" },
+  "sidePanelTransferMarketProfessional_settingsIntro": {
+    "message": "Diese Spalten werden in der Ergebnistabelle des Transfermarkts (Profis) ergänzt. Änderungen werden sofort gespeichert und gelten ab der nächsten Suche."
+  },
   "sidePanelTransferMarketProfessional_xPathsIntro": {
     "message": "XPaths der Spaltenköpfe der Ergebnistabelle auf der Transfermarkt-Seite der Profis. Mit dem Fadenkreuz wählst du das Element direkt auf der OFM-Seite aus; ein Klick übernimmt den XPath. Änderungen wirken nach dem Neuladen der OFM-Seite."
   },
