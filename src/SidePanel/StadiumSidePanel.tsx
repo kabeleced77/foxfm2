@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { IOfmFeatureXPaths } from "../Common/IOfmFeatureXPaths";
 import {
-  RessourceSidePanelStadiumHintNotStadiumPage,
   RessourceSidePanelStadiumTabPrices,
   RessourceSidePanelStadiumTabXPaths,
   RessourceSidePanelStadiumTitle,
@@ -36,11 +35,6 @@ export default function StadiumSidePanel(props: IStadiumSidePanelProps) {
       <h3 className="w3-text-red">
         <b>{new RessourceSidePanelStadiumTitle().value().toString()}</b>
       </h3>
-      {page.kind === "unavailable" && (
-        <div className="w3-panel w3-pale-yellow w3-padding-small">
-          {new RessourceSidePanelStadiumHintNotStadiumPage().value().toString()}
-        </div>
-      )}
 
       <div className="w3-bar w3-border-bottom">
         <button type="button" className={tabClass("prices")} onClick={() => setTab("prices")}>

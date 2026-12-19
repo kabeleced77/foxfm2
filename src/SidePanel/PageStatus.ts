@@ -39,6 +39,13 @@ async function queryPageStatus(): Promise<PageStatus> {
   }
 }
 
+/** navigations inside of frames and fast page changes do not always trigger an event, so the page is asked regularly, too */
+const pollIntervalMs = 1000;
+
+function samePage(a: PageStatus, b: PageStatus): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
 /** status of the active tab of the window the side panel belongs to */
 export function usePageStatus(): PageStatus {
   const [status, setStatus] = useState<PageStatus>({ kind: "unknown" });
@@ -46,11 +53,14 @@ export function usePageStatus(): PageStatus {
   useEffect(() => {
     let disposed = false;
     let retry: number | undefined;
+    let latest = 0;
 
     const refresh = async (allowRetry: boolean) => {
+      const request = ++latest;
       const current = await queryPageStatus();
-      if (disposed) return;
-      setStatus(current);
+      // the answer to an older question must not replace the answer to a newer one
+      if (disposed || request !== latest) return;
+      setStatus((previous) => (samePage(previous, current) ? previous : current));
       // the content script might not be ready yet right after the page has been loaded
       if (current.kind === "unavailable" && allowRetry) {
         retry = window.setTimeout(() => refresh(false), 800);
@@ -69,11 +79,15 @@ export function usePageStatus(): PageStatus {
 
     browser.tabs.onActivated.addListener(onTabChanged);
     browser.tabs.onUpdated.addListener(onTabUpdated);
+    const poll = window.setInterval(() => {
+      if (!document.hidden) refresh(false);
+    }, pollIntervalMs);
     onTabChanged();
 
     return () => {
       disposed = true;
       window.clearTimeout(retry);
+      window.clearInterval(poll);
       browser.tabs.onActivated.removeListener(onTabChanged);
       browser.tabs.onUpdated.removeListener(onTabUpdated);
     };

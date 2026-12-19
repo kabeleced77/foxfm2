@@ -65,6 +65,7 @@ import { PlayerTransferMarketDurationSelect } from './Player/PlayerTransferMarke
 import { ElementPicker } from './ElementPicker';
 import { StadiumSidePanelBridge } from './Stadium/StadiumSidePanelBridge';
 import { ExtendWebElementOnDomChange } from './ExtendWebElementOnDomChange';
+import { OpenSidePanelOnUserInteraction } from './OpenSidePanelOnUserInteraction';
 import { OfmFeatureXPathsMessaging } from './OfmFeatureXPathsMessaging';
 import { TransferMarketProfessionalSidePanelBridge } from './TransferMarket/TransferMarketProfessionalSidePanelBridge';
 import {
@@ -502,6 +503,24 @@ var messagingContentScript = new MessagingContentScript(
               false,
               false,
               false))),
+        // Open the side panel with the first user interaction: transfer market of the professionals
+        new OpenSidePanelOnUserInteraction(
+          new TransferMarketProfessionalsUiUrl(),
+          doc,
+          new EasyLogger(
+            logger,
+            new RegisteredLoggingModule(
+              "OpenSidePanelOnUserInteractionTmPro",
+              new LogLevelError()))),
+        // Open the side panel with the first user interaction: stadium
+        new OpenSidePanelOnUserInteraction(
+          new StadiumWebPageUrl(),
+          doc,
+          new EasyLogger(
+            logger,
+            new RegisteredLoggingModule(
+              "OpenSidePanelOnUserInteractionStadium",
+              new LogLevelError()))),
         // Extend stadium: connection to the side panel
         new StadiumSidePanelBridge(
           new StadiumWebPageUrl(),

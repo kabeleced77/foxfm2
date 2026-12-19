@@ -1,8 +1,5 @@
 {
   "sidePanelStadium_title": { "message": "Stadionpreise" },
-  "sidePanelStadium_hintNotStadiumPage": {
-    "message": "Öffne die Stadion-Seite des Online Fussball Managers, um die Preise einzustellen."
-  },
   "sidePanelStadium_tabPrices": { "message": "Preise" },
   "sidePanelStadium_tabXPaths": { "message": "Erweitert" },
   "sidePanelStadium_pricesIntro": {

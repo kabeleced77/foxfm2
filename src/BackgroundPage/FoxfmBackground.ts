@@ -12,6 +12,7 @@ import { SettingNameLoggingModules } from "../Common/Settings/SettingNameLogging
 import { Mutex } from "../Common/Toolkit/Mutex";
 import { StorageLocal } from "../Common/Toolkit/StorageLocal";
 import { StorageLocalSync } from "../Common/Toolkit/StorageLocalSync";
+import { SidePanelOpener } from "./SidePanelOpener";
 
 export class FoxfmBackground {
   private log: ILogger;
@@ -50,6 +51,9 @@ export class FoxfmBackground {
     try {
       this.log.info(this.thisModule, "S t a r t e d");
       this.createContextMenu();
+      new SidePanelOpener(
+        new EasyLogger(this.log, new RegisteredLoggingModule("SidePanelOpener", new LogLevelError())),
+      ).listen();
       new MessagingBackgroundScript(
         "",
         this.indexedDb,

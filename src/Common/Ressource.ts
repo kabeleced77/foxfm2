@@ -78,7 +78,6 @@ export class RessourceSettingsPageStadiumHeader extends Ressource { constructor(
 export class RessourceSettingsPageStadiumIntro extends Ressource { constructor() { super("settingsStadium_intro"); } }
 
 export class RessourceSidePanelStadiumTitle extends Ressource { constructor() { super("sidePanelStadium_title"); } }
-export class RessourceSidePanelStadiumHintNotStadiumPage extends Ressource { constructor() { super("sidePanelStadium_hintNotStadiumPage"); } }
 export class RessourceSidePanelStadiumTabPrices extends Ressource { constructor() { super("sidePanelStadium_tabPrices"); } }
 export class RessourceSidePanelStadiumTabXPaths extends Ressource { constructor() { super("sidePanelStadium_tabXPaths"); } }
 export class RessourceSidePanelStadiumPricesIntro extends Ressource { constructor() { super("sidePanelStadium_pricesIntro"); } }
@@ -96,6 +95,8 @@ export class RessourceSidePanelStadiumXPathsPickNotSelect extends Ressource { co
 export class RessourceSidePanelStadiumXPathsResetAll extends Ressource { constructor() { super("sidePanelStadium_xPathsResetAll"); } }
 export class RessourceSidePanelStadiumTransfer extends Ressource { constructor() { super("sidePanelStadium_transfer"); } }
 export class RessourceSidePanelStadiumTransferTooltip extends Ressource { constructor() { super("sidePanelStadium_transferTooltip"); } }
+
+export class RessourceSidePanelDefaultHint extends Ressource { constructor() { super("sidePanelDefault_hint"); } }
 
 export class RessourceSidePanelXPathPickTooltip extends Ressource { constructor() { super("sidePanelXPath_pickTooltip"); } }
 export class RessourceSidePanelXPathCancelPickTooltip extends Ressource { constructor() { super("sidePanelXPath_cancelPickTooltip"); } }
