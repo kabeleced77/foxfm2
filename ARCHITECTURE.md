@@ -104,9 +104,11 @@ Nachrichtentypen (`name`): `/import/transfers`, `/transfers/imported`, `/indexed
 
 ## 8. Texte (i18n)
 
-- Quellen: `_locales/<Bereich>/<name>-de.json|-en.json`. `vite-plugins/mergeJsonPlugin` fasst alle Dateien mit gleichem Suffix zu `dist/_locales/<de|en>/messages.json` zusammen (Schlüssel global eindeutig, letzter gewinnt).
+- Quellen: `public/_locales/de/messages.json` und `public/_locales/en/messages.json`, je eine Datei pro Sprache. `vite-plugin-web-extension` kopiert das Verzeichnis `public` beim Build nach `dist`; ein Merge-Plugin gibt es nicht.
+- Die Keys sind nach Präfixblöcken gruppiert (z. B. `common_`, `commonTableExtensions_`, `commonSettings_`, `settings`, `sidePanel`, `transferMarket`, `userInteraction`); innerhalb eines Blocks alphabetisch. Beide Sprachdateien haben dieselbe Key-Reihenfolge. Beschreibungen werden nur übernommen, wenn sie in der Quelle vorhanden sind.
+- Der Parity-Test `UnitTests/Common/Locales.test.ts` prüft übereinstimmende Keys, Ressourcen- und Manifestverweise, String-Nachrichten sowie identische Platzhalter.
 - Zugriff: `Common/Ressource.ts`, pro Text eine Klasse `RessourceXxx extends Ressource("key")` → `browser.i18n.getMessage`. Platzhalter: `value(substitution)` ↔ `$1`.
-- **Neuer Text:** Key in *beide* Sprachdateien + Klasse in `Ressource.ts`.
+- **Neuer Text:** Key mit Übersetzung in beide Sprachdateien an der passenden Stelle des Präfixblocks einfügen + Klasse in `Ressource.ts`.
 
 ## 9. Logging
 
@@ -132,7 +134,6 @@ Setting (s.o.) → in `extend()` der Table-Klasse `table.addColumn(new HtmlTable
 ## 12. Bekannte Altlasten
 
 - **Tasking** (`Common/Tasking/*`, `TaskExecutionsIDb`, `TaskConfigurationsIDb` u.a.) ist stillgelegt (`TODO: remove task feature entirely` in `FoxfmBackground`) und referenziert IndexedDB-Tabellen, die im Schema nicht mehr existieren. Kann ignoriert werden.
-- In `_locales/common-en.json` heißen die Keys `common_matchDay(s)`, in `Ressource.ts` `common_matchday(s)` (Groß-/Kleinschreibung): englischer Text wird so vermutlich nicht gefunden.
 - Einige Texte (z.B. Fehlermeldung `ofm.strengthlevel.importerror`) sind keine Ressourcen.
 - `MessagingBackgroundScript` implementiert kein Interface mehr.
 
