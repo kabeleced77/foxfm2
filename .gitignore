@@ -3,7 +3,6 @@
 .vs
 .vscode
 *.patch
-manifest.json
 foxfm-chrome.zip
 foxfm-firefox.xpi
 dist
@@ -12,3 +11,5 @@ export-firefox
 node_modules
 typings
 npm-debug.log
+foxfm-chrome/*
+foxfm-firefox/*

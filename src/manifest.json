@@ -1,0 +1,68 @@
+{
+  "{{chrome}}.manifest_version": 3,
+  "{{firefox}}.manifest_version": 2,
+  "name": "foxfm2",
+  "short_name": "foxfm",
+  "default_locale": "de",
+  "description": "Foxfm stellt Informationen und Funktionen zum schnelleren und effizienteren Umgang mit dem OFM - OnlineFussballManagers bereit.",
+  "{{chrome}}.permissions": [
+    "contextMenus",
+    "tabs",
+    "storage",
+    "notifications",
+    "sidePanel"
+  ],
+  "{{chrome}}.host_permissions": [
+    "*://www.onlinefussballmanager.de/*",
+    "*://en.onlinefootballmanager.com/*",
+    "*://server2.onlinefussballmanager.de/*"
+  ],
+  "{{firefox}}.permissions": [
+    "*://www.onlinefussballmanager.de/*",
+    "*://en.onlinefootballmanager.com/*",
+    "*://server2.onlinefussballmanager.de/*",
+    "contextMenus",
+    "tabs",
+    "storage",
+    "notifications"
+  ],
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "64": "icon/64.png",
+    "128": "icon/128.png"
+  },
+  "background": {
+    "{{chrome}}.service_worker": "src/BackgroundPage/foxfmBackgroundScriptApp.ts",
+    "{{firefox}}.scripts": ["src/BackgroundPage/foxfmBackgroundScriptApp.ts"]
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "matches": [
+        "*://www.onlinefussballmanager.de/*",
+        "*://en.onlinefootballmanager.com/*",
+        "*://server2.onlinefussballmanager.de/*"
+      ],
+      "js": ["src/ContentScript/foxfmContentScriptApp.ts"]
+    }
+  ],
+  "{{firefox}}.browser_specific_settings": {
+    "gecko": {
+      "id": "foxfm2@foxfm.org",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "options_page": "src/SettingsPage/settings.html",
+  "{{chrome}}.side_panel": {
+    "default_path": "src/SidePanel/sidepanel.html"
+  },
+  "{{firefox}}.sidebar_action": {
+    "default_title": "foxfm",
+    "default_icon": "icon/64.png",
+    "default_panel": "src/SidePanel/sidepanel.html"
+  },
+  "{{firefox}}.commands": {
+    "_execute_sidebar_action": { "suggested_key": { "default": "Alt+Shift+F" } }
+  }
+}
