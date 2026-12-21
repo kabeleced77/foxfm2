@@ -24,7 +24,6 @@ import "./custom.css";
 import {
   RessourceCommonAppName,
   RessourceSettingsPageApplicationIntro,
-  RessourceSettingsPageApplicationSettings,
   RessourceSettingsPageLoggerMenu,
   RessourceSettingsPageStadiumMenu,
   RessourceSettingsPageTeamTableMenu,
@@ -63,10 +62,10 @@ ReactDOM.createRoot(document.body).render(
         <div className="w3-container" id="#">
           <h1 className="w3-jumbo">
             <b>
-              {new RessourceCommonAppName().value().toString()} {" "}
-              {new RessourceSettingsPageApplicationSettings()
-                .value()
-                .toString()}
+              <span className="settings-brand">
+                <img src="/icon/foxfm-icon-simple.svg" alt="" />
+                {new RessourceCommonAppName().value().toString()}
+              </span>
             </b>
           </h1>
           {new RessourceSettingsPageApplicationIntro().value().toString()}

@@ -15,10 +15,10 @@ interface StadiumSectionProps {
  */
 const SettingsStadium: React.FC<StadiumSectionProps> = () => (
   <div>
-    <h1 className="w3-xxxlarge w3-text-red">
+    <h1 className="w3-xxxlarge settings-section-heading">
       <b>{new RessourceSettingsPageStadiumHeader().value().toString()}</b>
     </h1>
-    <hr style={{ width: 50, border: "5px solid red" }} className="w3-round" />
+    <hr className="settings-heading-rule" />
     <Section>
       <p>{new RessourceSettingsPageStadiumIntro().value().toString()}</p>
     </Section>

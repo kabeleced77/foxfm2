@@ -38,7 +38,7 @@ const SettingsPageMenu: React.FC<SettingsPageMenuProps> = ({
     <>
       {/* Sidebar/menu */}
       <nav
-        className={`w3-sidebar w3-red w3-collapse w3-top w3-large w3-padding ${sidebarOpen ? "w3-show" : ""}`}
+        className={`w3-sidebar foxfm-theme w3-collapse w3-top w3-large w3-padding ${sidebarOpen ? "w3-show" : ""}`}
         style={{ zIndex: 3, width: 300, fontWeight: "bold" }}
         id="mySidebar"
       >
@@ -53,7 +53,10 @@ const SettingsPageMenu: React.FC<SettingsPageMenuProps> = ({
         </a>
         <div className="w3-container">
           <h3 className="w3-padding-64">
-            <b>{applicationName}</b>
+            <b className="settings-nav-brand">
+              <img src="/icon/foxfm-icon.svg" alt="" />
+              {applicationName}
+            </b>
           </h3>
         </div>
         <div className="w3-bar-block">
@@ -78,15 +81,18 @@ const SettingsPageMenu: React.FC<SettingsPageMenuProps> = ({
       </nav>
 
       {/* Top menu on small screens */}
-      <header className="w3-container w3-top w3-hide-large w3-red w3-xlarge w3-padding">
+      <header className="w3-container w3-top w3-hide-large foxfm-theme w3-xlarge w3-padding">
         <a
           href="javascript:void(0)"
-          className="w3-button w3-red w3-margin-right"
+          className="w3-button foxfm-theme-button w3-margin-right"
           onClick={w3_open}
         >
           ☰
         </a>
-        <span>{applicationName}</span>
+        <span className="settings-mobile-brand">
+          <img src="/icon/foxfm-icon.svg" alt="" />
+          {applicationName}
+        </span>
       </header>
 
       {/* Overlay effect when opening sidebar on small screens */}

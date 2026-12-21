@@ -49,10 +49,10 @@ export default function SettingsForm(settings: ISettingsForm) {
   } = settings;
   return (
     <>
-      <h1 className="w3-xxxlarge w3-text-red">
+      <h1 className="w3-xxxlarge settings-section-heading">
         <b>{header}</b>
       </h1>
-      <hr style={{ width: 50, border: "5px solid red" }} className="w3-round" />
+      <hr className="settings-heading-rule" />
       {intro}
 
       <form onSubmit={handleSubmit}>

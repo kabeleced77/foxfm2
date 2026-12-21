@@ -68,10 +68,10 @@ export default function SettingsLogging({ logger }: { logger: ILogger }) {
   }
   return (
     <div>
-      <h1 className="w3-xxxlarge w3-text-red">
+      <h1 className="w3-xxxlarge settings-section-heading">
         <b>{new RessourceSettingsPageLoggerHeader().value()}</b>
       </h1>
-      <hr style={{ width: 50, border: "5px solid red" }} className="w3-round" />
+      <hr className="settings-heading-rule" />
       <Section>
         <p>{new RessourceSettingsPageLoggerIntro().value()}</p>
       </Section>

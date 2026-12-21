@@ -9,6 +9,59 @@ h5 {
 body {
   font-size: 16px;
 }
+:root {
+  --foxfm-navy: #1b3358;
+  --foxfm-orange: #ff8a1f;
+}
+.foxfm-theme {
+  background-color: var(--foxfm-navy) !important;
+  color: #fff !important;
+}
+.foxfm-theme-button {
+  background-color: var(--foxfm-navy) !important;
+  color: #fff !important;
+  border-color: var(--foxfm-orange) !important;
+}
+.foxfm-theme-button:hover {
+  background-color: var(--foxfm-orange) !important;
+  color: var(--foxfm-navy) !important;
+}
+.settings-section-heading {
+  color: var(--foxfm-navy);
+}
+.settings-heading-rule {
+  width: 50px;
+  height: 5px;
+  margin: 0 0 1.5em;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--foxfm-orange);
+}
+.settings-brand,
+.settings-nav-brand,
+.settings-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.settings-brand img {
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 0.2em;
+  vertical-align: middle;
+}
+.settings-nav-brand img {
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 0.2em;
+  vertical-align: middle;
+}
+.settings-mobile-brand img {
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 0.2em;
+  vertical-align: middle;
+}
 .w3-half img {
   margin-bottom: -6px;
   margin-top: 16px;
