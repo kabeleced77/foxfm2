@@ -98,7 +98,7 @@ Releases are built and uploaded by the GitHub Actions workflow
 [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
 1. Set the new `version` in `package.json` (this is the only place for the version number).
-2. Commit and push a tag with the same version, e.g. `v1.5.1`.
+2. Commit and push a tag with the same version, e.g. `1.5.1`.
 3. The workflow runs the tests, then builds and uploads the add-on to addons.mozilla.org
    (including the source code archive) and to the Chrome Web Store.
 
